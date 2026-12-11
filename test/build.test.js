@@ -995,3 +995,26 @@ describe('task scope', () => {
     }
   });
 });
+
+describe('test-owned compile errors: misuse of a helper the test defines', () => {
+  it('sends a wrong call to a helper defined in the test back to the test author', () => {
+    const test = [
+      'package a',
+      'class BoardTest {',
+      '    private fun assertThrowsIllegalArgument(block: () -> Unit) { }',
+      '    @Test fun rejects() {',
+      '        assertThrowsIllegalArgument(Position(-1))',
+      '    }',
+      '}',
+    ].join('\n');
+    const errors = ["e: BoardTest.kt:5:37 Argument type mismatch: actual type is 'Position', but 'Function0<Unit>' was expected."];
+    const owned = testOwnedCompileErrors(errors, ['app/src/test/a/BoardTest.kt'], 'value class Position(val index: Int)', { 'app/src/test/a/BoardTest.kt': test });
+    assert.equal(owned.length, 1);
+  });
+
+  it('leaves a type mismatch in a call to the code under test to the coder', () => {
+    const test = 'class BoardTest {\n    @Test fun place() {\n        Board().place(Position(1), Player.X)\n    }\n}';
+    const errors = ["e: BoardTest.kt:3:23 Argument type mismatch: actual type is 'Position', but 'Int' was expected."];
+    assert.deepEqual(testOwnedCompileErrors(errors, ['BoardTest.kt'], 'fun place(position: Position, player: Player): Board', { 'BoardTest.kt': test }), []);
+  });
+});

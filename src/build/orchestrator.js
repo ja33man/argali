@@ -152,17 +152,59 @@ export function errorSignature(verification) {
  * as a missing import of `assertThrows`. A name the contracts define is the
  * code's to provide.
  */
-export function testOwnedCompileErrors(errorLines, testFiles, contractText = '') {
+export function testOwnedCompileErrors(errorLines, testFiles, contractText = '', testContents = {}) {
   const testNames = new Set(testFiles.map((file) => path.basename(file)));
+  const contents = Object.fromEntries(Object.entries(testContents).map(([file, text]) => [path.basename(file), text]));
   const owned = [];
   for (const line of errorLines) {
     const match = /([\w.-]+\.\w+):\d+(?::\d+)?:? *Unresolved reference:? *'?`?([\w$]+)/u.exec(line);
-    if (!match || !testNames.has(match[1])) continue;
-    const name = match[2];
-    if (new RegExp(`\\b${name.replace(/\$/gu, '\\$')}\\b`, 'u').test(contractText)) continue;
-    owned.push(line.trim());
+    if (match && testNames.has(match[1])) {
+      const name = match[2];
+      if (!new RegExp(`\\b${name.replace(/\$/gu, '\\$')}\\b`, 'u').test(contractText)) owned.push(line.trim());
+      continue;
+    }
+    // A call to a helper the test file defines itself, used wrongly: only the test can be fixed.
+    const at = /([\w.-]+\.\w+):(\d+):(\d+)/u.exec(line);
+    if (!at || !testNames.has(at[1]) || !contents[at[1]]) continue;
+    const source = contents[at[1]];
+    const callee = enclosingCall(source.split('\n')[Number(at[2]) - 1] ?? '', Number(at[3]));
+    if (callee && definesFunction(source, callee) && !new RegExp(`\\b${callee}\\b`, 'u').test(contractText)) owned.push(line.trim());
   }
   return owned;
+}
+
+/** The name of the function whose argument list contains 1-based `column` on `text`, if any. */
+function enclosingCall(text, column) {
+  let depth = 0;
+  for (let index = Math.min(column - 2, text.length - 1); index >= 0; index -= 1) {
+    const char = text[index];
+    if (char === ')') depth += 1;
+    else if (char === '(') {
+      if (depth === 0) return /([A-Za-z_$][\w$]*)\s*$/u.exec(text.slice(0, index))?.[1];
+      depth -= 1;
+    }
+  }
+  return undefined;
+}
+
+/** Whether `source` declares a function called `name` (Kotlin, Java, Python, JS/TS, Go, Rust, Swift). */
+function definesFunction(source, name) {
+  return new RegExp(`(\\b(fun|def|function|func|fn)\\s+(<[^>]*>\\s*)?${name}\\s*[(<])|(\\b(void|boolean|int|static|private|public|protected)\\s+[\\w<>\\[\\], ]*\\b${name}\\s*\\()`, 'u').test(source);
+}
+
+/**
+ * Model and JSON failures may be tolerated where a check is optional, but a
+ * programming error must never be swallowed as "no problems found".
+ */
+function rethrowBugs(error) {
+  if (error instanceof ReferenceError || error instanceof TypeError || error instanceof SyntaxError && !/JSON/u.test(error.message)) throw error;
+}
+
+/** Whether a failure is a failing check a reviewer can judge (not a compile error, not an environment problem). */
+function isArbitrable(verification) {
+  const failing = extractErrorLines(verification.output, 8);
+  if (failing.some((line) => /^(e: |error[:\s])|\berror: /u.test(line.trim()))) return false;
+  return failing.some((line) => /expected|Assertion|assert|Exception|^- \w+\.\w+: /u.test(line.trim()));
 }
 
 /** Folders never searched for project files. */
@@ -436,7 +478,8 @@ Language: ${architecture.stack.language}
 Check: how each call changes state (whose turn, counters, flags) and the initial state; types used consistently between signatures and examples; constructors/factories in examples match the declarations; results for edge cases (invalid input, game or process already finished); examples have concrete expected results. Report only real gaps, each with a concrete fix. Return an empty list if the contract is unambiguous.`,
       });
       return result.problems.map((item) => `${item.where}: ${item.problem} (fix: ${item.fix})`);
-    } catch {
+    } catch (error) {
+      rethrowBugs(error);
       return [];
     }
   }
@@ -458,7 +501,8 @@ Report a problem only if:
 Return an empty list when there is no such problem.`,
       });
       return result.problems.map((item) => `${item.where}: ${item.problem} (fix: ${item.fix})`);
-    } catch {
+    } catch (error) {
+      rethrowBugs(error);
       return [];
     }
   }
@@ -926,10 +970,9 @@ Report only real problems in this diff, each with the file and a concrete fix. v
    * reviewer with a fresh context decides which side is wrong.
    */
   async _arbitrateTest(task, verification, { architecture, contracts }) {
+    // Only a failing check can be "wrong"; compile errors in tests are handled by testOwnedCompileErrors.
+    if (!isArbitrable(verification)) return undefined;
     const failing = extractErrorLines(verification.output, 8);
-    // Only a failing check can be "wrong"; compile errors are always the code's.
-    if (failing.some((line) => /^(e: |error[:\s])|\berror: /u.test(line.trim()))) return undefined;
-    if (!failing.some((line) => /expected|Assertion|assert|Exception|^- \w+\.\w+: /u.test(line.trim()))) return undefined;
     const files = [];
     for (const file of task.files) {
       const content = await this.executor.readFile(file);
@@ -958,7 +1001,9 @@ verdict: test_wrong if the test expects something the contract or the game rules
       });
       await this.store.writeJson(`reviews/${task.id}-test-arbitration.json`, result);
       return result;
-    } catch {
+    } catch (error) {
+      // A model or JSON failure leaves the dispute undecided; a bug in this code must not be hidden.
+      rethrowBugs(error);
       return undefined;
     }
   }
@@ -1188,7 +1233,8 @@ Rules:
         for (const item of await this.executor.changedFiles(task.baseCommit)) {
           if (item.status === 'A' && isTestFile(item.path) && !task.files.includes(item.path) && !owned.has(item.path)) stray.add(item.path);
         }
-      } catch {
+      } catch (error) {
+        rethrowBugs(error);
         // no checkpoints: only the plan-based rule applies
       }
     }
@@ -1299,7 +1345,8 @@ For every assertion, recompute the expected value from the contract and the inpu
       });
       await this.store.writeJson(`reviews/${task.id}-test-review.json`, result);
       return result.problems ?? [];
-    } catch {
+    } catch (error) {
+      rethrowBugs(error);
       return [];
     }
   }
@@ -1435,7 +1482,9 @@ For every assertion, recompute the expected value from the contract and the inpu
             await this.store.savePlan(plan);
             continue;
           }
-          const testErrors = task.testsWritten ? testOwnedCompileErrors(errors, testFiles, this._contractText(task, context)) : [];
+          const testContents = {};
+          for (const file of testFiles) testContents[file] = (await this.executor.readFile(file).catch(() => undefined)) ?? '';
+          const testErrors = task.testsWritten ? testOwnedCompileErrors(errors, testFiles, this._contractText(task, context), testContents) : [];
           if (testErrors.length && (await this._fixTestImports(task)).length) {
             // A missing import, fixed without a model; the coder retries with the same attempt.
             task.attempts -= 1;
@@ -1464,7 +1513,7 @@ For every assertion, recompute the expected value from the contract and the inpu
           const blamed = task.testsWritten && claimsTestWrong(answer);
           // One ruling per failure and version of the tests: a corrected test that still fails gets a second look.
           const disputeKey = `${signature}|${task.testRevision ?? 0}`;
-          if (!this.frozenTests && signature && (repeated || blamed) && !run.arbitrated.has(disputeKey) && run.arbitrated.size < MAX_ARBITRATIONS) {
+          if (!this.frozenTests && signature && (repeated || blamed) && isArbitrable(verification) && !run.arbitrated.has(disputeKey) && run.arbitrated.size < MAX_ARBITRATIONS) {
             run.arbitrated.add(disputeKey);
             io.status?.(repeated ? `Build: ${task.id} keeps failing the same way; checking whether the test itself is wrong` : `Build: ${task.id}: the coder says a test is wrong; checking`);
             budget.spend('arbiter');
