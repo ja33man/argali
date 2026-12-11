@@ -75,3 +75,6 @@ The matrix was run three times. Only the final results are counted.
 `harness.log` keeps the whole history, including the removed runs; `results.json` holds only the final 30.
 
 The fixture's `StatusTest.kt`, the UI test and the reference T4 code were written by hand. The model that wrote tests in the original E06 build left `StatusTest.kt` empty. Since then, the CLI never locks a test file without test cases.
+
+**Correction (found later on the same day).** The hidden UI test ran through Gradle's `connectedDebugAndroidTest`, which ignores `ANDROID_SERIAL`. It ran on every attached device, not only the freshly wiped benchmark emulator. In this matrix that meant one more emulator on the machine; no phone was attached. A case counted as failed if it failed on any device. Only one model reached the UI test, nemotron-3.5-bolt:e4b on T4. Its 3/5 stands: its screen ignores taps, which fails on any device. The harness now builds the APKs without a device, installs them with `adb -s` on the benchmark emulator only (after checking its AVD name), and runs the instrumentation itself. It also requires every UI test to report, so a crash cannot pass as fewer tests.
+

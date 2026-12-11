@@ -267,6 +267,28 @@ async function waitForBoot(serial, timeoutMs) {
 }
 
 /** The hidden Compose UI test on a freshly wiped emulator, started and stopped for this one check. */
+/**
+ * Results of `am instrument -r`: per test the last status code
+ * (0 passed, -2 failed, -1 error, -3/-4 ignored or assumption failure).
+ */
+function instrumentationCounts(output) {
+  const cases = new Map();
+  let current = {};
+  for (const line of String(output).split('\n')) {
+    const value = /^INSTRUMENTATION_STATUS: (class|test)=(.*)$/u.exec(line.trim());
+    if (value) current[value[1]] = value[2];
+    const code = /^INSTRUMENTATION_STATUS_CODE: (-?\d+)/u.exec(line.trim());
+    if (code && current.test) {
+      const status = Number(code[1]);
+      if (status !== 1) cases.set(`${current.class}.${current.test}`, status);
+      if (status !== 1) current = {};
+    }
+  }
+  const failures = [...cases].filter(([, status]) => status === -2 || status === -1).map(([key]) => key);
+  const skipped = [...cases].filter(([, status]) => status === -3 || status === -4).length;
+  return { total: cases.size - skipped, passed: cases.size - skipped - failures.length, failed: failures.length, failures };
+}
+
 async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) {
   const serial = `emulator-${port}`;
   await fs.appendFile(path.join(workspace, 'app/build.gradle.kts'), await fs.readFile(path.join(FIXTURE, 'acceptance/build.gradle.kts.append'), 'utf8'));
@@ -280,12 +302,25 @@ async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) 
   try {
     spawnSync('adb', ['-s', serial, 'wait-for-device'], { timeout: minutes(5) });
     if (!(await waitForBoot(serial, minutes(6)))) return { error: 'emulator did not boot' };
-    const results = path.join(workspace, 'app/build/outputs/androidTest-results');
-    const result = await run('./gradlew', ['--no-daemon', '--no-configuration-cache', 'connectedDebugAndroidTest'], {
-      cwd: workspace, env: gradleEnv(gradleHome, { ANDROID_SERIAL: serial }), timeoutMs: minutes(15), logFile,
+    // Only this emulator: Gradle's connected tests run on every attached device (a phone, other emulators).
+    const name = spawnSync('adb', ['-s', serial, 'emu', 'avd', 'name'], { encoding: 'utf8', timeout: 30_000 }).stdout?.split('\n')[0]?.trim();
+    if (name !== avd) return { error: `${serial} is "${name}", not the benchmark AVD ${avd}; not touching it` };
+    const built = await run('./gradlew', ['--no-daemon', '--no-configuration-cache', 'assembleDebug', 'assembleDebugAndroidTest'], {
+      cwd: workspace, env: gradleEnv(gradleHome), timeoutMs: minutes(15), logFile,
     });
-    const counts = junitCounts(await readXml(results));
-    return { exitCode: result.code, killed: result.killed, ...counts };
+    if (built.code !== 0) return { error: 'the app or the UI test does not build', exitCode: built.code, total: 0, passed: 0, failed: 0 };
+    for (const apk of ['app/build/outputs/apk/debug/app-debug.apk', 'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk']) {
+      const installed = spawnSync('adb', ['-s', serial, 'install', '-r', '-t', path.join(workspace, apk)], { encoding: 'utf8', timeout: minutes(3) });
+      await fs.appendFile(logFile, `adb install ${apk}: ${installed.stdout ?? ''}${installed.stderr ?? ''}\n`);
+      if (installed.status !== 0) return { error: `adb install failed for ${apk}`, total: 0, passed: 0, failed: 0 };
+    }
+    const instrument = await run('adb', ['-s', serial, 'shell', 'am', 'instrument', '-w', '-r', 'com.example.tictactoe.test/androidx.test.runner.AndroidJUnitRunner'], {
+      cwd: workspace, env: process.env, timeoutMs: minutes(10), logFile,
+    });
+    // A crash ends the run early: every test of the UI test file must have reported.
+    const expected = ((await fs.readFile(path.join(FIXTURE, 'acceptance/TicTacToeScreenTest.kt'), 'utf8')).match(/@Test\b/gu) ?? []).length;
+    const counts = instrumentationCounts(instrument.output);
+    return { exitCode: instrument.code, killed: instrument.killed, expected, ...counts, ...(counts.total < expected ? { error: `only ${counts.total} of ${expected} UI tests reported (crash?)` } : {}) };
   } finally {
     spawnSync('adb', ['-s', serial, 'emu', 'kill'], { timeout: 30_000 });
     await sleep(5_000);
@@ -535,7 +570,7 @@ async function main() {
         entry.ui = await judgeUi(workspace, { avd, port, headless, gradleHome, logFile: judgeLog });
         killDaemons(gradleHome);
       }
-      const uiGreen = task !== 'T4' || (entry.ui && !entry.ui.error && entry.ui.total > 0 && entry.ui.failed === 0);
+      const uiGreen = task !== 'T4' || (entry.ui && !entry.ui.error && entry.ui.total > 0 && entry.ui.total === entry.ui.expected && entry.ui.failed === 0);
       entry.verdict = entry.unit.testsModified ? 'TESTS-MODIFIED'
         : unitGreen && uiGreen && entry.taskStatus === 'done' ? 'PASS'
           : entry.hardKilled ? 'TIMEOUT' : 'FAIL';
