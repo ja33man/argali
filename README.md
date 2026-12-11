@@ -201,7 +201,7 @@ We ran ten local models as the coder of `/build` on a Kotlin Android app (one 11
 | `ornith-1.5:9b` | pass | **pass** | fail | Good fallback coder |
 | `nemotron-3.5-bolt:e4b` | pass | fail | fail | Its screen compiled and passed unit tests, but taps did nothing |
 | `qwen2.5-coder:14b`, `qwen3:8b`, `ministral-3:8b`, `mimo-v2.6:9b` | pass | fail | fail | |
-| `mistral-nemo:12b`, `glm4:9b`, `deepseek-coder-v2:16b-lite` | fail | fail | fail | Wrote code in their answers instead of calling tools |
+| `mistral-nemo:12b`, `glm4:9b`, `deepseek-coder-v2:16b-lite` | fail | fail | fail | Wrote code in their answers instead of calling tools; with the tool-use reminder they edit files but their code does not compile ([addendum](research/build-matrix-2026-12-11-tool-reminder/README.md)) |
 
 No model built the UI task, and size did not predict results. For a screen, keep a UI test or your own eyes in the loop.
 

@@ -1,0 +1,70 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+ UP-TO-DATE
+> Task :app:preDebugBuild> Task :app:preBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+ UP-TO-DATE
+> Task :app:processDebugNavigationResources> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+ UP-TO-DATE UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:27:27 Unresolved reference 'compareTo' on receiver of type 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:28:31 Assignment type mismatch: actual type is 'Position', but 'Int' was expected.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:32:27 Unresolved reference 'compareTo' on receiver of type 'Position'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:33:31 Assignment type mismatch: actual type is 'Position', but 'Int' was expected.
+
+> Task :app:compileDebugKotlin FAILED
+> Task :app:mergeExtDexDebug
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   
+> Kotlin compiler: UNRESOLVED_REFERENCE       Kotlin compiler error
+         Unresolved reference 'compareTo' on receiver of type 'Position'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt line 27
+
+> Run with * Try:
+
+> Run with --stacktrace option to get the stack trace.--info or  option to get more log output.
+--debug> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED31 actionable tasks: 14 executed, 17 up-to-date
+ in 16s

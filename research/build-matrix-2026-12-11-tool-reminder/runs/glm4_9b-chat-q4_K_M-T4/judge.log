@@ -1,0 +1,86 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+
+> Task :app:processDebugManifest UP-TO-DATE> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata> Task :app:generateDebugAssets UP-TO-DATE
+ NO-SOURCE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:writeDebugSigningConfigVersionse: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:5:34 Unresolved reference 'MaterialTheme'.
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:11:5 'onCreate' overrides nothing. Potential signatures for overriding:
+fun onCreate(savedInstanceState: Bundle?): Unit
+fun onCreate(p0: Bundle?, p1: PersistableBundle?): Unit
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:13:9 Unresolved reference 'setContent'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:11:47 Unresolved reference 'Bundle'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:14:13 Unresolved reference 'MaterialTheme'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:15:17 No value passed for parameter 'context'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:15:29 Argument type mismatch: actual type is '() -> Unit', but 'Int' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:17:21 @Composable invocations can only happen from the context of a @Composable function
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:6:34 Unresolved reference 'Button'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:7:34 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:20:22 Unresolved reference 'testTag' on receiver of type 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:22:17 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:24:47 Unresolved reference 'Alignment'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:30:9 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:32:33 Unresolved reference 'testTag'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:36:9 Unresolved reference 'Button'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:38:33 Unresolved reference 'testTag'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:40:13 Unresolved reference 'Text'.
+
+> Task :app:compileDebugKotlin FAILED
+> Task :app:mergeExtDexDebug
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+> 
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_IMPORT
+       Kotlin compiler error
+         Unresolved reference 'MaterialTheme'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/glm4_9b-chat-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt line 5
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).> 
+Get more help at https://help.gradle.org.
+
+BUILD FAILED in 18s
+31 actionable tasks: 14 executed, 17 up-to-date

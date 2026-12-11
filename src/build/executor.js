@@ -157,7 +157,7 @@ export function createBuildExecutor({
     /** Runs one coding agent with a fresh context. Returns its final answer. */
     async runAgent(prompt, { signal, fallback = false } = {}) {
       const model = withThink(fallback && fallbackClient ? fallbackClient : client, coderThink);
-      const stats = { model: model.model, calls: 0, promptTokens: 0, promptMs: 0, outputTokens: 0, outputMs: 0, loadMs: 0, thinkingChars: 0, toolCalls: 0, refused: 0 };
+      const stats = { model: model.model, toolMode: toolModes.get(model.model) ?? toolMode, calls: 0, promptTokens: 0, promptMs: 0, outputTokens: 0, outputMs: 0, loadMs: 0, thinkingChars: 0, toolCalls: 0, refused: 0 };
       const started = Date.now();
       let switchedToText = false;
       this.lastRun = stats;

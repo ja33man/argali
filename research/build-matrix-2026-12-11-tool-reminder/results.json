@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "startedAt": "2026-12-11T14:55:30.402Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 4,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "task": "T1",
+      "wallMs": 739099,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 36,
+        "promptTokens": 298086,
+        "promptMs": 441652,
+        "outputTokens": 5859,
+        "outputMs": 193154,
+        "toolCalls": 29,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 634806,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "llama",
+        "parameters": "12.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "task": "T3",
+      "wallMs": 379968,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 12,
+        "promptTokens": 86465,
+        "promptMs": 173808,
+        "outputTokens": 4568,
+        "outputMs": 149256,
+        "toolCalls": 10,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 323064,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "llama",
+        "parameters": "12.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 30,
+        "failed": 3,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCenterIsCornerZero",
+          "com.example.tictactoe.MinimaxAITest.xNeverLosesOverEveryMoveSequenceWhileOPlaysBest",
+          "com.example.tictactoe.MinimaxAITest.blocksOpponentWinInTheMiddleOfGame"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "task": "T4",
+      "wallMs": 228463,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 7,
+        "promptTokens": 36595,
+        "promptMs": 79142,
+        "outputTokens": 3631,
+        "outputMs": 116606,
+        "toolCalls": 1,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 195748,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "llama",
+        "parameters": "12.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "glm4:9b-chat-q4_K_M",
+      "task": "T1",
+      "wallMs": 443717,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 5,
+        "promptTokens": 21429,
+        "promptMs": 31155,
+        "outputTokens": 9148,
+        "outputMs": 233045,
+        "toolCalls": 1,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 264200,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "chatglm",
+        "parameters": "9.4B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "glm4:9b-chat-q4_K_M",
+      "task": "T3",
+      "wallMs": 292823,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 13,
+        "promptTokens": 80992,
+        "promptMs": 60161,
+        "outputTokens": 8194,
+        "outputMs": 205044,
+        "toolCalls": 1,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 265205,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "chatglm",
+        "parameters": "9.4B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "glm4:9b-chat-q4_K_M",
+      "task": "T4",
+      "wallMs": 229889,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 9,
+        "promptTokens": 57704,
+        "promptMs": 40984,
+        "outputTokens": 6608,
+        "outputMs": 165137,
+        "toolCalls": 4,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 206121,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "chatglm",
+        "parameters": "9.4B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "deepseek-coder-v2:16b-lite-instruct-q4_0",
+      "task": "T1",
+      "wallMs": 502765,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 9,
+        "promptTokens": 62164,
+        "promptMs": 47221,
+        "outputTokens": 12115,
+        "outputMs": 414484,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 461705,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "modelDetails": {
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "deepseek-coder-v2:16b-lite-instruct-q4_0",
+      "task": "T3",
+      "wallMs": 292813,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 6,
+        "promptTokens": 43015,
+        "promptMs": 43542,
+        "outputTokens": 6536,
+        "outputMs": 223530,
+        "toolCalls": 2,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 267072,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "modelDetails": {
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "deepseek-coder-v2:16b-lite-instruct-q4_0",
+      "task": "T4",
+      "wallMs": 274764,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 10,
+        "promptTokens": 77538,
+        "promptMs": 84551,
+        "outputTokens": 4151,
+        "outputMs": 134090,
+        "toolCalls": 15,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 218641,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "modelDetails": {
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

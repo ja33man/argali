@@ -1,0 +1,64 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+
+Daemon will be stopped at the end of the build Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+ UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources> Task :app:processDebugNavigationResources UP-TO-DATE
+
+> Task :app:parseDebugLocalResources UP-TO-DATE> Task :app:generateDebugRFile UP-TO-DATE
+ UP-TO-DATE
+> Task :app:javaPreCompileDebug> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+ UP-TO-DATE> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest
+ UP-TO-DATE> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources
+ UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata
+> Task :app:generateDebugAssets NO-SOURCE UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+ UP-TO-DATE
+> Task :app:mergeExtDexDebug> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T4/workspace/app/src/main/java/com/example/tictactoe/Status.kt:5:1 Missing return statement.
+
+
+
+> Task :app:compileDebugKotlin FAILED
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T4/workspace/build/reports/problems/problems-report.html
+FAILURE: 
+Build failed with an exception.
+
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').* What went wrong:
+A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+
+>    > Kotlin compiler: NO_RETURN_IN_FUNCTION_WITH_BLOCK_BODY
+
+       Kotlin compiler error         Missing return statement.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T4/workspace/app/src/main/java/com/example/tictactoe/Status.kt line 5
+
+* Try:
+Run with --stacktrace option to get the stack trace.
+> >  or --debugRun with --info option to get more log output.
+> Get more help at Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> https://help.gradle.org.
+
+BUILD FAILED in 13s
+31 actionable tasks: 1 executed, 30 up-to-date

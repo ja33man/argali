@@ -1,0 +1,3 @@
+- 2026-12-11 15:05 Slow prompt processing: mistral-nemo:12b-instruct-2407-q4_K_M spent 74% of the attempt processing prompts (14 steps, 134517 prompt tokens at 737 tok/s). The server likely cannot cache this model's prompt; a coder with prompt caching (see ollama-agent --setup) is usually several times faster.
+- 2026-12-11 15:09 T1 blocked after 3 attempt(s) (3 coder)
+- 2026-12-11 15:09 Build stopped: T1 is blocked and 3 task(s) depend on it (T2, T3, T4)

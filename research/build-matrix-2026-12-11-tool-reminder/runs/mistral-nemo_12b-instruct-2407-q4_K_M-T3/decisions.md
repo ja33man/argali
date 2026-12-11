@@ -1,0 +1,3 @@
+- 2026-12-11 15:19 Slow prompt processing: mistral-nemo:12b-instruct-2407-q4_K_M spent 59% of the attempt processing prompts (5 steps, 42150 prompt tokens at 497 tok/s). The server likely cannot cache this model's prompt; a coder with prompt caching (see argali --setup) is usually several times faster.
+- 2026-12-11 15:20 T3 blocked after 3 attempt(s) (3 coder)
+- 2026-12-11 15:20 Build stopped: T3 is blocked and 1 task(s) depend on it (T4)

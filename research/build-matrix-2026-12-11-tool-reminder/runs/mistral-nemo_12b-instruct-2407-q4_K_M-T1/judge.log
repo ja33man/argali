@@ -1,0 +1,67 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+
+> Task :app:mergeDebugJniLibFolders
+> Task :app:desugarDebugFileDependencies> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:32:29 Destructuring of type 'Pair<Pair<Player, Player>, Player>' requires operator function 'component3()'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:33:10 Conflicting overloads:
+fun Pair<Player, Player>.component3(): Player
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:33:58 Unresolved reference 'third'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:35:10 Conflicting overloads:
+fun Pair<Player, Player>.component3(): Player
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:35:58 Unresolved reference 'third'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:38:5 Comparison of incompatible enums 'Pair<Player, Player>' and 'Player' is always unsuccessful.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt:38:43 Return type mismatch: expected 'Player?', actual 'Pair<Player, Player>'.
+> Task :app:compileDebugKotlin FAILED
+> Task :app:mergeExtDexDebug
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/build/reports/problems/problems-report.html
+
+* What went wrong:
+
+FAILURE: Build failed with an exception.
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork> Kotlin compiler: COMPONENT_FUNCTION_MISSING
+       Kotlin compiler error
+
+            Destructuring of type 'Pair<Pair<Player, Player>, Player>' requires operator function 'component3()'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11-tool-reminder/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T1/workspace/app/src/main/java/com/example/tictactoe/Board.kt line 32
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 42s
+26 actionable tasks: 9 executed, 17 up-to-date
