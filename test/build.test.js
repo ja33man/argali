@@ -1049,3 +1049,44 @@ describe('later-task names in new tests', () => {
     assert.deepEqual(await orchestrator._testsUsingLaterNames(task, plan), [{ file: 'app/src/test/a/BoardTest.kt', names: ['GameState'] }]);
   });
 });
+
+describe('removeTestCasesUsing', () => {
+  it('cuts Kotlin test cases and helpers that use a name, keeps the rest', async () => {
+    const { removeTestCasesUsing } = await import('../src/build/autofix.js');
+    const src = [
+      'package a',
+      'import com.x.GameState',
+      'class BoardTest {',
+      '    @Test',
+      '    fun emptyBoard() {',
+      '        assertEquals(9, Board().cells.size) // { brace in comment',
+      '    }',
+      '',
+      '    // uses the game',
+      '    @Test',
+      '    fun firstMove() {',
+      '        val s = GameState.initial()',
+      '        assertEquals("{}", s.toString())',
+      '    }',
+      '}',
+    ].join('\n');
+    const result = removeTestCasesUsing('BoardTest.kt', src, ['GameState']);
+    assert.deepEqual(result.removed, ['firstMove']);
+    assert.doesNotMatch(result.content, /GameState|firstMove|uses the game/u);
+    assert.match(result.content, /fun emptyBoard\(\)[\s\S]*\n\}$/u);
+  });
+
+  it('cuts Python test functions by indentation and JS test calls by brackets', async () => {
+    const { removeTestCasesUsing } = await import('../src/build/autofix.js');
+    const py = 'import pytest\n\ndef test_a():\n    assert Store().items == []\n\n@pytest.mark.slow\ndef test_b():\n    g = Game()\n    assert g\n\ndef test_c():\n    assert 1\n';
+    const pyResult = removeTestCasesUsing('tests/test_store.py', py, ['Game']);
+    assert.deepEqual(pyResult.removed, ['test_b']);
+    assert.match(pyResult.content, /def test_a[\s\S]*def test_c/u);
+    assert.doesNotMatch(pyResult.content, /slow|Game\(/u);
+    const js = "describe('s', () => {\n  it('keeps', () => { expect(store()).toEqual([]); });\n  it('drops', () => {\n    const g = new Game();\n  });\n});\n";
+    const jsResult = removeTestCasesUsing('a.test.js', js, ['Game']);
+    assert.deepEqual(jsResult.removed, ['drops']);
+    assert.match(jsResult.content, /it\('keeps'/u);
+    assert.doesNotMatch(jsResult.content, /Game/u);
+  });
+});

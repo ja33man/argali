@@ -173,3 +173,99 @@ export function qualifyProjectImports(content, lineNumbers, declarations) {
   }
   return { content: lines.join('\n'), fixed: fixed.reverse() };
 }
+
+/** Index of the bracket that closes the one at `open` (same kind), skipping strings and comments; -1 if none. */
+function matchBracket(text, open) {
+  const pairs = { '{': '}', '(': ')' };
+  const opener = text[open];
+  const closer = pairs[opener];
+  let depth = 0;
+  for (let i = open; i < text.length; i += 1) {
+    const c = text[i];
+    if (c === '/' && text[i + 1] === '/') { i = text.indexOf('\n', i); if (i === -1) return -1; continue; }
+    if (c === '/' && text[i + 1] === '*') { i = text.indexOf('*/', i + 2); if (i === -1) return -1; i += 1; continue; }
+    if (c === '"' || c === "'" || c === '`') {
+      const triple = text.startsWith(c.repeat(3), i);
+      const end = triple ? text.indexOf(c.repeat(3), i + 3) : (() => { let j = i + 1; while (j < text.length && text[j] !== c && text[j] !== '\n') j += text[j] === '\\' ? 2 : 1; return j; })();
+      if (end === -1) return -1;
+      i = triple ? end + 2 : end;
+      continue;
+    }
+    if (c === opener) depth += 1;
+    else if (c === closer) {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+/** Start of the line containing `index`, extended upwards over annotations, decorators and comment lines. */
+function blockStart(text, index) {
+  let start = text.lastIndexOf('\n', index - 1) + 1;
+  for (;;) {
+    if (start === 0) return 0;
+    const prevStart = text.lastIndexOf('\n', start - 2) + 1;
+    const prev = text.slice(prevStart, start - 1).trim();
+    if (/^(@\w|#\[|\[\w|\/\/|\/\*|\*|\*\/|#(?!\[))/u.test(prev)) start = prevStart;
+    else return start;
+  }
+}
+
+/**
+ * Deletes the test cases and helper functions of a test file that use any of
+ * `names`, and import lines of those names, without a model. Brace languages
+ * (Kotlin, Java, JS/TS, Go, Rust, C#, Swift) are cut by matching brackets,
+ * Python by indentation. Returns { content, removed } with the removed case
+ * names; content is unchanged when the file cannot be parsed safely.
+ */
+export function removeTestCasesUsing(file, content, names) {
+  const list = [...names];
+  if (!list.length) return { content, removed: [] };
+  const uses = (text) => list.some((name) => new RegExp(`(?<![\\w$.])${name}(?![\\w$])`, 'u').test(text.replace(/\/\/.*$/gmu, '').replace(/^\s*#.*$/gmu, '')));
+  const cuts = [];
+  const removed = [];
+  if (/\.py$/u.test(file)) {
+    const lines = content.split('\n');
+    for (let i = 0; i < lines.length; i += 1) {
+      const match = /^(\s*)(async\s+)?def\s+(\w+)\s*\(/u.exec(lines[i]);
+      if (!match) continue;
+      const indent = match[1].length;
+      let end = i + 1;
+      while (end < lines.length && (lines[end].trim() === '' || lines[end].length - lines[end].trimStart().length > indent)) end += 1;
+      let start = i;
+      while (start > 0 && /^\s*@/u.test(lines[start - 1])) start -= 1;
+      if (uses(lines.slice(i, end).join('\n'))) {
+        cuts.push([start, end]);
+        removed.push(match[3]);
+      }
+      i = end - 1;
+    }
+    const kept = lines.filter((_, index) => !cuts.some(([a, b]) => index >= a && index < b));
+    return { content: dropImports(kept.join('\n'), list), removed };
+  }
+  // Function declarations and test-case calls; the block is the following {...} or (...).
+  const starts = /\b(fun|function|func|fn|void|def)\s+[\w$`]+[^\n{;]*\{|(?<![\w.])(it|test)(\.each\([^)]*\))?\s*\(|@Test\b[^\n]*\n\s*(public\s+)?void\s+\w+\s*\([^)]*\)[^{]*\{/gu;
+  for (const match of content.matchAll(starts)) {
+    const at = match.index;
+    if (cuts.some(([a, b]) => at >= a && at < b)) continue;
+    const bracket = match[0].endsWith('{') ? at + match[0].length - 1 : at + match[0].length - 1;
+    const close = matchBracket(content, bracket);
+    if (close === -1) return { content, removed: [] };
+    const start = blockStart(content, at);
+    let end = close + 1;
+    if (content[end] === ';') end += 1;
+    if (content[end] === '\n') end += 1;
+    const body = content.slice(at, end);
+    if (!uses(body)) continue;
+    cuts.push([start, end]);
+    removed.push(/(?:fun|function|func|fn|void|def)\s+`?([\w$ ]+?)`?\s*[(<]/u.exec(match[0])?.[1] ?? /\(\s*(['"`])(.*?)\1/u.exec(body)?.[2] ?? 'test');
+  }
+  let result = content;
+  for (const [a, b] of cuts.sort((x, y) => y[0] - x[0])) result = result.slice(0, a) + result.slice(b);
+  return { content: dropImports(result, list).replace(/\n{3,}/gu, '\n\n'), removed };
+}
+
+function dropImports(content, names) {
+  return content.split('\n').filter((line) => !names.some((name) => new RegExp(`^\\s*import\\s+(static\\s+)?[\\w.]*\\b${name};?\\s*$`, 'u').test(line))).join('\n');
+}

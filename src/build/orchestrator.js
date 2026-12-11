@@ -21,7 +21,7 @@ import { buildCommandAllowlist } from './executor.js';
 import { applyTemplate, chooseTemplate, fillPlaceholders, listTemplates, misplacedFiles, packageNameFor, placeInTemplate } from './templates.js';
 import { detectToolchains, hasExecutable } from '../project-context.js';
 import { formatFailures, readJUnitFailures } from './junit.js';
-import { addMissingTestImports, projectDeclarations, qualifyProjectImports, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
+import { addMissingTestImports, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
 import { checkArchitecture, checkTasks, ensureModuleTests, ensureTaskTests, isTestFile, topologicalOrder, countTestCases } from './checks.js';
 import { BuildStore, renderArchitecture, renderBrief, renderContract, renderPlan } from './store.js';
 
@@ -1086,6 +1086,24 @@ verdict: test_wrong if the test expects something the contract or the game rules
   /** Tests may not use what a later task writes: the coder of this task could never make them compile. */
   async _removeLaterNameTests(task, plan, context, budget) {
     let later = await this._testsUsingLaterNames(task, plan);
+    if (later.length) {
+      // First without a model: cut the cases out, the way an IDE would.
+      const removed = [];
+      for (const { file, names } of later) {
+        const content = await this.executor.readFile(file);
+        const result = removeTestCasesUsing(file, content, names);
+        if (!result.removed.length || countTestCases(file, result.content) === 0) continue;
+        await fs.writeFile(path.join(this.workspace, file), result.content);
+        removed.push(...result.removed);
+      }
+      if (removed.length) {
+        task.removedTests = [...new Set([...(task.removedTests ?? []), ...removed])];
+        task.testRevision = (task.testRevision ?? 0) + 1;
+        this.io.info?.(`${task.id}: removed test case(s) that use a later task's code: ${removed.join(', ')}`);
+        await this.store.decision(`${task.id}: removed test case(s) using later-task names: ${removed.join(', ')}`);
+        later = await this._testsUsingLaterNames(task, plan);
+      }
+    }
     if (later.length) {
       const names = [...new Set(later.flatMap((item) => item.names))];
       this.io.info?.(`${task.id}: the tests use ${names.join(', ')}, which a later task writes; the author removes those cases`);
