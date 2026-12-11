@@ -152,7 +152,26 @@ export function errorSignature(verification) {
  * as a missing import of `assertThrows`. A name the contracts define is the
  * code's to provide.
  */
-export function testOwnedCompileErrors(errorLines, testFiles, contractText = '', testContents = {}) {
+/**
+ * Names the files of other unfinished tasks define, by file base name
+ * (`GameState.kt` -> `GameState`): a test of this task may not use them,
+ * because the coder of this task may not write those files.
+ */
+export function laterTaskNames(plan, task) {
+  const names = new Set();
+  for (const other of plan?.tasks ?? []) {
+    if (other.id === task.id || other.status === 'done') continue;
+    for (const file of other.files ?? []) {
+      if (isTestFile(file)) continue;
+      const base = path.basename(file).replace(/\.[^.]+$/u, '');
+      if (/^[A-Za-z_]\w*$/u.test(base)) names.add(base);
+    }
+  }
+  for (const file of task.files ?? []) names.delete(path.basename(file).replace(/\.[^.]+$/u, ''));
+  return names;
+}
+
+export function testOwnedCompileErrors(errorLines, testFiles, contractText = '', testContents = {}, laterNames = new Set()) {
   const testNames = new Set(testFiles.map((file) => path.basename(file)));
   const contents = Object.fromEntries(Object.entries(testContents).map(([file, text]) => [path.basename(file), text]));
   const owned = [];
@@ -160,7 +179,8 @@ export function testOwnedCompileErrors(errorLines, testFiles, contractText = '',
     const match = /([\w.-]+\.\w+):\d+(?::\d+)?:? *Unresolved reference:? *'?`?([\w$]+)/u.exec(line);
     if (match && testNames.has(match[1])) {
       const name = match[2];
-      if (!new RegExp(`\\b${name.replace(/\$/gu, '\\$')}\\b`, 'u').test(contractText)) owned.push(line.trim());
+      // A name of a later task is the test's mistake even when the module's contract defines it.
+      if (laterNames.has(name) || !new RegExp(`\\b${name.replace(/\$/gu, '\\$')}\\b`, 'u').test(contractText)) owned.push(line.trim());
       continue;
     }
     // A call to a helper the test file defines itself, used wrongly: only the test can be fixed.
@@ -1117,7 +1137,7 @@ Rules:
 - Make the data match the comment: if a comment says which positions or values are used, build exactly those.
 - For every assertion, work out the expected value by hand from the rules and write that reasoning as a short comment (e.g. the board after each move). Do not guess.
 - Prefer small, independent test cases (one behaviour each), including at least one error case from the contract.
-- Read existing implementation files only to see what already exists; the code for this task may not exist yet, so the tests may not compile until it is written. Do not run the tests.
+- Read existing implementation files only to see what already exists; the code for this task may not exist yet, so the tests may not compile until it is written. Do not run the tests.${(() => { const later = [...laterTaskNames(plan, task)]; return later.length ? `\n- Use only code this task writes or that already exists. Later tasks write ${later.join(', ')}: do not use them in these tests, even if the contract describes them.` : ''; })()}
 - Write the test files with write_file and end with one sentence listing the test cases.`, { signal: this.signal, fallback: true });
     task.testsAuthoredBy = this.executor.fallbackModel;
     await this.store.decision(`${task.id}: tests written by ${this.executor.fallbackModel}${reason ? ' (rewrite after arbitration)' : ''}`);
@@ -1484,7 +1504,7 @@ For every assertion, recompute the expected value from the contract and the inpu
           }
           const testContents = {};
           for (const file of testFiles) testContents[file] = (await this.executor.readFile(file).catch(() => undefined)) ?? '';
-          const testErrors = task.testsWritten ? testOwnedCompileErrors(errors, testFiles, this._contractText(task, context), testContents) : [];
+          const testErrors = task.testsWritten ? testOwnedCompileErrors(errors, testFiles, this._contractText(task, context), testContents, laterTaskNames(plan, task)) : [];
           if (testErrors.length && (await this._fixTestImports(task)).length) {
             // A missing import, fixed without a model; the coder retries with the same attempt.
             task.attempts -= 1;

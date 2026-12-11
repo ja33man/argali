@@ -1018,3 +1018,20 @@ describe('test-owned compile errors: misuse of a helper the test defines', () =>
     assert.deepEqual(testOwnedCompileErrors(errors, ['BoardTest.kt'], 'fun place(position: Position, player: Player): Board', { 'BoardTest.kt': test }), []);
   });
 });
+
+describe('tests that use a later task', () => {
+  it('treats an unresolved name from a later task as the test author\'s mistake', async () => {
+    const { laterTaskNames } = await import('../src/build/orchestrator.js');
+    const plan = { tasks: [
+      { id: 'T1', status: 'in_progress', files: ['app/src/main/a/Board.kt', 'app/src/test/a/BoardTest.kt'] },
+      { id: 'T2', status: 'pending', files: ['app/src/main/a/GameState.kt', 'app/src/test/a/GameStateTest.kt'] },
+      { id: 'T0', status: 'done', files: ['app/src/main/a/Player.kt'] },
+    ] };
+    const later = laterTaskNames(plan, plan.tasks[0]);
+    assert.deepEqual([...later], ['GameState']);
+    const errors = ["e: BoardTest.kt:208:17 Unresolved reference 'GameState'."];
+    // The module contract defines GameState, so without the plan this would be the coder's job.
+    assert.equal(testOwnedCompileErrors(errors, ['app/src/test/a/BoardTest.kt'], 'class GameState', {}, later).length, 1);
+    assert.equal(testOwnedCompileErrors(errors, ['app/src/test/a/BoardTest.kt'], 'class GameState', {}).length, 0);
+  });
+});
