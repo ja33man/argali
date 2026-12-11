@@ -18,7 +18,7 @@
  */
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, promises as fs } from 'node:fs';
+import { existsSync, promises as fs, realpathSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -86,6 +86,12 @@ function run(command, args, { cwd, env, timeoutMs, logFile }) {
 /** Stops build daemons (Gradle, Kotlin) that run with the benchmark's Gradle home. */
 function killDaemons(gradleHome) {
   spawnSync('pkill', ['-f', gradleHome]);
+  // The sandbox starts Gradle with the real path; the Gradle home may be reached through a link.
+  let real = gradleHome;
+  try {
+    real = realpathSync(path.dirname(gradleHome));
+  } catch {}
+  if (real !== path.dirname(gradleHome)) spawnSync('pkill', ['-f', real]);
 }
 
 // ---------------------------------------------------------------- workspace
