@@ -70,6 +70,7 @@ export function createBuildExecutor({
   onAgentEvent,
   onAgentText,
   coderThink,
+  pruneStale = true,
 }) {
   const checkpoints = new CheckpointStore(workspace, dataDir ? { dataDir } : {});
   let allowed = [];
@@ -174,11 +175,16 @@ export function createBuildExecutor({
           stats.toolCalls += 1;
           // The text protocol worked for this model where the native one did not: keep it for later runs.
           if (switchedToText) toolModes.set(model.model, 'text');
+        } else if (event.type === 'prune') {
+          stats.prunedChars = (stats.prunedChars ?? 0) + event.chars;
+        } else if (event.type === 'tool_result') {
+          // Where the context goes: result size per tool.
+          stats.toolChars ??= {};
+          stats.toolChars[event.name] = (stats.toolChars[event.name] ?? 0) + String(event.content ?? '').length;
+          if (!event.ok && /^Refused|^User denied/u.test(String(event.content))) stats.refused += 1;
         } else if (event.type === 'tool_mode') {
           switchedToText = event.mode === 'text';
           stats.toolMode = event.mode;
-        } else if (event.type === 'tool_result' && !event.ok && /^Refused|^User denied/u.test(String(event.content))) {
-          stats.refused += 1;
         }
         stats.wallMs = Date.now() - started;
         onAgentEvent?.(event);
@@ -194,6 +200,7 @@ export function createBuildExecutor({
         client: model,
         tools: runTools,
         requireToolUse: true,
+        pruneStale: pruneStale,
         maxToolRounds,
         contextWindow,
         toolMode: toolModes.get(model.model) ?? toolMode,

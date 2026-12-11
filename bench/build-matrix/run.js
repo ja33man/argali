@@ -305,6 +305,11 @@ async function runMetrics(workspace) {
     if (!String(entry.phase).startsWith('task:') || !entry.run) continue;
     metrics.attempts += 1;
     for (const key of ['calls', 'promptTokens', 'promptMs', 'outputTokens', 'outputMs', 'toolCalls', 'refused']) metrics[key] += entry.run[key] ?? 0;
+    metrics.prunedChars = (metrics.prunedChars ?? 0) + (entry.run.prunedChars ?? 0);
+    for (const [tool, chars] of Object.entries(entry.run.toolChars ?? {})) {
+      metrics.toolChars ??= {};
+      metrics.toolChars[tool] = (metrics.toolChars[tool] ?? 0) + chars;
+    }
     if (entry.run.watchdog) metrics.watchdog += 1;
   }
   metrics.modelMs = metrics.promptMs + metrics.outputMs;
@@ -400,6 +405,28 @@ function summarize(results, meta) {
       return `| ${item.model} | ${item.task} | ${m.attempts} | ${m.calls} | ${m.promptTokens} | ${m.outputTokens} | ${(m.promptMs / 1000).toFixed(0)} | ${(m.outputMs / 1000).toFixed(0)} | ${m.toolCalls} | ${m.refused} | ${m.importFixes} | ${m.watchdog} | ${(m.stopReason ?? (item.hardKilled ? 'hard kill' : '')).replace(/\|/gu, '/')} |`;
     }),
     '',
+    '## Where tool output goes',
+    '',
+    'Characters returned by each tool, summed over all runs (what the models had to read), and characters removed as stale.',
+    '',
+    ...(() => {
+      const totals = {};
+      let pruned = 0;
+      for (const item of results) {
+        pruned += item.metrics?.prunedChars ?? 0;
+        for (const [tool, chars] of Object.entries(item.metrics?.toolChars ?? {})) totals[tool] = (totals[tool] ?? 0) + chars;
+      }
+      const all = Object.values(totals).reduce((a, b) => a + b, 0);
+      if (!all) return ['(no tool output recorded)', ''];
+      return [
+        '| Tool | Characters | Share |',
+        '|---|---|---|',
+        ...Object.entries(totals).sort((a, b) => b[1] - a[1]).map(([tool, chars]) => `| ${tool} | ${chars} | ${Math.round((chars / all) * 100)}% |`),
+        '',
+        `Stale tool output removed from prompts: ${pruned} characters.`,
+        '',
+      ];
+    })(),
     'Verdicts: PASS = task done by the orchestrator and the judge reran all tests green (and the UI test for T4) with the original test files; FAIL = otherwise; TIMEOUT = the hard per-run kill fired; TESTS-MODIFIED = tests were changed (restored before judging, never a pass).',
   ];
   return lines.join('\n');

@@ -18,9 +18,10 @@ import {
   CONTRACT_CHECK_SCHEMA,
 } from './schemas.js';
 import { buildCommandAllowlist } from './executor.js';
-import { applyTemplate, chooseTemplate, fillPlaceholders, listTemplates, misplacedFiles, packageNameFor, placeInTemplate } from './templates.js';
+import { applyTemplate, chooseTemplate, fillPlaceholders, listTemplates, misplacedFiles, packageNameFor, placeInTemplate, templateGotchas } from './templates.js';
 import { detectToolchains, hasExecutable } from '../project-context.js';
 import { formatFailures, readJUnitFailures } from './junit.js';
+import { gotchasFor, learnErrors, learnedFor, parseGotchas, renderGotchas } from './gotchas.js';
 import { addMissingTestImports, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
 import { checkArchitecture, checkTasks, ensureModuleTests, ensureTaskTests, isTestFile, topologicalOrder, countTestCases } from './checks.js';
 import { BuildStore, renderArchitecture, renderBrief, renderContract, renderPlan } from './store.js';
@@ -845,6 +846,9 @@ Rules:
       throw new Error(`The build environment is missing tools: ${missing.join('; ')}. Install them (or change the stack in ${'.argali/build/architecture.json'}) and run /build resume.`);
     }
     this.executor.setAllowedCommands?.(buildCommandAllowlist(context.architecture.stack));
+    // Conditional pitfalls: the template's GOTCHAS.md plus mistakes that came back in this build.
+    this._gotchaSections = parseGotchas(await templateGotchas((state.template ?? context.architecture.template)?.trim()));
+    this._learned = (await this.store.readJson('gotchas.json')) ?? {};
     const plan = await this.store.readJson('plan.json');
     const template = (state.template ?? context.architecture.template)?.trim();
     if (template && !state.templateApplied) {
@@ -894,6 +898,11 @@ Rules:
     return 'integrate';
   }
 
+  /** The pitfalls section for a prompt about `files`, for 'code' (coder) or 'tests' (test author). */
+  _gotchas(files, role) {
+    return renderGotchas([...gotchasFor(this._gotchaSections ?? [], files, role), ...learnedFor(this._learned, files)]);
+  }
+
   _taskPrompt(task, plan, { brief, architecture, contracts }, feedback, filesText) {
     const module = architecture.modules.find((item) => item.name === task.module);
     const contract = contracts[task.module];
@@ -926,6 +935,7 @@ ${filesText ? `
 These are the files as they are right now; do not read them again unless you changed them.
 ${filesText}
 ` : ''}
+${this._gotchas(task.files.filter((file) => !isTestFile(file)), 'code')}
 # How to work
 1. ${filesText ? 'The task\'s files are shown above. Read' : 'Read any of the listed files that already exist, and'} the files of modules you call${filesText ? ' when you need more than their contracts' : ''}.
 2. ${task.testsWritten ? `The tests (${task.files.filter(isTestFile).join(', ')}) are already written and locked: you cannot change them. Write the implementation that makes them pass. If you are sure a test is wrong, stop and start your final answer with "The test is wrong:" and the reason; the build sends it back to the test author.` : 'Write the tests for this task in its test file, then the implementation.'} Follow the contract exactly: names, signatures, return values, errors.
@@ -1170,7 +1180,7 @@ verdict: test_wrong if the test expects something the contract or the game rules
 ${reason}
 
 ${contract ? clip(renderContract(contract), 4_000) : ''}
-
+${this._gotchas(tests, 'tests')}
 Rules:
 - Change ONLY the test cases named above, with edit_file. Every other test stays exactly as it is.
 - When a test case must be deleted, remove the whole test function including its annotation and comments.
@@ -1194,7 +1204,7 @@ Language: ${architecture.stack.language}; test framework: ${architecture.stack.t
 
 ${contract ? clip(renderContract(contract), 5_000) : ''}
 ${dependencies.length ? `\n# Contracts of code the tests may use\n${clip(dependencies.map(renderContract).join('\n'), 3_000)}` : ''}
-${reason ? `\n# Why the tests are being (re)written\n${reason}\n` : ''}
+${reason ? `\n# Why the tests are being (re)written\n${reason}\n` : ''}${this._gotchas(tests, 'tests')}
 Rules:
 - Test only behaviour stated in the contract and the task. Use exactly the contract's names and signatures. Do not invent expectations for situations the contract does not describe.
 - Make the data match the comment: if a comment says which positions or values are used, build exactly those.
@@ -1546,6 +1556,9 @@ For every assertion, recompute the expected value from the contract and the inpu
         }
         if (!verification.ok) {
           const errors = extractErrorLines(verification.output);
+          // Remember compile errors: one that comes back is shown as a pitfall to later attempts and tasks.
+          this._learned = learnErrors(this._learned ?? {}, errors);
+          await this.store.writeJson('gotchas.json', this._learned);
           run.lastError = errors[0] ?? verification.problems.join('; ');
           io.info?.(`${task.id}: ${run.lastError}`);
           run.feedback = `${verification.problems.map((item) => `- ${item}`).join('\n')}${errors.length ? `\n\nErrors to fix first:\n${errors.join('\n')}` : ''}\n\nEnd of the output of \`${verification.command}\`:\n${verification.output.slice(-2_500)}`;

@@ -112,7 +112,7 @@ export async function applyTemplate(name, workspace, { appName, packageName }) {
   const values = { appName, packageName };
   const written = [];
   for (const relative of await walk(source)) {
-    if (relative === 'TEMPLATE.md' || relative === 'template.json') continue;
+    if (relative === 'TEMPLATE.md' || relative === 'template.json' || relative === 'GOTCHAS.md') continue;
     const target = path.join(workspace, fillPlaceholders(relative, values));
     try {
       await fs.stat(target);
@@ -131,4 +131,14 @@ export async function applyTemplate(name, workspace, { appName, packageName }) {
     written.push(path.relative(workspace, target).split(path.sep).join('/'));
   }
   return written;
+}
+
+/** A template's GOTCHAS.md (conditional pitfalls for coder and test author), or '' when it has none. */
+export async function templateGotchas(name) {
+  if (!name || !/^[\w-]+$/u.test(name)) return '';
+  try {
+    return await fs.readFile(path.join(TEMPLATES_DIR, name, 'GOTCHAS.md'), 'utf8');
+  } catch {
+    return '';
+  }
 }

@@ -1,4 +1,5 @@
 import { getToolSchemas } from './tools.js';
+import { pruneStaleResults } from './context-prune.js';
 import {
   findEmbeddedToolCall,
   parseTextToolCalls,
@@ -99,6 +100,8 @@ const MAX_EMPTY_RESPONSE_RETRIES = 1;
 const MAX_FORMAT_CORRECTIONS = 2;
 /** Reminders for a run that must use tools but tried to finish without any (the second one switches to text tool mode). */
 const MAX_TOOL_USE_REMINDERS = 2;
+/** Prune stale tool results once at least this many characters would go. */
+const DEFAULT_PRUNE_MIN_CHARS = 2_000;
 const CONTEXT_OVERFLOW_RATIO = 0.95;
 const MAX_FEEDBACK_OUTPUT_CHARS = 1_000;
 const MAX_FEEDBACK_SOURCE_CHARS = 500;
@@ -232,6 +235,7 @@ export class OllamaAgent {
     toolMode = 'native',
     maxOutputTokens = DEFAULT_MAX_OUTPUT_TOKENS,
     requireToolUse = false,
+    pruneStale = false,
   } = {}) {
     if (!client || typeof client.chat !== 'function') {
       throw new Error('An Ollama chat client is required');
@@ -252,6 +256,8 @@ export class OllamaAgent {
     this.maxOutputTokens = maxOutputTokens;
     // For runs that must act (a build task): an answer without any tool call is not accepted at once.
     this.requireToolUse = requireToolUse;
+    // Drop tool results that later steps made stale (see context-prune.js); a number is the minimum saving in characters.
+    this.pruneStale = pruneStale === true ? DEFAULT_PRUNE_MIN_CHARS : pruneStale || 0;
     this.setToolSchemas(toolSchemas ?? tools.schemas ?? getToolSchemas());
     this.history = [];
     this.charsPerToken = DEFAULT_CHARS_PER_TOKEN;
@@ -315,6 +321,11 @@ export class OllamaAgent {
     try {
       while (true) {
         if (signal?.aborted) throw new Error('Request cancelled');
+        if (this.pruneStale) {
+          // Only once enough is stale: each change early in the prompt costs one cache rebuild.
+          const saved = pruneStaleResults(messages, { minChars: this.pruneStale });
+          if (saved) onEvent?.({ type: 'prune', chars: saved });
+        }
         this._compact(messages, runStart, onEvent);
 
         const filter = new StreamFilter({ onText, onThinking });
