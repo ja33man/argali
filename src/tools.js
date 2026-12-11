@@ -1,4 +1,5 @@
 import { promises as fs } from 'node:fs';
+import { condenseOutput } from './output-condense.js';
 import path from 'node:path';
 import { runSandboxedCommand } from './sandbox.js';
 import { unifiedDiff } from './diff.js';
@@ -759,6 +760,7 @@ export function createToolRegistry({
         ...(sandboxHome ? { home: sandboxHome } : {}),
         ...(commandEnv ? { env: commandEnv } : {}),
       });
+      const realWorkspace = await fs.realpath(workspace).catch(() => workspace);
       const status = result.timedOut
         ? 'Command timed out'
         : result.outputLimitExceeded
@@ -766,7 +768,8 @@ export function createToolRegistry({
           : `Command exited with code ${String(result.exitCode)}`;
       return {
         ok: result.exitCode === 0 && !result.timedOut && !result.outputLimitExceeded,
-        content: `${status}\n${limitMiddle(result.output ?? '', MAX_COMMAND_RESULT_CHARS)}`.trim(),
+        // Build and test logs are mostly progress lines: the model gets the errors, failures and the end.
+        content: `${status}\n${limitMiddle(condenseOutput(result.output ?? '', { root: realWorkspace }), MAX_COMMAND_RESULT_CHARS)}`.trim(),
       };
     },
   };

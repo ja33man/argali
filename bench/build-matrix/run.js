@@ -158,8 +158,8 @@ async function worker(config) {
   const { describeEnvironment } = await import(path.join(ROOT, 'src/project-context.js'));
   const { passthroughEnv } = await import(path.join(ROOT, 'src/sandbox.js'));
   const { summarizeArgs } = await import(path.join(ROOT, 'src/summaries.js'));
-  const { workspace, model, host, dataDir, sandboxHome, taskMs, attemptMs, toolMode, numCtx } = config;
-  const client = new OllamaClient({ baseUrl: host, model, numCtx, timeoutMs: attemptMs, think: false });
+  const { workspace, model, host, dataDir, sandboxHome, taskMs, attemptMs, toolMode, numCtx, temperature } = config;
+  const client = new OllamaClient({ baseUrl: host, model, numCtx, timeoutMs: attemptMs, think: false, ...(temperature === undefined ? {} : { temperature }) });
   const t0 = Date.now();
   const ts = () => `[${((Date.now() - t0) / 1000).toFixed(0)}s]`;
   const io = {
@@ -427,7 +427,7 @@ function summarize(results, meta) {
   const lines = [
     `# Build-mode model matrix ${meta.startedAt}`,
     '',
-    `Project: E06 tic-tac-toe (Kotlin, Jetpack Compose). Ollama ${meta.ollamaVersion} at <ollama-host>. num_ctx ${meta.numCtx}, think off, task budget ${meta.taskMinutes} min / 12 runs, attempt limit ${meta.attemptMinutes} min, no fallback model, tests frozen, no task review.`,
+    `Project: E06 tic-tac-toe (Kotlin, Jetpack Compose). Ollama ${meta.ollamaVersion} at <ollama-host>. num_ctx ${meta.numCtx}, temperature ${meta.temperature ?? 'model default'}, think off, task budget ${meta.taskMinutes} min / 12 runs, attempt limit ${meta.attemptMinutes} min, no fallback model, tests frozen, no task review.`,
     '',
     'Cell: verdict, unit tests passed/total (all project tests), UI tests on a fresh emulator (T4), attempts, wall time.',
     '',
@@ -484,6 +484,8 @@ async function main() {
   const attemptMinutes = Number(option(args, 'attempt-minutes', '6'));
   const totalHours = Number(option(args, 'total-hours', '7'));
   const numCtx = Number(option(args, 'num-ctx', '16384'));
+  const temperatureOption = option(args, 'temperature', undefined);
+  const temperature = temperatureOption === undefined ? undefined : Number(temperatureOption);
   const avd = option(args, 'avd', 'ollamacli_bench');
   const port = Number(option(args, 'emulator-port', '5600'));
   const headless = args.includes('--headless');
@@ -493,7 +495,7 @@ async function main() {
   const statePath = path.join(out, 'results.json');
   const previous = JSON.parse(await fs.readFile(statePath, 'utf8').catch(() => '{}'));
   const ollamaVersion = (await fetch(`${host}/api/version`).then((r) => r.json()).catch(() => ({}))).version ?? 'unknown';
-  const meta = previous.meta ?? { startedAt: new Date().toISOString(), ollamaVersion, numCtx, taskMinutes, attemptMinutes, totalHours, fixture: 'e06-tictactoe' };
+  const meta = previous.meta ?? { startedAt: new Date().toISOString(), ollamaVersion, numCtx, temperature: temperature ?? 'model default', taskMinutes, attemptMinutes, totalHours, fixture: 'e06-tictactoe' };
   const results = previous.results ?? [];
   const deadline = Date.now() + totalHours * 3_600_000;
   // One Gradle home for all runs (the wrapper and dependencies download once); daemons are killed between runs.
@@ -542,7 +544,7 @@ async function main() {
       const started = Date.now();
       const clock = { wall: Date.now(), mono: process.hrtime.bigint() };
       const config = {
-        workspace, model, host, numCtx, toolMode: check.toolMode,
+        workspace, model, host, numCtx, temperature, toolMode: check.toolMode,
         dataDir: path.join(runDir, 'data'), sandboxHome: benchHome,
         taskMs: minutes(taskMinutes), attemptMs: minutes(attemptMinutes),
       };

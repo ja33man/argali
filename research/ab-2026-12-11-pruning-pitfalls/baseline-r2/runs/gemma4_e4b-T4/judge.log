@@ -1,0 +1,58 @@
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+ UP-TO-DATE
+> Task :app:processDebugMainManifest> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:5:30 Unresolved reference 'Status'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:63:41 Argument type mismatch: actual type is 'Comparable<Char & String> & Serializable', but 'String' was expected.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:64:43 Argument type mismatch: actual type is 'Modifier', but '() -> Unit' was expected.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:81:34 Candidate 'fun Modifier.testTag(tag: String): Modifier' is inapplicable because of a receiver type mismatch.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:111:14 Unresolved reference 'border' on receiver of type 'Modifier'.
+
+> Task :app:compileDebugKotlin FAILED
+> Task :app:generateDebugGlobalSynthetics
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_IMPORT
+       Kotlin compiler error
+         Unresolved reference 'Status'.
+         Location: ~/Projects/LocalAgentCLI/argali/bench-runs/ab-2026-12-11/baseline-r2/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt line 5
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 12s
+21 actionable tasks: 4 executed, 17 up-to-date

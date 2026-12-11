@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "startedAt": "2026-12-11T19:37:31.106Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 3,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "gemma4:e4b",
+      "task": "T3",
+      "wallMs": 116260,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 3,
+        "promptTokens": 19488,
+        "promptMs": 21462,
+        "outputTokens": 2165,
+        "outputMs": 42609,
+        "toolCalls": 2,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 64071,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T4",
+      "wallMs": 469559,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 4,
+        "calls": 29,
+        "promptTokens": 225261,
+        "promptMs": 67853,
+        "outputTokens": 20558,
+        "outputMs": 354277,
+        "toolCalls": 25,
+        "refused": 1,
+        "watchdog": 0,
+        "modelMs": 422130,
+        "importFixes": 1
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T3",
+      "wallMs": 607507,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 44,
+        "promptTokens": 384779,
+        "promptMs": 149624,
+        "outputTokens": 12973,
+        "outputMs": 322611,
+        "toolCalls": 43,
+        "refused": 6,
+        "watchdog": 0,
+        "modelMs": 472235,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 32,
+        "failed": 1,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.blocksOpponentWinInTheMiddleOfGame"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 1037572,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 110,
+        "promptTokens": 1074187,
+        "promptMs": 378226,
+        "outputTokens": 22045,
+        "outputMs": 555235,
+        "toolCalls": 112,
+        "refused": 11,
+        "watchdog": 0,
+        "modelMs": 933461,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

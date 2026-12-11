@@ -1,0 +1,60 @@
+[18:29] server free, starting
+[18:29] round 1 baseline
+[18:29:44] gemma4:e4b T3: start (tool mode native)
+[18:34:29] gemma4:e4b T3: worker exit 0, task done, judging
+[18:35:14] gemma4:e4b T3: PASS (unit 33/33, 4.7 min)
+[18:35:14] gemma4:e4b T4: start (tool mode native)
+[18:37:49] gemma4:e4b T4: worker exit 0, task blocked, judging
+[18:38:02] gemma4:e4b T4: FAIL (unit 0/0, 2.6 min)
+[18:38:20] ornith-1.5:9b T3: start (tool mode native)
+[18:56:28] ornith-1.5:9b T3: worker exit 1, task blocked, judging
+[18:56:52] ornith-1.5:9b T3: FAIL (unit 0/0, 18.1 min)
+[18:56:53] ornith-1.5:9b T4: start (tool mode native)
+[19:06:30] ornith-1.5:9b T4: worker exit 0, task done, judging
+[19:06:43] ornith-1.5:9b T4: UI test on a fresh emulator
+[19:11:08] ornith-1.5:9b T4: FAIL (unit 38/38, UI 0/5, 9.6 min)
+[19:11:08] DONE: ./bench-runs/ab-2026-12-11/baseline-r1/summary.md
+[19:11] round 1 after
+[19:11:55] gemma4:e4b T3: start (tool mode native)
+[19:18:34] gemma4:e4b T3: worker exit 1, task blocked, judging
+[19:18:47] gemma4:e4b T3: FAIL (unit 30/33, 6.6 min)
+[19:18:47] gemma4:e4b T4: start (tool mode native)
+[19:24:48] gemma4:e4b T4: worker exit 0, task blocked, judging
+[19:25:04] gemma4:e4b T4: FAIL (unit 0/0, 6.0 min)
+[19:25:33] ornith-1.5:9b T3: start (tool mode native)
+[19:28:10] ornith-1.5:9b T3: worker exit 0, task done, judging
+[19:28:32] ornith-1.5:9b T3: PASS (unit 33/33, 2.6 min)
+[19:28:32] ornith-1.5:9b T4: start (tool mode native)
+[19:33:24] ornith-1.5:9b T4: worker exit 0, task done, judging
+[19:33:38] ornith-1.5:9b T4: UI test on a fresh emulator
+[19:37:30] ornith-1.5:9b T4: FAIL (unit 38/38, UI 3/5, 4.9 min)
+[19:37:30] DONE: ./bench-runs/ab-2026-12-11/after-r1/summary.md
+[19:37] round 2 baseline
+[19:38:11] gemma4:e4b T3: start (tool mode native)
+[19:40:07] gemma4:e4b T3: worker exit 0, task done, judging
+[19:40:28] gemma4:e4b T3: PASS (unit 33/33, 1.9 min)
+[19:40:28] gemma4:e4b T4: start (tool mode native)
+[19:48:18] gemma4:e4b T4: worker exit 0, task blocked, judging
+[19:48:32] gemma4:e4b T4: FAIL (unit 0/0, 7.8 min)
+[19:48:50] ornith-1.5:9b T3: start (tool mode native)
+[19:58:57] ornith-1.5:9b T3: worker exit 1, task blocked, judging
+[19:59:10] ornith-1.5:9b T3: FAIL (unit 32/33, 10.1 min)
+[19:59:10] ornith-1.5:9b T4: start (tool mode native)
+[20:16:28] ornith-1.5:9b T4: worker exit 0, task blocked, judging
+[20:16:41] ornith-1.5:9b T4: FAIL (unit 0/0, 17.3 min)
+[20:16:41] DONE: ./bench-runs/ab-2026-12-11/baseline-r2/summary.md
+[20:16] round 2 after
+[20:17:22] gemma4:e4b T3: start (tool mode native)
+[20:20:27] gemma4:e4b T3: worker exit 1, task blocked, judging
+[20:20:40] gemma4:e4b T3: FAIL (unit 0/0, 3.1 min)
+[20:20:40] gemma4:e4b T4: start (tool mode native)
+[20:27:31] gemma4:e4b T4: worker exit 0, task blocked, judging
+[20:27:44] gemma4:e4b T4: FAIL (unit 0/0, 6.8 min)
+[20:28:03] ornith-1.5:9b T3: start (tool mode native)
+[20:43:53] ornith-1.5:9b T3: worker exit 1, task blocked, judging
+[20:44:07] ornith-1.5:9b T3: FAIL (unit 0/0, 15.8 min)
+[20:44:07] ornith-1.5:9b T4: start (tool mode native)
+[20:57:07] ornith-1.5:9b T4: worker exit 0, task blocked, judging
+[20:57:20] ornith-1.5:9b T4: FAIL (unit 0/0, 13.0 min)
+[20:57:20] DONE: ./bench-runs/ab-2026-12-11/after-r2/summary.md
+[20:57] AB DONE

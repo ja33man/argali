@@ -509,14 +509,14 @@ export function createSlashCommands(app) {
         const fallback = app.settings.build?.models?.fallback ? app.buildClient('fallback') : undefined;
         // The coder works from a fixed contract and tests: reasoning mostly costs time there.
         // Off by default for thinking models; build.think.coder overrides.
-        const coderInfo = coder === app.client ? app.modelInfo : await coder.showModel?.().catch(() => undefined);
+        const coderInfo = coder.model === app.client.model ? app.modelInfo : await coder.showModel?.().catch(() => undefined);
         const coderThink = app.settings.build?.think?.coder ?? (coderInfo?.capabilities?.includes('thinking') ? false : undefined);
         const executor = createBuildExecutor({
           workspace: app.workspace,
           client: coder,
           fallbackClient: fallback,
           contextWindow: coder.numCtx,
-          toolMode: coder === app.client ? app.toolMode : 'native',
+          toolMode: coder.model === app.client.model ? app.toolMode : 'native',
           approve: app.askApproval,
           shellAvailable: app.shellAvailable,
           network: app.options.network,

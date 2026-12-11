@@ -40,6 +40,7 @@ Objects are merged key by key; arrays and values replace. Lines starting with `/
   "build": {                               // /build: planned multi-step builds
     "models": { "planner": "...", "coder": "...", "critic": "...", "fallback": "..." },  // optional per-role models; fallback also writes the tests
     "think": { "architect": true, "critic": true, "coder": false },  // reasoning per role; coder defaults to off for thinking models
+    "temperature": 0.2,                    // sampling temperature for all build roles (code and JSON want little randomness)
     "taskReview": true,                    // a reviewer checks each finished task
     "attemptTimeoutMs": 480000,            // one coding attempt
     "commandTimeoutMs": 900000,            // one build or test command

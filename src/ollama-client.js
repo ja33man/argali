@@ -109,6 +109,7 @@ export class OllamaClient {
     keepAlive,
     think,
     temperature,
+    seed,
     firstFrameTimeoutMs = FIRST_FRAME_TIMEOUT_MS,
     idleTimeoutMs = IDLE_FRAME_TIMEOUT_MS,
     fetchImpl = globalThis.fetch,
@@ -121,6 +122,7 @@ export class OllamaClient {
     this.keepAlive = keepAlive;
     this.think = think;
     this.temperature = temperature;
+    this.seed = seed;
     this.firstFrameTimeoutMs = firstFrameTimeoutMs;
     this.idleTimeoutMs = idleTimeoutMs;
     this.fetchImpl = fetchImpl;
@@ -270,6 +272,7 @@ export class OllamaClient {
             ? {}
             : { num_predict: numPredict ?? this.numPredict }),
           ...(this.temperature === undefined ? {} : { temperature: this.temperature }),
+          ...(this.seed === undefined ? {} : { seed: this.seed }),
         },
         ...(this.keepAlive === undefined
           ? {}

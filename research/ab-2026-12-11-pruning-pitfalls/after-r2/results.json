@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "startedAt": "2026-12-11T20:16:41.658Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 3,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "gemma4:e4b",
+      "task": "T3",
+      "wallMs": 185517,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 10,
+        "promptTokens": 86302,
+        "promptMs": 53955,
+        "outputTokens": 4067,
+        "outputMs": 82576,
+        "toolCalls": 8,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 136531,
+        "prunedChars": 0,
+        "toolChars": {
+          "write_file": 58,
+          "run_command": 7660,
+          "edit_file": 180,
+          "read_file": 25461
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T4",
+      "wallMs": 410175,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 34,
+        "promptTokens": 279516,
+        "promptMs": 69624,
+        "outputTokens": 16928,
+        "outputMs": 297016,
+        "toolCalls": 30,
+        "refused": 1,
+        "watchdog": 0,
+        "modelMs": 366640,
+        "prunedChars": 10588,
+        "toolChars": {
+          "read_many_files": 2156,
+          "write_file": 735,
+          "run_command": 21243,
+          "read_file": 12420,
+          "edit_file": 905
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T3",
+      "wallMs": 950175,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 104,
+        "promptTokens": 1043391,
+        "promptMs": 335180,
+        "outputTokens": 20123,
+        "outputMs": 507185,
+        "toolCalls": 106,
+        "refused": 2,
+        "watchdog": 0,
+        "modelMs": 842365,
+        "prunedChars": 44040,
+        "toolChars": {
+          "read_many_files": 5564,
+          "write_file": 522,
+          "run_command": 70278,
+          "edit_file": 4775,
+          "read_file": 65094
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 780005,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 83,
+        "promptTokens": 771438,
+        "promptMs": 269670,
+        "outputTokens": 17030,
+        "outputMs": 438056,
+        "toolCalls": 84,
+        "refused": 5,
+        "watchdog": 0,
+        "modelMs": 707726,
+        "prunedChars": 24166,
+        "toolChars": {
+          "read_many_files": 15444,
+          "list_files": 703,
+          "write_file": 1204,
+          "run_command": 64568,
+          "edit_file": 2904,
+          "read_file": 23769
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

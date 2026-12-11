@@ -193,7 +193,7 @@ describe('run_command result bounding', () => {
     assert.ok(result.content.length < 13_000);
     assert.match(result.content, /START/u);
     assert.match(result.content, /END$/u);
-    assert.match(result.content, /characters omitted/u);
+    assert.match(result.content, /omitted/u);
   });
 
   it('refuses to write context-compaction placeholders into files', async () => {

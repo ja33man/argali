@@ -53,7 +53,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   },
   mcpServers: {},
   checkpointing: { enabled: true },
-  build: { models: { planner: undefined, coder: undefined, critic: undefined, fallback: undefined }, taskReview: true, commandTimeoutMs: 900_000, attemptTimeoutMs: 480_000, maxTaskRuns: 12, taskTimeoutMs: 3_600_000 },
+  build: { models: { planner: undefined, coder: undefined, critic: undefined, fallback: undefined }, temperature: 0.2, taskReview: true, commandTimeoutMs: 900_000, attemptTimeoutMs: 480_000, maxTaskRuns: 12, taskTimeoutMs: 3_600_000 },
   context: { fileNames: ['ARGALI.md', 'AGENTS.md'] },
   ui: { showThinking: false, verbose: false, markdown: true },
   trustedFolders: [],

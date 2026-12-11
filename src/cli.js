@@ -649,9 +649,15 @@ export async function main(args = process.argv.slice(2)) {
   /** Client for a build-mode role; settings.build.models.<role> may name another model. */
   app.buildClient = (role) => {
     const tag = settings.build?.models?.[role];
-    if (!tag || tag === client.model) return client;
+    // Code and JSON want little randomness: builds use build.temperature (default 0.2), not the model's default.
+    const temperature = settings.build?.temperature ?? options.temperature;
+    if (!tag || tag === client.model) {
+      const same = Object.create(client);
+      same.temperature = temperature;
+      return same;
+    }
     requireModel(tag, `Build ${role} model`);
-    return makeClient(tag, { numCtx: client.numCtx });
+    return makeClient(tag, { numCtx: client.numCtx, temperature });
   };
 
   app.loadCustomCommands = async () => {
