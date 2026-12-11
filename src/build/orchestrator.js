@@ -821,6 +821,7 @@ Rules:
       for (const task of before.tasks) {
         if (task.status === 'blocked' || task.status === 'in_progress') {
           task.status = 'pending';
+          task.testFixes = 0; // a resume gives the test author its fixes again, like the coder its attempts
           task.attempts = 0;
           task.reviewed = false;
           delete task.blockedReason;
@@ -1078,7 +1079,35 @@ verdict: test_wrong if the test expects something the contract or the game rules
       empty = await this._testFilesWithoutCases(task);
       if (empty.length) throw new BudgetExceeded(`the test author wrote no test cases in ${empty.join(', ')}`);
     }
+    await this._removeLaterNameTests(task, plan, context, budget);
     return written;
+  }
+
+  /** Tests may not use what a later task writes: the coder of this task could never make them compile. */
+  async _removeLaterNameTests(task, plan, context, budget) {
+    let later = await this._testsUsingLaterNames(task, plan);
+    if (later.length) {
+      const names = [...new Set(later.flatMap((item) => item.names))];
+      this.io.info?.(`${task.id}: the tests use ${names.join(', ')}, which a later task writes; the author removes those cases`);
+      await this.store.decision(`${task.id}: tests used later-task names ${names.join(', ')}; removing those cases`);
+      await this._authorTestsOnce(task, plan, context, `These names are written by later tasks, not by this one: ${names.join(', ')}. Delete every test case (and helper) in ${later.map((item) => item.file).join(', ')} that uses any of them; keep all other test cases unchanged.`, budget, { targeted: true });
+      later = await this._testsUsingLaterNames(task, plan);
+      if (later.length) throw new BudgetExceeded(`the tests still use names a later task writes (${[...new Set(later.flatMap((item) => item.names))].join(', ')})`);
+    }
+  }
+
+  /** Test files of the task that use a name a later task writes, with those names (comments ignored). */
+  async _testsUsingLaterNames(task, plan) {
+    const names = laterTaskNames(plan, task);
+    if (!names.size) return [];
+    const found = [];
+    for (const file of task.files.filter(isTestFile)) {
+      const content = (await this.executor.readFile(file).catch(() => undefined)) ?? '';
+      const code = content.replace(/\/\*[\s\S]*?\*\//gu, '').replace(/(^|[^:])\/\/.*$/gmu, '$1').replace(/^\s*#.*$/gmu, '');
+      const used = [...names].filter((name) => new RegExp(`(?<![\\w$.])${name}(?![\\w$])`, 'u').test(code));
+      if (used.length) found.push({ file, names: used });
+    }
+    return found;
   }
 
   /** Test files of the task that are missing, empty or have no test case. */
@@ -1408,6 +1437,7 @@ For every assertion, recompute the expected value from the contract and the inpu
           }
         } else {
           await this._fixTestImports(task);
+          await this._removeLaterNameTests(task, plan, context, budget);
           // A resumed task whose current tests were never checked (e.g. stopped mid-arbitration): check them first.
           if (testFiles.length && !this.frozenTests && this.executor.fallbackModel && task.testsReviewedRevision !== (task.testRevision ?? 0)) await this._checkTests(task, plan, context, budget);
         }

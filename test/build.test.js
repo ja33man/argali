@@ -1035,3 +1035,17 @@ describe('tests that use a later task', () => {
     assert.equal(testOwnedCompileErrors(errors, ['app/src/test/a/BoardTest.kt'], 'class GameState', {}).length, 0);
   });
 });
+
+describe('later-task names in new tests', () => {
+  it('finds a later task\'s name in test code but not in comments', async () => {
+    const files = {
+      'app/src/test/a/BoardTest.kt': 'class BoardTest {\n  // GameState is tested in T2\n  @Test fun a() { val s = GameState.initial() }\n}',
+      'app/src/test/a/OtherTest.kt': 'class OtherTest {\n  /* GameState later */\n  @Test fun b() { Board() }\n}',
+    };
+    const executor = { readFile: async (file) => files[file] };
+    const orchestrator = new BuildOrchestrator({ workspace: os.tmpdir(), clients: { planner: { model: 'x', chat: async () => ({}) } }, io: {}, executor });
+    const task = { id: 'T1', files: ['app/src/main/a/Board.kt', 'app/src/test/a/BoardTest.kt', 'app/src/test/a/OtherTest.kt'] };
+    const plan = { tasks: [task, { id: 'T2', status: 'pending', files: ['app/src/main/a/GameState.kt'] }] };
+    assert.deepEqual(await orchestrator._testsUsingLaterNames(task, plan), [{ file: 'app/src/test/a/BoardTest.kt', names: ['GameState'] }]);
+  });
+});
