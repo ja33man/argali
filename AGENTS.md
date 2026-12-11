@@ -8,6 +8,8 @@ Guidance for AI coding agents (and people) working on this repository. argali it
 
 The repository is public. Never commit private hosts, IPs, user names or home paths; run `scripts/check-private.sh` before every push (add your own host names in `PRIVATE_PATTERNS`).
 
+**Read [docs/ROADMAP.md](docs/ROADMAP.md) first:** the current state, the principles that proved themselves, the work in progress and what comes next. Keep it up to date.
+
 ## Commands
 
 ```sh
