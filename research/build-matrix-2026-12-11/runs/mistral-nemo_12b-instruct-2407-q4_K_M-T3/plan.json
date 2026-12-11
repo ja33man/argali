@@ -1,0 +1,59 @@
+{
+  "testCommand": "./gradlew testDebugUnitTest",
+  "tasks": [
+    {
+      "id": "T1",
+      "module": "game_state",
+      "title": "Implement Player, Position and Board with tests",
+      "files": [
+        "app/src/main/java/com/example/tictactoe/Player.kt",
+        "app/src/main/java/com/example/tictactoe/Position.kt",
+        "app/src/main/java/com/example/tictactoe/Board.kt",
+        "app/src/test/java/com/example/tictactoe/BoardTest.kt"
+      ],
+      "depends_on": [],
+      "done_when": "BoardTest passes with ./gradlew testDebugUnitTest",
+      "description": "Player (with opponent), Position (validated 0..8), Board (get, place, emptyPositions, isFull, winner) exactly as in the game_state contract.",
+      "status": "done",
+      "attempts": 0
+    },
+    {
+      "id": "T2",
+      "module": "game_state",
+      "title": "Implement GameState with tests",
+      "files": [
+        "app/src/main/java/com/example/tictactoe/GameState.kt",
+        "app/src/test/java/com/example/tictactoe/GameStateTest.kt"
+      ],
+      "depends_on": [
+        "T1"
+      ],
+      "done_when": "GameStateTest passes with ./gradlew testDebugUnitTest",
+      "description": "GameState with initial(), makeMove (alternating turns, null on occupied cell or finished game), winner, isDraw, isOver; cover every example of the game_state contract.",
+      "status": "done",
+      "attempts": 0
+    },
+    {
+      "id": "T3",
+      "module": "minimax_ai",
+      "title": "Implement MinimaxAI with tests",
+      "files": [
+        "app/src/main/java/com/example/tictactoe/MinimaxAI.kt",
+        "app/src/test/java/com/example/tictactoe/MinimaxAITest.kt"
+      ],
+      "depends_on": [
+        "T2"
+      ],
+      "done_when": "MinimaxAITest passes, including the exhaustive never-loses test",
+      "description": "MinimaxAI.bestMove as in the minimax_ai contract; tests cover every example, including the exhaustive check over all X move sequences.",
+      "status": "blocked",
+      "attempts": 3,
+      "testsWritten": true,
+      "testRevision": 1,
+      "testsReviewedRevision": 1,
+      "testsAuthoredBy": "fixture",
+      "baseCommit": "79527718fc5f9a9dcf0f61ce0d65c2e6455ec181",
+      "blockedReason": "e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'."
+    }
+  ]
+}

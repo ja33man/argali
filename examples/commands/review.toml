@@ -1,0 +1,10 @@
+description = "Review uncommitted changes for bugs and risky code"
+prompt = """
+Review the following uncommitted changes. Look for bugs, missing error handling,
+security problems and missing tests. For each finding give the file, the line and a
+concrete fix. If everything looks fine, say so briefly.
+
+{{args}}
+
+!{git diff HEAD}
+"""

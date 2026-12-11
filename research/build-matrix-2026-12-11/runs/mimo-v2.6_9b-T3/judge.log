@@ -1,0 +1,69 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug> Task :app:processDebugMainManifest UP-TO-DATE UP-TO-DATE
+
+> Task :app:processDebugManifest UP-TO-DATE
+
+> Task :app:processDebugManifestForPackage UP-TO-DATE> Task :app:processDebugResources> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+ UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:45:35 Argument type mismatch: actual type is 'Player', but 'Position' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:29:33 Argument type mismatch: actual type is 'Board', but 'GameState' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:55:33 Argument type mismatch: actual type is 'Board', but 'GameState' was expected.
+
+> Task :app:compileDebugKotlin FAILED
+
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T3/workspace/build/reports/problems/problems-report.html
+
+FAILURE: > Task :app:mergeExtDexDebugBuild failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: ARGUMENT_TYPE_MISMATCH
+       Kotlin compiler error
+         Argument type mismatch: actual type is 'Board', but 'GameState' was expected.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt line 29
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+>  to get full insights from a Build Scan (powered by Develocity).Run with --scan
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 16s
+31 actionable tasks: 14 executed, 17 up-to-date

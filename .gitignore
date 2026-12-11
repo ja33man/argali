@@ -1,0 +1,26 @@
+node_modules/
+.DS_Store
+*.log
+.env
+.env.*
+
+# Python artifacts from benchmark workspaces
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local benchmark output
+bench-runs/
+# Raw Ollama traffic captures are large; keep them local, not in git.
+benchmark-results/**/ollama-traffic.jsonl
+
+# Per-user state if someone points ARGALI_HOME into the repo
+.argali/sessions/
+.argali/history/
+
+# Research evidence keeps its logs
+!research/**/*.log
+
+# Local agent instructions (may hold private notes); the shared ones are in AGENTS.md
+CLAUDE.md

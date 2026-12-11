@@ -1,0 +1,1 @@
+{"keywords": ["android"], "sourceExtensions": [".kt", ".java"], "sourceRoots": ["app/src/main/java/__PACKAGE_PATH__/", "app/src/test/java/__PACKAGE_PATH__/"], "testRoot": "app/src/test/java/__PACKAGE_PATH__/"}

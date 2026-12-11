@@ -1,0 +1,2 @@
+- 2026-12-11 11:30 T3 blocked after 3 attempt(s) (3 coder)
+- 2026-12-11 11:30 Integration: tests failed

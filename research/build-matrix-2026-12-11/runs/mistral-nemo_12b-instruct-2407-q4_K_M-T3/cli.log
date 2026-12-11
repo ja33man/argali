@@ -1,0 +1,16 @@
+[0s] Build: implement
+[0s] Build: T3 Implement MinimaxAI with tests (attempt 1/3)
+[32s] Build: verifying T3
+[51s]    T3: e: MinimaxAITest.kt:41:35 Unresolved reference 'MinimaxAI'.
+[51s] Build: T3 Implement MinimaxAI with tests (attempt 2/3)
+[77s] Build: verifying T3
+[79s]    T3: e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+[79s] Build: T3 Implement MinimaxAI with tests (attempt 3/3)
+[104s] Build: verifying T3
+[106s]    T3: e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+[106s]    T3: same error again; stopping attempts
+[106s] == T3 blocked (3 attempts)
+[106s] Build: integrate
+[106s]    Not all tasks are done (T3 blocked); running the tests once without fixing.
+[106s] Build: full test run
+WORKER-FINISHED {"phase":"done","result":{"passed":false,"counts":{"done":2,"blocked":1},"criteria":4}}

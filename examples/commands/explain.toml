@@ -1,0 +1,7 @@
+description = "Explain a file or folder: /explain src/server.js"
+prompt = """
+Explain how the following code works: its purpose, main parts, data flow and anything
+surprising. Be concise and refer to function names.
+
+@{{{args}}}
+"""

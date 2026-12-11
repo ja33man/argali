@@ -1,0 +1,1168 @@
+{
+  "meta": {
+    "startedAt": "2026-12-11T05:46:49.277Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 11,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "qwen2.5-coder:14b",
+      "task": "T1",
+      "wallMs": 252406,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 11,
+        "promptTokens": 62220,
+        "promptMs": 54680,
+        "outputTokens": 1286,
+        "outputMs": 117285,
+        "toolCalls": 6,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 171965,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen2",
+        "parameters": "14.8B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "task": "T3",
+      "wallMs": 569884,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 10,
+        "promptTokens": 70759,
+        "promptMs": 66513,
+        "outputTokens": 3980,
+        "outputMs": 427608,
+        "toolCalls": 9,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 494121,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen2",
+        "parameters": "14.8B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 32,
+        "failed": 1,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.takesWinningMoveWhenAvailable"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "qwen2.5-coder:14b",
+      "task": "T4",
+      "wallMs": 863408,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 19,
+        "promptTokens": 121575,
+        "promptMs": 115687,
+        "outputTokens": 6486,
+        "outputMs": 701983,
+        "toolCalls": 17,
+        "refused": 3,
+        "watchdog": 0,
+        "modelMs": 817670,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen2",
+        "parameters": "14.8B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "qwen3:8b",
+      "task": "T1",
+      "wallMs": 272769,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 17,
+        "promptTokens": 116758,
+        "promptMs": 79381,
+        "outputTokens": 6013,
+        "outputMs": 137467,
+        "toolCalls": 14,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 216848,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen3",
+        "parameters": "8.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "qwen3:8b",
+      "task": "T3",
+      "wallMs": 499731,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 49,
+        "promptTokens": 436195,
+        "promptMs": 157024,
+        "outputTokens": 9989,
+        "outputMs": 233829,
+        "toolCalls": 47,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 390853,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen3",
+        "parameters": "8.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "qwen3:8b",
+      "task": "T4",
+      "wallMs": 761608,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 46,
+        "promptTokens": 364340,
+        "promptMs": 179191,
+        "outputTokens": 12337,
+        "outputMs": 286704,
+        "toolCalls": 39,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 465895,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen3",
+        "parameters": "8.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T3",
+      "wallMs": 118744,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 3,
+        "promptTokens": 19098,
+        "promptMs": 22324,
+        "outputTokens": 2447,
+        "outputMs": 47123,
+        "toolCalls": 2,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 69447,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T4",
+      "wallMs": 231129,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 18,
+        "promptTokens": 143854,
+        "promptMs": 45793,
+        "outputTokens": 7594,
+        "outputMs": 145746,
+        "toolCalls": 14,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 191539,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "nemotron-3.5-bolt:e4b",
+      "task": "T1",
+      "wallMs": 110486,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 5,
+        "promptTokens": 26828,
+        "promptMs": 29028,
+        "outputTokens": 975,
+        "outputMs": 36516,
+        "toolCalls": 4,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 65544,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "nemotron-3.5-bolt:e4b",
+      "task": "T3",
+      "wallMs": 614486,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 30,
+        "promptTokens": 262418,
+        "promptMs": 160045,
+        "outputTokens": 13978,
+        "outputMs": 403935,
+        "toolCalls": 26,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 563980,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "nemotron-3.5-bolt:e4b",
+      "task": "T4",
+      "wallMs": 216311,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 18,
+        "promptTokens": 128588,
+        "promptMs": 52820,
+        "outputTokens": 3617,
+        "outputMs": 120730,
+        "toolCalls": 16,
+        "refused": 2,
+        "watchdog": 0,
+        "modelMs": 173550,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 1,
+        "killed": false,
+        "total": 5,
+        "passed": 3,
+        "failed": 2,
+        "failures": [
+          "com.example.tictactoe.TicTacToeScreenTest.aWholeGameEndsWithoutAHumanWin",
+          "com.example.tictactoe.TicTacToeScreenTest.cpuAnswersCornerWithCenter"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "task": "T1",
+      "wallMs": 105197,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 3,
+        "promptTokens": 15732,
+        "promptMs": 29515,
+        "outputTokens": 1099,
+        "outputMs": 35705,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 65220,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "llama",
+        "parameters": "12.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "task": "T3",
+      "wallMs": 107709,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 3,
+        "promptTokens": 17485,
+        "promptMs": 25418,
+        "outputTokens": 1729,
+        "outputMs": 55118,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 80536,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "llama",
+        "parameters": "12.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "task": "T4",
+      "wallMs": 218974,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 7,
+        "promptTokens": 38971,
+        "promptMs": 64445,
+        "outputTokens": 3830,
+        "outputMs": 122033,
+        "toolCalls": 3,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 186478,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "llama",
+        "parameters": "12.2B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ministral-3:8b",
+      "task": "T1",
+      "wallMs": 133634,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 5,
+        "promptTokens": 28065,
+        "promptMs": 24748,
+        "outputTokens": 1181,
+        "outputMs": 33563,
+        "toolCalls": 4,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 58311,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "mistral3",
+        "parameters": "8.9B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "ministral-3:8b",
+      "task": "T3",
+      "wallMs": 960301,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 56,
+        "promptTokens": 484645,
+        "promptMs": 198928,
+        "outputTokens": 20328,
+        "outputMs": 605379,
+        "toolCalls": 52,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 804307,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "mistral3",
+        "parameters": "8.9B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 32,
+        "failed": 1,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.bestReplyIsCenterAmongCornersAndEdges"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ministral-3:8b",
+      "task": "T4",
+      "wallMs": 791692,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 28,
+        "promptTokens": 209361,
+        "promptMs": 112896,
+        "outputTokens": 16538,
+        "outputMs": 491120,
+        "toolCalls": 26,
+        "refused": 2,
+        "watchdog": 0,
+        "modelMs": 604016,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "mistral3",
+        "parameters": "8.9B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "mimo-v2.6:9b",
+      "task": "T3",
+      "wallMs": 701401,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 65,
+        "promptTokens": 604719,
+        "promptMs": 170125,
+        "outputTokens": 18481,
+        "outputMs": 460050,
+        "toolCalls": 62,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 630175,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T1",
+      "wallMs": 102600,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 6,
+        "promptTokens": 33399,
+        "promptMs": 24705,
+        "outputTokens": 1770,
+        "outputMs": 31307,
+        "toolCalls": 5,
+        "refused": 1,
+        "watchdog": 0,
+        "modelMs": 56012,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "mimo-v2.6:9b",
+      "task": "T1",
+      "wallMs": 202576,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 16,
+        "promptTokens": 119482,
+        "promptMs": 68234,
+        "outputTokens": 3679,
+        "outputMs": 88152,
+        "toolCalls": 15,
+        "refused": 3,
+        "watchdog": 0,
+        "modelMs": 156386,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "mimo-v2.6:9b",
+      "task": "T4",
+      "wallMs": 769456,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 59,
+        "promptTokens": 500505,
+        "promptMs": 229906,
+        "outputTokens": 19257,
+        "outputMs": 474942,
+        "toolCalls": 62,
+        "refused": 2,
+        "watchdog": 0,
+        "modelMs": 704848,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T1",
+      "wallMs": 173420,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 15,
+        "promptTokens": 113485,
+        "promptMs": 53733,
+        "outputTokens": 2907,
+        "outputMs": 70700,
+        "toolCalls": 18,
+        "refused": 1,
+        "watchdog": 0,
+        "modelMs": 124433,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T3",
+      "wallMs": 472805,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 47,
+        "promptTokens": 431340,
+        "promptMs": 138413,
+        "outputTokens": 10235,
+        "outputMs": 254083,
+        "toolCalls": 46,
+        "refused": 2,
+        "watchdog": 0,
+        "modelMs": 392496,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 878727,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 92,
+        "promptTokens": 909714,
+        "promptMs": 345081,
+        "outputTokens": 17221,
+        "outputMs": 430719,
+        "toolCalls": 97,
+        "refused": 8,
+        "watchdog": 0,
+        "modelMs": 775800,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "glm4:9b-chat-q4_K_M",
+      "task": "T1",
+      "wallMs": 152476,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 5,
+        "promptTokens": 24059,
+        "promptMs": 25059,
+        "outputTokens": 3737,
+        "outputMs": 92514,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 117573,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "chatglm",
+        "parameters": "9.4B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "glm4:9b-chat-q4_K_M",
+      "task": "T3",
+      "wallMs": 130777,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 4,
+        "promptTokens": 19219,
+        "promptMs": 18039,
+        "outputTokens": 3594,
+        "outputMs": 89019,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 107058,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "chatglm",
+        "parameters": "9.4B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "glm4:9b-chat-q4_K_M",
+      "task": "T4",
+      "wallMs": 291602,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 4,
+        "promptTokens": 16893,
+        "promptMs": 11932,
+        "outputTokens": 10099,
+        "outputMs": 255296,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 267228,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "chatglm",
+        "parameters": "9.4B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "deepseek-coder-v2:16b-lite-instruct-q4_0",
+      "task": "T1",
+      "wallMs": 164444,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 3,
+        "promptTokens": 16727,
+        "promptMs": 36299,
+        "outputTokens": 2897,
+        "outputMs": 90097,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 126396,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "modelDetails": {
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "deepseek-coder-v2:16b-lite-instruct-q4_0",
+      "task": "T3",
+      "wallMs": 225168,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 3,
+        "promptTokens": 18339,
+        "promptMs": 33029,
+        "outputTokens": 5200,
+        "outputMs": 165624,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 198653,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "modelDetails": {
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "deepseek-coder-v2:16b-lite-instruct-q4_0",
+      "task": "T4",
+      "wallMs": 109007,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 2,
+        "promptTokens": 9987,
+        "promptMs": 23784,
+        "outputTokens": 2017,
+        "outputMs": 59859,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 83643,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "modelDetails": {
+        "family": "deepseek2",
+        "parameters": "15.7B",
+        "quantization": "Q4_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

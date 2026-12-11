@@ -1,0 +1,111 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+
+> Task :app:processDebugManifestForPackage UP-TO-DATE> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+ UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+
+> Task :app:validateSigningDebug> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:16:7 Redeclaration:
+class MainActivity : ComponentActivity
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:31:26 Unresolved reference 'AndroidView'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:31:40 Cannot infer type for value parameter 'view'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:32:25 Unresolved reference 'context'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:33:44 Argument type mismatch: actual type is 'ComponentActivity', but 'Window' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:34:10 Unresolved reference 'setOnConfigurationChanged'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:35:18 Unresolved reference 'context'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:36:26 Unresolved reference 'context'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:37:52 Unresolved reference 'it'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:41:18 Functions which invoke @Composable functions must be marked with the @Composable annotation
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:41:26 Syntax error: Expecting '('.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:41:39 @Composable invocations can only happen from the context of a @Composable function
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:64:17 Unresolved reference 'Spacer'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:64:44 Unresolved reference 'height'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:66:17 Unresolved reference 'Spacer'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:66:44 Unresolved reference 'height'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:73:1 This annotation is not applicable to target 'top level property with backing field'. Applicable targets: function, type usage, type parameter, getter
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:74:21 @Composable invocations can only happen from the context of a @Composable function
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:77:9 Conflicting overloads:
+fun TicTacToeScreen(): Unit
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:100:13 Unresolved reference 'Spacer'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:102:13 Unresolved reference 'Spacer'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:100:40 Unresolved reference 'height'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:102:40 Unresolved reference 'height'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:113:9 Unresolved reference 'Box'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:116:18 Unresolved reference 'size' on receiver of type 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:117:23 Unresolved reference 'CircleShape'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:124:50 'val' cannot be reassigned.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:128:13 @Composable invocations can only happen from the context of a @Composable function
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:143:27 'val' cannot be reassigned.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:145:14 Unresolved reference 'align'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:148:14 Unresolved reference 'clip' on receiver of type 'Modifier'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivityView.kt:148:19 Unresolved reference 'CircleShape'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:28:7 Redeclaration:
+class MainActivity : ComponentActivity
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:31:9 Unresolved reference 'setContent'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:32:13 @Composable invocations can only happen from the context of a @Composable function
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:51:18 Unresolved reference 'padding' on receiver of type 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:84:22 Unresolved reference 'padding'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:93:54 'val' cannot be reassigned.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:113:27 'val' cannot be reassigned.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:115:14 Unresolved reference 'align'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:117:14 Unresolved reference 'padding' on receiver of type 'Modifier'.
+> Task :app:compileDebugKotlin FAILED
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWorkExecution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+
+   >        Kotlin compiler errorKotlin compiler: CLASSIFIER_REDECLARATION
+         Redeclaration:
+         class MainActivity : ComponentActivity
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mimo-v2.6_9b-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt line 16
+
+* Try:
+> 
+ option to get the stack trace.
+Run with --stacktrace> Run with --info option to get more log output.
+Run with >  or --debug--scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 17s
+31 actionable tasks: 14 executed, 17 up-to-date

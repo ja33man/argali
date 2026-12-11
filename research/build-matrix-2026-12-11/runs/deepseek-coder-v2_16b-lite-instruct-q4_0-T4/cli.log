@@ -1,0 +1,13 @@
+[0s] Build: implement
+[0s] Build: T4 Compose screen, statusText and MainActivity (attempt 1/3)
+[54s] Build: verifying T4
+[73s]    T4: e: StatusTest.kt:13:35 Unresolved reference 'statusText'.
+[73s] Build: T4 Compose screen, statusText and MainActivity (attempt 2/3)
+[105s] Build: verifying T4
+[107s]    T4: e: StatusTest.kt:13:35 Unresolved reference 'statusText'.
+[107s]    T4: same error again; stopping attempts
+[107s] == T4 blocked (3 attempts)
+[107s] Build: integrate
+[107s]    Not all tasks are done (T4 blocked); running the tests once without fixing.
+[107s] Build: full test run
+WORKER-FINISHED {"phase":"done","result":{"passed":false,"counts":{"done":3,"blocked":1},"criteria":4}}

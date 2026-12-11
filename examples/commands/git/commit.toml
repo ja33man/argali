@@ -1,0 +1,7 @@
+description = "Write a conventional commit message for the staged changes"
+prompt = """
+Write a concise Conventional Commits message (type(scope): summary, then a short body
+if needed) for the staged diff below. Reply with the message only.
+
+!{git diff --staged}
+"""

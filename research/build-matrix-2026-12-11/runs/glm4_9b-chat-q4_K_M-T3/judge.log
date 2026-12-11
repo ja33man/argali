@@ -1,0 +1,86 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+
+> Task :app:preDebugBuild> Task :app:preBuild UP-TO-DATE UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+ UP-TO-DATE
+> Task :app:extractDeepLinksDebug> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+ UP-TO-DATE
+> Task :app:processDebugMainManifest> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage> Task :app:processDebugResources UP-TO-DATE UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+
+> Task :app:bundleDebugClassesToCompileJar> Task :app:preDebugUnitTestBuild UP-TO-DATE
+ UP-TO-DATE
+> Task :app:compressDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeProjectDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:compileDebugUnitTestKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:19:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:29:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:41:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:61:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:74:20 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:93:20 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:100:18 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:107:44 Argument type mismatch: actual type is 'Any', but 'Position' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:109:91 Unresolved reference 'index' on receiver of type 'Any'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:115:38 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:121:29 Unresolved reference 'bestMove'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:123:42 Argument type mismatch: actual type is 'Any', but 'Position' was expected.
+> Task :app:compileDebugUnitTestKotlin FAILED
+
+> Task :app:mergeExtDexDebug
+
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/build/reports/problems/problems-report.html
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'MinimaxAI'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/glm4_9b-chat-q4_K_M-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt line 19
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at 
+BUILD FAILED in 17s
+https://help.gradle.org.
+38 actionable tasks: 17 executed, 21 up-to-date

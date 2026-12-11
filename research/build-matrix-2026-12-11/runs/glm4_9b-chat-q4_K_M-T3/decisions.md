@@ -1,0 +1,2 @@
+- 2026-12-11 14:23 T3 blocked after 3 attempt(s) (3 coder)
+- 2026-12-11 14:23 Build stopped: T3 is blocked and 1 task(s) depend on it (T4)

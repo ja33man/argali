@@ -1,0 +1,112 @@
+{
+  "module": "game_state",
+  "purpose": "Pure tic-tac-toe rules with no Android imports: players, cell positions, an immutable board and an immutable game state that alternates turns and reports win/draw.",
+  "interface": [
+    {
+      "name": "Player",
+      "kind": "type",
+      "signature": "enum class Player { X, O; val opponent: Player }",
+      "description": "The two players. X always moves first. opponent returns the other player (X.opponent == O, O.opponent == X).",
+      "errors": []
+    },
+    {
+      "name": "Position",
+      "kind": "type",
+      "signature": "@JvmInline value class Position(val index: Int)",
+      "description": "One board cell, index 0..8 in row-major order (0 1 2 / 3 4 5 / 6 7 8). The init block validates the range.",
+      "errors": [
+        "IllegalArgumentException when index is not in 0..8"
+      ]
+    },
+    {
+      "name": "Board",
+      "kind": "class",
+      "signature": "class Board(val cells: List<Player?> = List(9) { null })",
+      "description": "Immutable 3x3 board; null means empty. Requires exactly 9 cells. Has equals/hashCode based on cells.",
+      "errors": [
+        "IllegalArgumentException when cells.size != 9"
+      ]
+    },
+    {
+      "name": "Board.get",
+      "kind": "method",
+      "signature": "operator fun Board.get(position: Position): Player?",
+      "description": "The player in that cell, or null when empty.",
+      "errors": []
+    },
+    {
+      "name": "Board.place",
+      "kind": "method",
+      "signature": "fun Board.place(position: Position, player: Player): Board",
+      "description": "A new Board with the cell set to player; the receiver is unchanged.",
+      "errors": [
+        "IllegalStateException when the cell is already occupied"
+      ]
+    },
+    {
+      "name": "Board.emptyPositions",
+      "kind": "method",
+      "signature": "fun Board.emptyPositions(): List<Position>",
+      "description": "Empty cells in ascending index order.",
+      "errors": []
+    },
+    {
+      "name": "Board.isFull",
+      "kind": "method",
+      "signature": "fun Board.isFull(): Boolean",
+      "description": "True when no cell is empty.",
+      "errors": []
+    },
+    {
+      "name": "Board.winner",
+      "kind": "method",
+      "signature": "fun Board.winner(): Player?",
+      "description": "The player owning a full line, or null. Lines: rows 0-1-2, 3-4-5, 6-7-8; columns 0-3-6, 1-4-7, 2-5-8; diagonals 0-4-8, 2-4-6.",
+      "errors": []
+    },
+    {
+      "name": "GameState",
+      "kind": "class",
+      "signature": "data class GameState(val board: Board, val currentPlayer: Player)",
+      "description": "Immutable game: the board and whose turn it is. companion object { fun initial(): GameState } returns an empty board with currentPlayer == Player.X.",
+      "errors": []
+    },
+    {
+      "name": "GameState.makeMove",
+      "kind": "method",
+      "signature": "fun GameState.makeMove(position: Position): GameState?",
+      "description": "Places currentPlayer at position and returns a new GameState whose currentPlayer is the opponent. Returns null (and changes nothing) when the cell is occupied or the game is already over. Turns always alternate: X, O, X, O ...",
+      "errors": []
+    },
+    {
+      "name": "GameState.winner",
+      "kind": "method",
+      "signature": "val GameState.winner: Player?",
+      "description": "board.winner().",
+      "errors": []
+    },
+    {
+      "name": "GameState.isDraw",
+      "kind": "method",
+      "signature": "val GameState.isDraw: Boolean",
+      "description": "True when the board is full and winner == null.",
+      "errors": []
+    },
+    {
+      "name": "GameState.isOver",
+      "kind": "method",
+      "signature": "val GameState.isOver: Boolean",
+      "description": "True when winner != null or the board is full.",
+      "errors": []
+    }
+  ],
+  "examples": [
+    "val s = GameState.initial(); s.currentPlayer == Player.X; s.board.emptyPositions().size == 9; s.winner == null; !s.isOver",
+    "GameState.initial().makeMove(Position(4))!!: board[Position(4)] == Player.X, currentPlayer == Player.O",
+    "Moves 0,3,1,4,2 (X at 0,1,2; O at 3,4): winner == Player.X, isOver == true, and any further makeMove returns null",
+    "Moves 0,1,2,4,3,5,7,6,8 (X at 0,2,3,7,8; O at 1,4,5,6): board full, winner == null, isDraw == true",
+    "After makeMove(Position(0)), makeMove(Position(0)) again returns null",
+    "Position(9) and Position(-1) throw IllegalArgumentException"
+  ],
+  "notes": "Put each type in its own file: Player.kt, Position.kt, Board.kt, GameState.kt. Member functions or extension functions are both fine as long as call sites look like the signatures. No Android imports."
+}

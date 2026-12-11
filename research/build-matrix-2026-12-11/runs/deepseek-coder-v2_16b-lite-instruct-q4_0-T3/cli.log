@@ -1,0 +1,19 @@
+[0s] Build: implement
+[0s] Build: T3 Implement MinimaxAI with tests (attempt 1/3)
+[88s] Build: verifying T3
+[107s]    T3: e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+[107s] Build: T3 Implement MinimaxAI with tests (attempt 2/3)
+[172s] Build: verifying T3
+[174s]    T3: e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+[174s] Build: T3 Implement MinimaxAI with tests (attempt 3/3)
+[223s] Build: verifying T3
+[225s]    T3: e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+[225s]    T3: same error again; stopping attempts
+[225s] == T3 blocked (3 attempts)
+[225s] WARN Build stopped: T3 "Implement MinimaxAI with tests" is blocked and 1 task(s) depend on it.
+Error: Build stopped at T3 "Implement MinimaxAI with tests": e: MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.. 1 task(s) depend on it. Give a hint or a stronger model (build.models.fallback) and run /build resume.
+    at BuildOrchestrator._implement (file://~/Projects/LocalAgentCLI/ollama-cli/src/build/orchestrator.js:811:25)
+    at async BuildOrchestrator.resume (file://~/Projects/LocalAgentCLI/ollama-cli/src/build/orchestrator.js:312:20)
+    at async worker (file://~/Projects/LocalAgentCLI/ollama-cli/bench/build-matrix/run.js:197:17) {
+  buildStopped: true
+}

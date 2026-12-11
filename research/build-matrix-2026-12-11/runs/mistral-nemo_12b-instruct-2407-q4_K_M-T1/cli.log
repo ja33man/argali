@@ -1,0 +1,16 @@
+[0s] Build: implement
+[0s] Build: T1 Implement Player, Position and Board with tests (attempt 1/3)
+[43s] Build: verifying T1
+[62s]    T1: e: BoardTest.kt:121:17 Unresolved reference 'Board'.
+[62s] Build: T1 Implement Player, Position and Board with tests (attempt 2/3)
+[77s] Build: verifying T1
+[79s]    T1: e: BoardTest.kt:121:17 Unresolved reference 'Board'.
+[79s] Build: T1 Implement Player, Position and Board with tests (attempt 3/3)
+[102s] Build: verifying T1
+[103s]    T1: e: BoardTest.kt:121:17 Unresolved reference 'Board'.
+[103s]    T1: same error again; stopping attempts
+[103s] == T1 blocked (3 attempts)
+[103s] Build: integrate
+[103s]    Not all tasks are done (T1 blocked); running the tests once without fixing.
+[103s] Build: full test run
+WORKER-FINISHED {"phase":"done","result":{"passed":false,"counts":{"blocked":1},"criteria":4}}

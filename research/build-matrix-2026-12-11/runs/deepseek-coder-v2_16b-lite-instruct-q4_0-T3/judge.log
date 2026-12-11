@@ -1,0 +1,87 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+ UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+ UP-TO-DATE
+> Task :app:parseDebugLocalResources> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE NO-SOURCE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources
+ UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compressDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeProjectDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:compileDebugUnitTestKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:19:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:29:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:41:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:54:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:61:35 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:74:20 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:93:20 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:100:18 Unresolved reference 'MinimaxAI'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:107:44 Argument type mismatch: actual type is 'Any', but 'Position' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:109:91 Unresolved reference 'index' on receiver of type 'Any'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:115:38 Unresolved reference 'MinimaxAI'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:123:42 Argument type mismatch: actual type is 'Any', but 'Position' was expected.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt:121:29 Unresolved reference 'bestMove'.
+> Task :app:compileDebugUnitTestKotlin FAILED
+> Task :app:mergeExtDexDebug
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'MinimaxAI'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T3/workspace/app/src/test/java/com/example/tictactoe/MinimaxAITest.kt line 19
+
+* Try:
+>  option to get the stack trace.
+Run with --stacktrace> Run with  or --info option to get more log output.
+--debug> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 22s
+38 actionable tasks: 17 executed, 21 up-to-date

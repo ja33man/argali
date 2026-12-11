@@ -1,0 +1,36 @@
+{
+  "name": "argali",
+  "version": "0.2.0",
+  "description": "A terminal coding agent for local Ollama models: edits, debugging, MCP, sandboxed shell, checkpoints. Zero dependencies.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "argali": "./bin/argali.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "sandbox-macos.sb",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "ollama",
+    "llm",
+    "local-llm",
+    "coding-agent",
+    "cli",
+    "mcp",
+    "ai",
+    "agent"
+  ],
+  "scripts": {
+    "start": "node ./bin/argali.js",
+    "test": "node --test test/*.test.js",
+    "bench": "node ./bench/run.js"
+  }
+}

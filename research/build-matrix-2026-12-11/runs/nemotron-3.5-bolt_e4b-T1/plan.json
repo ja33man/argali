@@ -1,0 +1,28 @@
+{
+  "testCommand": "./gradlew testDebugUnitTest",
+  "tasks": [
+    {
+      "id": "T1",
+      "module": "game_state",
+      "title": "Implement Player, Position and Board with tests",
+      "files": [
+        "app/src/main/java/com/example/tictactoe/Player.kt",
+        "app/src/main/java/com/example/tictactoe/Position.kt",
+        "app/src/main/java/com/example/tictactoe/Board.kt",
+        "app/src/test/java/com/example/tictactoe/BoardTest.kt"
+      ],
+      "depends_on": [],
+      "done_when": "BoardTest passes with ./gradlew testDebugUnitTest",
+      "description": "Player (with opponent), Position (validated 0..8), Board (get, place, emptyPositions, isFull, winner) exactly as in the game_state contract.",
+      "status": "done",
+      "attempts": 1,
+      "testsWritten": true,
+      "testRevision": 1,
+      "testsReviewedRevision": 1,
+      "testsAuthoredBy": "fixture",
+      "baseCommit": "a18e3e0b1b3a62b36e54e7139f9f1f10b64e905a",
+      "finishedAt": "2026-12-11T10:41:55.911Z",
+      "commit": "9debf27ef433d292a2245c4aa564c495243f351a"
+    }
+  ]
+}

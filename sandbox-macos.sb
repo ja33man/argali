@@ -1,0 +1,13 @@
+(version 1)
+
+(allow default)
+
+(deny file-write*)
+(allow file-write*
+    (subpath (param "WORKSPACE"))
+    (subpath (param "HOME_DIR"))
+    (subpath (param "TMP_DIR"))
+    (literal "/dev/stdout")
+    (literal "/dev/stderr")
+    (literal "/dev/null")
+)

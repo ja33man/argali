@@ -1,0 +1,90 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+ UP-TO-DATE
+ UP-TO-DATE
+> Task :app:preDebugUnitTestBuild> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeLibDexDebug
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:13:34 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:12:34 Unresolved reference 'Button'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:5:34 Unresolved reference 'MaterialTheme'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:8:5 'onCreate' overrides nothing. Potential signatures for overriding:
+fun onCreate(savedInstanceState: Bundle?): Unit
+fun onCreate(p0: Bundle?, p1: PersistableBundle?): Unit
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:8:47 Unresolved reference 'Bundle'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:12:13 Unresolved reference 'MaterialTheme'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt:13:17 @Composable invocations can only happen from the context of a @Composable function
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:20:28 Unresolved reference 'test'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:33:9 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:35:33 Unresolved reference 'testTag'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:38:9 Unresolved reference 'TicTacToeGrid'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:40:29 Cannot infer type for value parameter 'position'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:53:9 Unresolved reference 'Button'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:55:33 Unresolved reference 'testTag'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:57:13 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:71:17 No parameter with name 'contentPadding' found.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:75:49 Unresolved reference 'EMPTY'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:77:21 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:82:30 Unresolved reference 'testTag' on receiver of type 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:86:36 Unresolved reference 'EMPTY'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:96:1 Modifier 'enum' is not applicable to 'local class'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:96:34 Syntax error: Expecting '}'.
+
+> Task :app:compileDebugKotlin FAILED
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/build/reports/problems/problems-report.html
+> Task :app:mergeExtDexDebug
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+   > > A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+Kotlin compiler: UNRESOLVED_IMPORT
+       Kotlin compiler error
+         Unresolved reference 'MaterialTheme'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/mistral-nemo_12b-instruct-2407-q4_K_M-T4/workspace/app/src/main/java/com/example/tictactoe/MainActivity.kt line 5
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 17s
+31 actionable tasks: 14 executed, 17 up-to-date

@@ -1,0 +1,6 @@
+description = "Run the project's tests and fix failures"
+prompt = """
+Find out how this project runs its tests (README, package manifest, Makefile), run them,
+and fix any failures. Re-run the tests after each fix and report the final result.
+{{args}}
+"""

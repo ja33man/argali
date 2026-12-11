@@ -1,0 +1,113 @@
+[05:47:06] qwen2.5-coder:14b T1: start (tool mode native)
+[05:51:19] qwen2.5-coder:14b T1: worker exit 0, task done, judging
+[05:52:01] qwen2.5-coder:14b T1: PASS (unit 15/15, 4.2 min)
+[05:52:01] qwen2.5-coder:14b T3: start (tool mode native)
+[06:01:31] qwen2.5-coder:14b T3: worker exit 0, task blocked, judging
+[06:01:43] qwen2.5-coder:14b T3: FAIL (unit 32/33, 9.5 min)
+[06:01:43] qwen2.5-coder:14b T4: start (tool mode native)
+[06:16:06] qwen2.5-coder:14b T4: worker exit 0, task blocked, judging
+[06:16:24] qwen2.5-coder:14b T4: FAIL (unit 0/0, 14.4 min)
+[06:16:41] qwen3:8b T1: start (tool mode native)
+[06:21:14] qwen3:8b T1: worker exit 0, task done, judging
+[06:21:33] qwen3:8b T1: PASS (unit 15/15, 4.5 min)
+[06:21:33] qwen3:8b T3: start (tool mode native)
+[06:29:53] qwen3:8b T3: worker exit 0, task blocked, judging
+[06:30:11] qwen3:8b T3: FAIL (unit 0/0, 8.3 min)
+[06:30:11] qwen3:8b T4: start (tool mode native)
+[06:42:52] qwen3:8b T4: worker exit 0, task blocked, judging
+[06:43:11] qwen3:8b T4: FAIL (unit 0/0, 12.7 min)
+[06:44:41] gemma4:e4b T1: start (tool mode native)
+[06:50:24] gemma4:e4b T1: worker exit 0, task done, judging
+[06:50:43] gemma4:e4b T1: PASS (unit 15/15, 5.7 min)
+[06:50:43] gemma4:e4b T3: start (tool mode native)
+[07:22:46] gemma4:e4b T3: worker KILLED, task in_progress, judging
+[07:23:28] gemma4:e4b T3: TIMEOUT (unit 0/0, 32.0 min)
+[07:23:28] gemma4:e4b T4: start (tool mode native)
+[07:57:13] gemma4:e4b T4: worker KILLED, task in_progress, judging
+[08:14:03] gemma4:e4b T4: TIMEOUT (unit 0/0, 33.8 min)
+[10:11:43] DONE: ./bench-runs/build-matrix-2026-12-11/summary.md
+[10:31:59] gemma4:e4b T3: start (tool mode native)
+[10:33:58] gemma4:e4b T3: worker exit 0, task done, judging
+[10:34:18] gemma4:e4b T3: PASS (unit 33/33, 2.0 min)
+[10:34:18] gemma4:e4b T4: start (tool mode native)
+[10:38:09] gemma4:e4b T4: worker exit 0, task blocked, judging
+[10:38:28] gemma4:e4b T4: FAIL (unit 0/0, 3.9 min)
+[10:40:06] nemotron-3.5-bolt:e4b T1: start (tool mode native)
+[10:41:57] nemotron-3.5-bolt:e4b T1: worker exit 0, task done, judging
+[10:42:16] nemotron-3.5-bolt:e4b T1: PASS (unit 15/15, 1.8 min)
+[10:42:16] nemotron-3.5-bolt:e4b T3: start (tool mode native)
+[10:52:30] nemotron-3.5-bolt:e4b T3: worker exit 0, task blocked, judging
+[10:52:48] nemotron-3.5-bolt:e4b T3: FAIL (unit 0/0, 10.2 min)
+[10:52:49] nemotron-3.5-bolt:e4b T4: start (tool mode native)
+[10:56:25] nemotron-3.5-bolt:e4b T4: worker exit 0, task done, judging
+[10:56:44] nemotron-3.5-bolt:e4b T4: UI test on a fresh emulator
+[11:01:51] nemotron-3.5-bolt:e4b T4: FAIL (unit 38/38, UI 3/5, 3.6 min)
+[11:03:09] mistral-nemo:12b-instruct-2407-q4_K_M T1: start (tool mode native)
+[11:04:55] mistral-nemo:12b-instruct-2407-q4_K_M T1: worker exit 0, task blocked, judging
+[11:05:14] mistral-nemo:12b-instruct-2407-q4_K_M T1: FAIL (unit 0/0, 1.8 min)
+[11:05:14] mistral-nemo:12b-instruct-2407-q4_K_M T3: start (tool mode native)
+[11:07:02] mistral-nemo:12b-instruct-2407-q4_K_M T3: worker exit 0, task blocked, judging
+[11:07:20] mistral-nemo:12b-instruct-2407-q4_K_M T3: FAIL (unit 0/0, 1.8 min)
+[11:07:20] mistral-nemo:12b-instruct-2407-q4_K_M T4: start (tool mode native)
+[11:10:59] mistral-nemo:12b-instruct-2407-q4_K_M T4: worker exit 0, task blocked, judging
+[11:11:17] mistral-nemo:12b-instruct-2407-q4_K_M T4: FAIL (unit 0/0, 3.6 min)
+[11:12:20] ministral-3:8b T1: start (tool mode native)
+[11:14:34] ministral-3:8b T1: worker exit 0, task done, judging
+[11:14:53] ministral-3:8b T1: PASS (unit 15/15, 2.2 min)
+[11:14:53] ministral-3:8b T3: start (tool mode native)
+[11:30:54] ministral-3:8b T3: worker exit 0, task blocked, judging
+[11:31:06] ministral-3:8b T3: FAIL (unit 32/33, 16.0 min)
+[11:31:06] ministral-3:8b T4: start (tool mode native)
+[11:44:17] ministral-3:8b T4: worker exit 0, task blocked, judging
+[11:44:35] ministral-3:8b T4: FAIL (unit 0/0, 13.2 min)
+[11:45:43] mimo-v2.6:9b T1: start (tool mode native)
+[11:50:58] mimo-v2.6:9b T1: worker exit 0, task done, judging
+[11:51:17] mimo-v2.6:9b T1: PASS (unit 15/15, 5.3 min)
+[11:51:17] mimo-v2.6:9b T3: start (tool mode native)
+[12:33:32] gemma4:e4b T1: start (tool mode native)
+[12:38:16] gemma4:e4b T1: worker exit 0, task blocked, judging
+[12:38:34] gemma4:e4b T1: FAIL (unit 0/0, 4.7 min)
+[12:38:52] mimo-v2.6:9b T1: start (tool mode native)
+[12:47:25] mimo-v2.6:9b T1: worker exit 0, task done, judging
+[12:47:44] mimo-v2.6:9b T1: PASS (unit 15/15, 8.6 min)
+[12:47:44] mimo-v2.6:9b T3: start (tool mode native)
+[12:59:25] mimo-v2.6:9b T3: worker exit 0, task blocked, judging
+[12:59:43] mimo-v2.6:9b T3: FAIL (unit 0/0, 11.7 min)
+[12:59:43] mimo-v2.6:9b T4: start (tool mode native)
+[13:30:45] gemma4:e4b T1: start (tool mode native)
+[13:32:28] gemma4:e4b T1: worker exit 0, task done, judging
+[13:32:46] gemma4:e4b T1: PASS (unit 15/15, 1.7 min)
+[13:33:11] mimo-v2.6:9b T1: start (tool mode native)
+[13:36:34] mimo-v2.6:9b T1: worker exit 0, task done, judging
+[13:36:53] mimo-v2.6:9b T1: PASS (unit 15/15, 3.4 min)
+[13:36:54] mimo-v2.6:9b T4: start (tool mode native)
+[13:49:43] mimo-v2.6:9b T4: worker exit 0, task blocked, judging
+[13:50:02] mimo-v2.6:9b T4: FAIL (unit 0/0, 12.8 min)
+[13:51:21] ornith-1.5:9b T1: start (tool mode native)
+[13:54:15] ornith-1.5:9b T1: worker exit 0, task done, judging
+[13:54:33] ornith-1.5:9b T1: PASS (unit 15/15, 2.9 min)
+[13:54:33] ornith-1.5:9b T3: start (tool mode native)
+[14:02:26] ornith-1.5:9b T3: worker exit 0, task done, judging
+[14:02:48] ornith-1.5:9b T3: PASS (unit 33/33, 7.9 min)
+[14:02:48] ornith-1.5:9b T4: start (tool mode native)
+[14:17:27] ornith-1.5:9b T4: worker exit 0, task blocked, judging
+[14:17:46] ornith-1.5:9b T4: FAIL (unit 0/0, 14.6 min)
+[14:18:56] glm4:9b-chat-q4_K_M T1: start (tool mode native)
+[14:21:29] glm4:9b-chat-q4_K_M T1: worker exit 1, task blocked, judging
+[14:21:47] glm4:9b-chat-q4_K_M T1: FAIL (unit 0/0, 2.5 min)
+[14:21:47] glm4:9b-chat-q4_K_M T3: start (tool mode native)
+[14:23:58] glm4:9b-chat-q4_K_M T3: worker exit 1, task blocked, judging
+[14:24:17] glm4:9b-chat-q4_K_M T3: FAIL (unit 0/0, 2.2 min)
+[14:24:17] glm4:9b-chat-q4_K_M T4: start (tool mode native)
+[14:29:09] glm4:9b-chat-q4_K_M T4: worker exit 0, task blocked, judging
+[14:29:27] glm4:9b-chat-q4_K_M T4: FAIL (unit 0/0, 4.9 min)
+[14:30:58] deepseek-coder-v2:16b-lite-instruct-q4_0 T1: start (tool mode text)
+[14:33:43] deepseek-coder-v2:16b-lite-instruct-q4_0 T1: worker exit 1, task blocked, judging
+[14:34:02] deepseek-coder-v2:16b-lite-instruct-q4_0 T1: FAIL (unit 0/0, 2.7 min)
+[14:34:02] deepseek-coder-v2:16b-lite-instruct-q4_0 T3: start (tool mode text)
+[14:37:47] deepseek-coder-v2:16b-lite-instruct-q4_0 T3: worker exit 1, task blocked, judging
+[14:38:10] deepseek-coder-v2:16b-lite-instruct-q4_0 T3: FAIL (unit 0/0, 3.8 min)
+[14:38:10] deepseek-coder-v2:16b-lite-instruct-q4_0 T4: start (tool mode text)
+[14:39:59] deepseek-coder-v2:16b-lite-instruct-q4_0 T4: worker exit 0, task blocked, judging
+[14:40:18] deepseek-coder-v2:16b-lite-instruct-q4_0 T4: FAIL (unit 0/0, 1.8 min)
+[14:40:18] DONE: ./bench-runs/build-matrix-2026-12-11/summary.md

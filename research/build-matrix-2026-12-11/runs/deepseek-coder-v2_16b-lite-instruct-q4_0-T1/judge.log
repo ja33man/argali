@@ -1,0 +1,187 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+ UP-TO-DATE
+> Task :app:generateDebugResources> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources
+ UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:compileDebugKotlin NO-SOURCE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+ UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE> Task :app:processDebugManifestForPackage
+> Task :app:bundleDebugClassesToRuntimeJar
+ UP-TO-DATE> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+ NO-SOURCE> Task :app:mergeDebugNativeDebugMetadata> Task :app:compressDebugJavaRes NO-SOURCE
+
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:generateDebugGlobalSynthetics
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJavaResource
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeProjectDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:compileDebugUnitTestKotlin
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:15:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:18:22 Unresolved reference 'Position'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:25:62 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:25:76 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:25:83 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:25:93 Unresolved reference 'Player'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:26:62 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:27:62 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:32:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:32:38 Unresolved reference 'Player'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:32:94 Unresolved reference 'Player'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:32:60 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:33:17 Unresolved reference 'Board'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:33:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:33:60 Unresolved reference 'Player'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:33:94 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:34:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:34:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:34:94 Unresolved reference 'Player'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:34:60 Unresolved reference 'Player'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:42:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:42:44 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:42:72 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:43:22 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:44:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:44:34 Unresolved reference 'Position'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:45:22 Unresolved reference 'Player'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:45:34 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:51:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:52:25 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:52:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:53:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:54:22 Unresolved reference 'Position'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:53:34 Unresolved reference 'Position'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:55:33 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:55:46 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:61:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:61:31 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:61:44 Unresolved reference 'Player'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:62:67 Unresolved reference 'Position'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:62:80 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:68:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:68:44 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:68:72 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:22 Cannot infer type for type parameter 'T'. Specify it explicitly.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:29 Unresolved reference 'Position'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:42 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:55 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:68 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:81 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:94 Unresolved reference 'Position'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:69:107 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:17 Unresolved reference 'Board'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:48 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:58 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:68 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:78 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:88 Unresolved reference 'Player'.e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:98 Unresolved reference 'Player'.
+
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:108 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:74:118 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:75:32 Unresolved reference 'Position'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:80:21 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:81:21 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:83:21 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:83:90 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:88:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:88:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:88:41 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:95:20 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:95:41 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:95:51 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:95:61 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:96:20 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:96:47 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:96:69 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:96:85 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:96:95 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:97:20 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:97:41 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:97:57 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:97:73 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:97:101 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:98:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:99:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:100:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:106:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:106:66 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:106:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:106:94 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:107:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:48 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:58 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:68 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:78 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:88 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:113:110 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:114:22 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:17 Unresolved reference 'Board'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:31 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:38 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:48 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:58 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:68 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:78 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:88 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:98 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:108 Unresolved reference 'Player'.
+e: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt:121:118 Unresolved reference 'Player'.
+
+> Task :app:compileDebugUnitTestKotlin FAILED
+> Task :app:mergeExtDexDebug
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugUnitTestKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork   > 
+Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'Board'.
+         Location: ~/Projects/LocalAgentCLI/ollama-cli/bench-runs/build-matrix-2026-12-11/runs/deepseek-coder-v2_16b-lite-instruct-q4_0-T1/workspace/app/src/test/java/com/example/tictactoe/BoardTest.kt line 15
+
+* Try:
+> Run with --stacktrace> Run with  option to get the stack trace.
+--info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+ in 18s
+
+BUILD FAILED36 actionable tasks: 17 executed, 19 up-to-date
