@@ -221,10 +221,22 @@ function rethrowBugs(error) {
 }
 
 /** Whether a failure is a failing check a reviewer can judge (not a compile error, not an environment problem). */
-function isArbitrable(verification) {
+export function isArbitrable(verification, testFiles = []) {
   const failing = extractErrorLines(verification.output, 8);
-  if (failing.some((line) => /^(e: |error[:\s])|\berror: /u.test(line.trim()))) return false;
+  const compileErrors = failing.filter((line) => /^(e: |error[:\s])|\berror: /u.test(line.trim()));
+  if (compileErrors.length) return compileErrors.every((line) => inTestFile(line, testFiles));
   return failing.some((line) => /expected|Assertion|assert|Exception|^- \w+\.\w+: /u.test(line.trim()));
+}
+
+/**
+ * A compile error located in one of the (locked) test files: it may be the
+ * test using something the contract never promised, which only a reviewer
+ * can tell apart from code that does not match its contract.
+ */
+function inTestFile(line, testFiles) {
+  const names = new Set(testFiles.map((file) => path.basename(file)));
+  const at = /([\w.-]+\.\w+):\d+/u.exec(line);
+  return Boolean(at && names.has(at[1]));
 }
 
 /** Folders never searched for project files. */
@@ -991,9 +1003,11 @@ Report only real problems in this diff, each with the file and a concrete fix. v
    * reviewer with a fresh context decides which side is wrong.
    */
   async _arbitrateTest(task, verification, { architecture, contracts }) {
-    // Only a failing check can be "wrong"; compile errors in tests are handled by testOwnedCompileErrors.
-    if (!isArbitrable(verification)) return undefined;
+    // Only a failing check, or a test that does not compile, can be "wrong".
+    const testFiles = task.files.filter(isTestFile);
+    if (!isArbitrable(verification, testFiles)) return undefined;
     const failing = extractErrorLines(verification.output, 8);
+    const compiling = failing.some((line) => inTestFile(line, testFiles));
     const files = [];
     for (const file of task.files) {
       const content = await this.executor.readFile(file);
@@ -1005,7 +1019,9 @@ Report only real problems in this diff, each with the file and a concrete fix. v
       const arbiter = this._arbiter();
       const result = await this._call(`test-arbitration:${task.id}`, arbiter, {
         think: this.think.critic,
-        system: 'You are a careful reviewer. A test keeps failing after several fix attempts. Decide whether the test expectation, the code, or both are wrong. Work it out step by step from the code (simulate the calls, track the state); do not assume the test is right.',
+        system: compiling
+          ? 'You are a careful reviewer. The locked unit tests do not compile, and the errors are inside the test files. Decide whether the tests use something the contract does not define (test_wrong), or the code does not provide what the contract defines (code_wrong). Compare the failing test lines with the contract signatures; do not assume the test is right.'
+          : 'You are a careful reviewer. A test keeps failing after several fix attempts. Decide whether the test expectation, the code, or both are wrong. Work it out step by step from the code (simulate the calls, track the state); do not assume the test is right.',
         schema: TEST_ARBITRATION_SCHEMA,
         user: `Task ${task.id}: ${task.title}
 ${task.description}
@@ -1581,7 +1597,7 @@ For every assertion, recompute the expected value from the contract and the inpu
           const blamed = task.testsWritten && claimsTestWrong(answer);
           // One ruling per failure and version of the tests: a corrected test that still fails gets a second look.
           const disputeKey = `${signature}|${task.testRevision ?? 0}`;
-          if (!this.frozenTests && signature && (repeated || blamed) && isArbitrable(verification) && !run.arbitrated.has(disputeKey) && run.arbitrated.size < MAX_ARBITRATIONS) {
+          if (!this.frozenTests && signature && (repeated || blamed) && isArbitrable(verification, testFiles) && !run.arbitrated.has(disputeKey) && run.arbitrated.size < MAX_ARBITRATIONS) {
             run.arbitrated.add(disputeKey);
             io.status?.(repeated ? `Build: ${task.id} keeps failing the same way; checking whether the test itself is wrong` : `Build: ${task.id}: the coder says a test is wrong; checking`);
             budget.spend('arbiter');
@@ -1610,7 +1626,8 @@ For every assertion, recompute the expected value from the contract and the inpu
                   }
                   await this._authorTests(task, plan, context, lines.join('\n\n'), budget, { targeted: true });
                 } else {
-                  await this._writeTests(task, plan, context, `A reviewer found the current tests wrong: ${ruling.reasoning}\nFix: ${ruling.fix}`, budget);
+                  // No failing case names (e.g. the tests do not compile): edit only what is wrong, never rewrite the whole file.
+                  await this._authorTests(task, plan, context, `A reviewer found these test lines wrong:\n${errors.slice(0, 8).join('\n')}\nReasoning: ${ruling.reasoning}\nFix: ${ruling.fix}\nChange only those lines (or the test cases that contain them) so that they use only what the contract defines.`, budget, { targeted: true });
                 }
                 this.executor.lockFiles?.(testFiles);
                 task.attempts = Math.min(task.attempts, MAX_TASK_ATTEMPTS - 2);

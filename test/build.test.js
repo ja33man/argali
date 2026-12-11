@@ -1090,3 +1090,13 @@ describe('removeTestCasesUsing', () => {
     assert.doesNotMatch(jsResult.content, /Game/u);
   });
 });
+
+describe('isArbitrable', () => {
+  it('judges failing checks and compile errors inside the tests, not compile errors in the code', async () => {
+    const { isArbitrable } = await import('../src/build/orchestrator.js');
+    const tests = ['app/src/test/a/BoardTest.kt'];
+    assert.equal(isArbitrable({ output: "e: file:///w/app/src/test/a/BoardTest.kt:184:14 No 'set' operator method providing array access." }, tests), true);
+    assert.equal(isArbitrable({ output: 'e: file:///w/app/src/main/a/Board.kt:12:3 Unresolved reference: cells' }, tests), false);
+    assert.equal(isArbitrable({ output: 'BoardTest > winner FAILED\n    java.lang.AssertionError: expected:<X> but was:<null>' }, tests), true);
+  });
+});
