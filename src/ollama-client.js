@@ -66,8 +66,8 @@ function readWithTimeout(reader, timeoutMs) {
   return Promise.race([
     reader.read().finally(() => clearTimeout(timer)),
     new Promise((_, reject) => {
+      // Not unref'd: a pending read must keep the process alive until it ends or times out.
       timer = setTimeout(() => reject(new StreamStalledError(Math.round(timeoutMs / 1000))), timeoutMs);
-      timer.unref?.();
     }),
   ]);
 }
