@@ -542,6 +542,7 @@ export function createSlashCommands(app) {
           maxTaskRuns: app.settings.build?.maxTaskRuns,
           taskTimeoutMs: app.settings.build?.taskTimeoutMs,
           testsFirst: app.settings.build?.testsFirst !== false,
+          withTests: app.settings.build?.tests !== false,
         });
         try {
           let state;

@@ -1296,3 +1296,35 @@ describe('Kotlin test syntax', () => {
     assert.equal(testOwnedCompileErrors(['e: MinimaxAI.kt:40:1 Syntax error: Expecting a top level declaration.'], ['app/src/test/a/MinimaxAITest.kt'], '', {}).length, 0);
   });
 });
+
+describe('MVP mode (no tests)', () => {
+  it('drops the test files, never calls a test author, and verifies with the run command', async () => {
+    const workspace = await tempDir();
+    const files = { 'todo/__main__.py': 'z' };
+    const calls = [];
+    const commands = [];
+    const executor = {
+      prompts: [], fallbackModel: 'big:14b', coderModel: 'fake:1b',
+      setAllowedCommands() {}, lockFiles() {},
+      async runCommand(command) { commands.push(command); return { timedOut: false, exitCode: 0, output: 'BUILD SUCCESSFUL' }; },
+      async snapshot() { return 'c1'; }, async diff() { return '+code'; },
+      async readFile(file) { return files[file]; },
+    };
+    executor.runAgent = async (prompt, options = {}) => {
+      executor.prompts.push(prompt);
+      calls.push(options.testAuthor ? 'author' : 'coder');
+      files['todo/store.py'] = 'def store_f():\n    return 1\n';
+      return 'done';
+    };
+    const orchestrator = new BuildOrchestrator({ workspace, clients: { planner: scriptedModel() }, io: { status() {}, info() {}, warn() {} }, autoApprove: true, executor, taskReview: false, withTests: false });
+    await orchestrator.start('make a todo CLI').catch(() => {});
+    const plan = await new BuildStore(workspace).readJson('plan.json');
+    const t1 = plan.tasks.find((task) => task.id === 'T1');
+    assert.equal(t1.status, 'done');
+    assert.ok(!calls.includes('author'));
+    assert.deepEqual(t1.testsDropped, ['tests/test_store.py']);
+    assert.match(executor.prompts[0], /no tests yet[\s\S]*do not write tests/u);
+    const arch = await new BuildStore(workspace).readJson('architecture.json');
+    assert.ok(commands.every((command) => command !== arch.stack.test_command || !arch.stack.run_command), commands.join(' | '));
+  });
+});

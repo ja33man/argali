@@ -39,6 +39,7 @@ Objects are merged key by key; arrays and values replace. Lines starting with `/
   "checkpointing": { "enabled": true },
   "build": {                               // /build: planned multi-step builds
     "models": { "planner": "...", "coder": "...", "critic": "...", "fallback": "...", "testAuthor": "..." },  // optional per-role models; without testAuthor the fallback writes the tests
+    "tests": true,                         // false: MVP, no tests; each step only has to build (stack.run_command), tests can come later
     "testsFirst": true,                    // false: the coder writes the code first, then the test author writes tests against it and the contract
     "think": { "architect": true, "critic": true, "coder": false },  // reasoning per role; coder defaults to off for thinking models
     "temperature": 0.2,                    // sampling temperature for all build roles (code and JSON want little randomness)

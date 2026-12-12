@@ -354,7 +354,7 @@ export class BuildOrchestrator {
    * think: per-role reasoning switch for thinking models, e.g.
    * { critic: true, architect: true }. Few calls benefit a lot from it.
    */
-  constructor({ workspace, clients, io, autoApprove = false, signal, think = {}, executor, taskReview = true, maxTaskRuns = DEFAULT_MAX_TASK_RUNS, taskTimeoutMs = DEFAULT_TASK_TIMEOUT_MS, frozenTests = false, testsFirst = true }) {
+  constructor({ workspace, clients, io, autoApprove = false, signal, think = {}, executor, taskReview = true, maxTaskRuns = DEFAULT_MAX_TASK_RUNS, taskTimeoutMs = DEFAULT_TASK_TIMEOUT_MS, frozenTests = false, testsFirst = true, withTests = true }) {
     this.maxTaskRuns = maxTaskRuns;
     this.taskTimeoutMs = taskTimeoutMs;
     this.think = think;
@@ -371,6 +371,8 @@ export class BuildOrchestrator {
     this.frozenTests = frozenTests;
     // false: the coder writes the code first, then the test author writes tests against it and the contract.
     this.testsFirst = testsFirst;
+    // false (MVP): no tests at all; each step must only build (stack.run_command), like a first working version.
+    this.withTests = withTests;
   }
 
   async start(task) {
@@ -956,7 +958,7 @@ ${filesText}
 ${this._gotchas(task.files.filter((file) => !isTestFile(file)), 'code')}
 # How to work
 1. ${filesText ? 'The task\'s files are shown above. Read' : 'Read any of the listed files that already exist, and'} the files of modules you call${filesText ? ' when you need more than their contracts' : ''}.
-2. ${task.testsWritten ? `The tests (${task.files.filter(isTestFile).join(', ')}) are already written and locked: you cannot change them. Write the implementation that makes them pass. If you are sure a test is wrong, stop and start your final answer with "The test is wrong:" and the reason; the build sends it back to the test author.` : this.testsFirst ? 'Write the tests for this task in its test file, then the implementation.' : `Write the implementation only; the test author writes the tests (${task.files.filter(isTestFile).join(', ') || 'none'}) after your code builds. Make it compile; run \`${stack.test_command}\` to check that the project builds and the existing tests still pass.`} Follow the contract exactly: names, signatures, return values, errors.
+2. ${task.testsWritten ? `The tests (${task.files.filter(isTestFile).join(', ')}) are already written and locked: you cannot change them. Write the implementation that makes them pass. If you are sure a test is wrong, stop and start your final answer with "The test is wrong:" and the reason; the build sends it back to the test author.` : !this.withTests ? `This build has no tests yet (a first working version): write the implementation only, do not write tests, and run \`${stack.run_command || stack.test_command}\` until it succeeds.` : this.testsFirst ? 'Write the tests for this task in its test file, then the implementation.' : `Write the implementation only; the test author writes the tests (${task.files.filter(isTestFile).join(', ') || 'none'}) after your code builds. Make it compile; run \`${stack.test_command}\` to check that the project builds and the existing tests still pass.`} Follow the contract exactly: names, signatures, return values, errors.
 3. Run \`${stack.test_command}\` with run_command. Read the output, fix the code (or a wrong test), and run it again until it passes.
    For a file you created in this task, rewrite it completely with write_file instead of many edit_file calls. Make one change per reply and check its result before the next.
 4. No placeholders (TODO, pass, NotImplementedError), no hard-coded answers. Do not edit other modules' files unless this task cannot work otherwise.
@@ -981,7 +983,9 @@ Fix exactly these problems first.` : ''}`;
         if (pattern.test(content)) problems.push(`${file} still contains a placeholder (${label})`);
       }
     }
-    const command = architecture.stack.test_command;
+    // MVP: the step only has to build.
+    const command = this.withTests ? architecture.stack.test_command : (architecture.stack.run_command || architecture.stack.test_command);
+    if (!this.withTests) codePhase = true;
     const startedAt = Date.now() - 1_000;
     const result = await this.executor.runCommand(command, { signal: this.signal });
     const output = String(result.output ?? '');
@@ -1569,9 +1573,16 @@ For every assertion, recompute the expected value from the contract and the inpu
 
   async _runTaskWithBudget(task, plan, context, budget, run, testFiles) {
     const io = this.io;
+    if (!this.withTests && task.files.some(isTestFile)) {
+      // MVP: the task's test files are dropped from the plan; tests can come once the app works.
+      task.testsDropped = task.files.filter(isTestFile);
+      task.files = task.files.filter((file) => !isTestFile(file));
+      testFiles.length = 0;
+      await this.store.savePlan(plan);
+    }
     for (;;) {
       try {
-        if (!task.testsWritten && this.testsFirst) {
+        if (!task.testsWritten && this.testsFirst && this.withTests) {
           // Predict instead of discover: _writeTests checks the tests against the contract before any code exists.
           if (await this._writeTests(task, plan, context, undefined, budget)) {
             task.testsWritten = true;
@@ -1906,7 +1917,7 @@ AC2: FAIL - what you observed`, { signal: this.signal });
     const context = await this._projectContext();
     const { architecture, brief } = context;
     const plan = await this.store.readJson('plan.json');
-    const command = architecture.stack.test_command;
+    const command = this.withTests ? architecture.stack.test_command : (architecture.stack.run_command || architecture.stack.test_command);
     let result;
     // With a task blocked or skipped the suite is expected to fail: report it,
     // do not send an agent to finish the unfinished task outside its budget.
