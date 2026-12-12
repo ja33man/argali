@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "startedAt": "2026-12-11T23:48:15.073Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "temperature": 0,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 3,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "gemma4:e4b",
+      "task": "T3",
+      "wallMs": 191255,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 6,
+        "promptTokens": 55615,
+        "promptMs": 24303,
+        "outputTokens": 6501,
+        "outputMs": 112411,
+        "toolCalls": 4,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 136714,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T4",
+      "wallMs": 163987,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 20,
+        "promptTokens": 151979,
+        "promptMs": 37948,
+        "outputTokens": 4680,
+        "outputMs": 81160,
+        "toolCalls": 18,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 119108,
+        "importFixes": 1
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 0,
+        "killed": false,
+        "expected": 5,
+        "total": 5,
+        "passed": 3,
+        "failed": 2,
+        "failures": [
+          "com.example.tictactoe.TicTacToeScreenTest.restartClearsTheBoard",
+          "com.example.tictactoe.TicTacToeScreenTest.tappingAnOccupiedCellChangesNothing"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T3",
+      "wallMs": 168645,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 14,
+        "promptTokens": 111708,
+        "promptMs": 48534,
+        "outputTokens": 2509,
+        "outputMs": 60574,
+        "toolCalls": 13,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 109108,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 715786,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 3,
+        "calls": 98,
+        "promptTokens": 939714,
+        "promptMs": 277768,
+        "outputTokens": 12758,
+        "outputMs": 315959,
+        "toolCalls": 103,
+        "refused": 3,
+        "watchdog": 0,
+        "modelMs": 593727,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 0,
+        "killed": false,
+        "expected": 5,
+        "total": 5,
+        "passed": 4,
+        "failed": 1,
+        "failures": [
+          "com.example.tictactoe.TicTacToeScreenTest.restartClearsTheBoard"
+        ]
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

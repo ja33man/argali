@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "startedAt": "2026-12-11T22:38:47.165Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "temperature": 0,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 3,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "gemma4:e4b",
+      "task": "T3",
+      "wallMs": 222860,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 6,
+        "promptTokens": 45401,
+        "promptMs": 32982,
+        "outputTokens": 5484,
+        "outputMs": 95468,
+        "toolCalls": 5,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 128450,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T4",
+      "wallMs": 432810,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 4,
+        "calls": 37,
+        "promptTokens": 293352,
+        "promptMs": 72284,
+        "outputTokens": 16753,
+        "outputMs": 298756,
+        "toolCalls": 30,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 371040,
+        "importFixes": 1
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T3",
+      "wallMs": 727244,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 41,
+        "promptTokens": 386534,
+        "promptMs": 141311,
+        "outputTokens": 18385,
+        "outputMs": 462609,
+        "toolCalls": 41,
+        "refused": 3,
+        "watchdog": 0,
+        "modelMs": 603920,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 30,
+        "failed": 3,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.takesWinningMoveWhenAvailable",
+          "com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCornerIsCenter",
+          "com.example.tictactoe.MinimaxAITest.bestReplyIsCenterAmongCornersAndEdges"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 461940,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 44,
+        "promptTokens": 374758,
+        "promptMs": 136194,
+        "outputTokens": 10406,
+        "outputMs": 258763,
+        "toolCalls": 44,
+        "refused": 3,
+        "watchdog": 0,
+        "modelMs": 394957,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 0,
+        "killed": false,
+        "expected": 5,
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "failures": [
+          "com.example.tictactoe.TicTacToeScreenTest.aWholeGameEndsWithoutAHumanWin",
+          "com.example.tictactoe.TicTacToeScreenTest.cpuAnswersCornerWithCenter",
+          "com.example.tictactoe.TicTacToeScreenTest.restartClearsTheBoard",
+          "com.example.tictactoe.TicTacToeScreenTest.startsEmptyWithYourTurn"
+        ]
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

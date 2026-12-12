@@ -46,9 +46,7 @@ Non-goals:
 
 ## In progress
 
-- **A/B at temperature 0, three rounds** (`bench-runs/ab2-2026-12-11/`, not tracked). It compares commit c6385eb with c4467aa, which adds pruning, file-type pitfalls and condensed output. When it finishes:
-  - write the result to `research/` next to [the first, inconclusive A/B](../research/ab-2026-12-11-pruning-pitfalls/README.md);
-  - then remove the temporary worktrees `argali-baseline` and `argali-after` with `git worktree remove`.
+- **Done: A/B at temperature 0** ([research](../research/ab2-2026-12-11-temperature-0/README.md)). Pruning, pitfalls and condensed output cut prompt tokens by 16% and prompt time by 19%, with the same pass rate (4/12). Command output is still 59% of tool output: short test runs fall under the condensing threshold, so that is the next lever.
 - **UI judge hardening.** Right after a cold boot the emulator can show an "app isn't responding" dialog. Before the UI test, the judge should disable animations, close system dialogs and let the system settle.
 
 ## Next, in order

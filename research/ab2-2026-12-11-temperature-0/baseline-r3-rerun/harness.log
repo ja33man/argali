@@ -1,0 +1,4 @@
+[02:30:54] ornith-1.5:9b T4: start (tool mode native)
+[02:48:33] ornith-1.5:9b T4: worker exit 0, task blocked, judging
+[02:48:52] ornith-1.5:9b T4: FAIL (unit 0/0, 17.7 min)
+[02:48:52] DONE: ./bench-runs/ab2-2026-12-11/baseline-r3-rerun/summary.md

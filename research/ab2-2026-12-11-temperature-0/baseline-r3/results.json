@@ -1,0 +1,172 @@
+{
+  "meta": {
+    "startedAt": "2026-12-12T00:56:37.067Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "temperature": 0,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 3,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "gemma4:e4b",
+      "task": "T3",
+      "wallMs": 153565,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 4,
+        "promptTokens": 28021,
+        "promptMs": 31524,
+        "outputTokens": 3814,
+        "outputMs": 70307,
+        "toolCalls": 3,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 101831,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "gemma4:e4b",
+      "task": "T4",
+      "wallMs": 628934,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 5,
+        "calls": 50,
+        "promptTokens": 415297,
+        "promptMs": 105152,
+        "outputTokens": 25925,
+        "outputMs": 463418,
+        "toolCalls": 42,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 568570,
+        "importFixes": 2
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "7.5B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T3",
+      "wallMs": 722885,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 70,
+        "promptTokens": 685860,
+        "promptMs": 217961,
+        "outputTokens": 15644,
+        "outputMs": 391922,
+        "toolCalls": 68,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 609883,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 640029,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 3,
+        "calls": 80,
+        "promptTokens": 717677,
+        "promptMs": 230055,
+        "outputTokens": 13901,
+        "outputMs": 343222,
+        "toolCalls": 76,
+        "refused": 4,
+        "watchdog": 0,
+        "modelMs": 573277,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "error": "adb install failed for app/build/outputs/apk/debug/app-debug.apk",
+        "total": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

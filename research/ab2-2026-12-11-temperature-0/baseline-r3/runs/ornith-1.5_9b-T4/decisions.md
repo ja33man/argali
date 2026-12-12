@@ -1,0 +1,3 @@
+- 2026-12-12 01:33 Slow prompt processing: ornith-1.5:9b spent 58% of the attempt processing prompts (37 steps, 352610 prompt tokens at 2713 tok/s). The prompt is cached, but each of the 37 steps still sends about 9530 tokens; fewer steps (smaller tasks) or a smaller context window help.
+- 2026-12-12 01:34 T4 done after 3 attempt(s) (3 coder)
+- 2026-12-12 01:34 Integration: tests passed

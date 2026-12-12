@@ -1,0 +1,4 @@
+- 2026-12-12 01:01 T4: fixed unresolvable imports: TicTacToeScreen.kt: import com.example.tictactoe.game_state.Position (removed: same package); TicTacToeScreen.kt: import com.example.tictactoe.minimax_ai.MinimaxAI (removed: same package)
+- 2026-12-12 01:03 T4: fixed unresolvable imports: TicTacToeScreen.kt: import com.example.tictactoe.game_state.GameState (removed: same package); TicTacToeScreen.kt: import com.example.tictactoe.game_state.Player (removed: same package); TicTacToeScreen.kt: import com.example.tictactoe.minimax_ai.MinimaxAI (removed: same package); MainActivity.kt: import com.example.tictactoe.game_state.GameState (removed: same package)
+- 2026-12-12 01:10 T4 blocked after 3 attempt(s) (5 coder)
+- 2026-12-12 01:10 Integration: tests failed

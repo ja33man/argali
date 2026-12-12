@@ -1,0 +1,91 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:8:2 Unresolved reference 'Composable'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:11:22 Unresolved reference 'remember'.e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:11:33 Unresolved reference 'mutableStateOf'.
+
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:16:24 Unresolved reference 'isOver'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:16:44 Unresolved reference 'currentPlayer'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:18:40 Unresolved reference 'makeMove'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:25:32 Unresolved reference 'isOver'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:31:52 Unresolved reference 'makeMove'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:46:5 Unresolved reference 'Column'.
+
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:47:20 Unresolved reference 'Modifier'.e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:47:54 Unresolved reference 'dp'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:48:31 Unresolved reference 'Alignment'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:49:31 Unresolved reference 'Arrangement'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:52:9 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:54:24 Unresolved reference 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:57:9 Unresolved reference 'Spacer'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:57:27 Unresolved reference 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:57:46 Unresolved reference 'dp'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:60:9 Unresolved reference 'Column'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:61:24 Unresolved reference 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:64:17 Unresolved reference 'Row'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:65:32 Unresolved reference 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:66:45 Unresolved reference 'Arrangement'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:71:53 Unresolved reference 'board'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:71:59 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:74:25 Unresolved reference 'Box'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:75:40 Unresolved reference 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:76:42 Unresolved reference 'dp'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:79:48 Unresolved reference 'Alignment'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:81:29 Unresolved reference 'Text'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:81:54 Unresolved reference 'name'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:81:74 Unresolved reference 'MaterialTheme'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:88:9 Unresolved reference 'Spacer'.
+
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:88:27 Unresolved reference 'Modifier'.e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:88:46 Unresolved reference 'dp'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:91:9 Unresolved reference 'Button'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:93:24 Unresolved reference 'Modifier'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:95:13 Unresolved reference 'Text'.
+
+> Task :app:compileDebugKotlin FAILED
+> Task :app:generateDebugGlobalSynthetics
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+   > Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'Composable'.
+         Location: ~/Projects/LocalAgentCLI/argali/bench-runs/ab2-2026-12-11/after-r1/runs/gemma4_e4b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt line 8
+
+* Try:
+> Run with --stacktrace option to get the stack trace.Run with --info
+>  or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 14s
+21 actionable tasks: 4 executed, 17 up-to-date

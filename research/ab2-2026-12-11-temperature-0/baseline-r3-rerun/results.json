@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "startedAt": "2026-12-12T02:30:35.569Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "temperature": 0,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 1,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "ornith-1.5:9b",
+      "task": "T4",
+      "wallMs": 1059424,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 119,
+        "promptTokens": 1156461,
+        "promptMs": 358232,
+        "outputTokens": 22099,
+        "outputMs": 553578,
+        "toolCalls": 120,
+        "refused": 5,
+        "watchdog": 0,
+        "modelMs": 911810,
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}
