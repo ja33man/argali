@@ -46,8 +46,28 @@ Non-goals:
 
 ## In progress
 
+- **Six new candidate models** (`bench-runs/candidates-2026-12-12/`, not tracked). Each runs T3 and T4 at temperature 0, two rounds, with the same code as the "after" side of the last A/B, so results compare directly. Write the result to `research/` and update the model choice above and in the README.
+
+  | Model | Why it is a candidate |
+  |---|---|
+  | `ornith:9b-q8_0` | 8-bit, so less quantization loss than the 4-bit `ornith-1.5:9b` |
+  | `olmo-3:7b-instruct` | |
+  | `olmo-3:7b-think` | runs with thinking on (`--think-models`), to see whether the quality is worth the time |
+  | `gemma4:12b` | the larger sibling of the current best coder |
+  | `bonsai-2:27b` | 27B ternary weights in 8.3 GB; check its speed on an older GPU |
+  | `qwen3.5:9b` | the base of `mimo-v2.6` |
+
+  After the run, remove the worktree with `git worktree remove argali-run`.
+- **UI judge hardening.**
+  - Done: the judge waits for the package manager and retries installs. A failed boot or install is reported as `HARNESS-ERROR`, not as a model failure.
+  - Left: right after a cold boot the emulator can show an "app isn't responding" dialog. Before the UI test, disable animations, close system dialogs and let the system settle. Optionally, put the emulator's system UI in dark mode (cosmetic).
 - **Done: A/B at temperature 0** ([research](../research/ab2-2026-12-11-temperature-0/README.md)). Pruning, pitfalls and condensed output cut prompt tokens by 16% and prompt time by 19%, with the same pass rate (4/12). Command output is still 59% of tool output: short test runs fall under the condensing threshold, so that is the next lever.
-- **UI judge hardening.** Right after a cold boot the emulator can show an "app isn't responding" dialog. Before the UI test, the judge should disable animations, close system dialogs and let the system settle.
+- **Done: model cleanup on the Ollama server.** Models that failed the matrix or do not fit 11 GB were removed. Their results stay in `research/`. Kept for build work:
+  - `gemma4:e4b` and `ornith-1.5:9b`: coder and fallback;
+  - `qwen2.5-coder:14b`: critic;
+  - `qwen3:8b`: the 19-scenario baseline;
+  - `nemotron-3.5-bolt:e4b`: closest to the UI task;
+  - `gemma3:4b`: a model without tools, for testing the text protocol.
 
 ## Next, in order
 
@@ -56,9 +76,10 @@ Non-goals:
    - file-type pitfalls, which already helped: one model went from 0/5 to 3/5 UI tests;
    - clean context;
    - possibly a screen-specific contract example.
-3. **A second stack.** Build a small Python project (for example a CLI with persistent storage) with `/build`, to show the logic is not fitted to Kotlin. Add its fixture to `bench/build-matrix`.
-4. **Learned pitfalls across builds.** Recurring compile errors are already collected within a build (`.argali/build/gotchas.json`). Promote ones that recur across builds into the template's `GOTCHAS.md`, with review.
-5. **Repeat the model matrix** after items 1–3, with the same fixture and harness, so the research shows the change over time.
+3. **Contract-level dark mode for E06 (open question).** If the app should follow the phone's dark theme, it must be a contract requirement (`isSystemInDarkTheme()` with `darkColorScheme()`), checked like any other, not a harness tweak.
+4. **A second stack.** Build a small Python project (for example a CLI with persistent storage) with `/build`, to show the logic is not fitted to Kotlin. Add its fixture to `bench/build-matrix`.
+5. **Learned pitfalls across builds.** Recurring compile errors are already collected within a build (`.argali/build/gotchas.json`). Promote ones that recur across builds into the template's `GOTCHAS.md`, with review.
+6. **Repeat the model matrix** after items 1–4, with the same fixture and harness, so the research shows the change over time.
 
 ## Open problems and ideas (not scheduled)
 
