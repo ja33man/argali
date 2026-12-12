@@ -1,4 +1,5 @@
 import { OllamaAgent, buildSystemPrompt } from '../agent.js';
+import { isConnectionError } from '../ollama-client.js';
 import { createToolRegistry } from '../tools.js';
 import { isCommandAllowed } from '../config.js';
 import { runSandboxedCommand } from '../sandbox.js';
@@ -18,6 +19,33 @@ import path from 'node:path';
 
 /** How long after the attempt deadline the watchdog ends an attempt that ignored the abort. */
 export const ATTEMPT_WATCHDOG_GRACE_MS = 30_000;
+
+/** How long a build waits for an unreachable Ollama server before it stops (progress is kept). */
+export const SERVER_WAIT_MS = 10 * 60_000;
+
+/** The Ollama server could not be reached: not the model's failure; the build stops and can resume. */
+export class ServerUnavailableError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = 'ServerUnavailableError';
+    this.serverUnavailable = true;
+  }
+}
+
+/** Polls the server until it answers or `waitMs` passes. */
+async function waitForServer(client, waitMs, signal) {
+  const started = Date.now();
+  while (Date.now() - started < waitMs) {
+    if (signal?.aborted) return false;
+    try {
+      await client.version({ signal: AbortSignal.timeout(10_000) });
+      return true;
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 30_000));
+    }
+  }
+  return false;
+}
 
 /** Command prefixes a build may always run for a given stack. */
 export function buildCommandAllowlist(stack = {}) {
@@ -64,6 +92,7 @@ export function createBuildExecutor({
   commandTimeoutMs = 600_000,
   attemptTimeoutMs = 480_000,
   watchdogGraceMs = ATTEMPT_WATCHDOG_GRACE_MS,
+  serverWaitMs = SERVER_WAIT_MS,
   maxToolRounds = 40,
   environment,
   dataDir,
@@ -156,7 +185,7 @@ export function createBuildExecutor({
     lastRun: undefined,
 
     /** Runs one coding agent with a fresh context. Returns its final answer. */
-    async runAgent(prompt, { signal, fallback = false } = {}) {
+    async runAgent(prompt, { signal, fallback = false, serverRetried = false } = {}) {
       const model = withThink(fallback && fallbackClient ? fallbackClient : client, coderThink);
       const stats = { model: model.model, toolMode: toolModes.get(model.model) ?? toolMode, calls: 0, promptTokens: 0, promptMs: 0, outputTokens: 0, outputMs: 0, loadMs: 0, thinkingChars: 0, toolCalls: 0, refused: 0 };
       const started = Date.now();
@@ -237,6 +266,13 @@ export function createBuildExecutor({
         }
         if (!('error' in outcome)) return outcome.answer;
         if (signal?.aborted) throw outcome.error;
+        if (isConnectionError(outcome.error)) {
+          // The server is down, not the model wrong: wait for it, retry once, else stop the build.
+          if (!serverRetried && (await waitForServer(model, serverWaitMs, signal))) {
+            return this.runAgent(prompt, { signal, fallback, serverRetried: true });
+          }
+          throw new ServerUnavailableError(`The Ollama server is not reachable (${outcome.error.message}).`);
+        }
         if (budget.signal.aborted) return limitText;
         // A failed agent run is a failed attempt, not a crashed build.
         return `[agent stopped: ${outcome.error instanceof Error ? outcome.error.message : String(outcome.error)}]`;

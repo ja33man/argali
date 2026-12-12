@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isConnectionError } from '../ollama-client.js';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { structuredCall } from './structured.js';
@@ -219,6 +220,15 @@ function definesFunction(source, name) {
  */
 function rethrowBugs(error) {
   if (error instanceof ReferenceError || error instanceof TypeError || error instanceof SyntaxError && !/JSON/u.test(error.message)) throw error;
+  // An unreachable server is not "no problems found" either: stop, so nothing is decided on a missing answer.
+  if (error?.serverUnavailable || isConnectionError(error)) throw serverDown(error);
+}
+
+function serverDown(error) {
+  if (error?.serverUnavailable) return error;
+  const wrapped = new Error(`The Ollama server is not reachable (${error?.message ?? error}).`);
+  wrapped.serverUnavailable = true;
+  return wrapped;
 }
 
 /** Whether a failure is a failing check a reviewer can judge (not a compile error, not an environment problem). */
@@ -1544,6 +1554,17 @@ For every assertion, recompute the expected value from the contract and the inpu
         await this._taskLoop(task, plan, context, budget, run);
         return;
       } catch (error) {
+        if (error?.serverUnavailable) {
+          // Not this task's failure: keep it pending (a resume starts it fresh) and stop the build.
+          task.status = 'pending';
+          task.attempts = 0;
+          await this.store.savePlan(plan);
+          await this.store.decision(`${task.id}: build paused, ${error.message}`);
+          const stop = new Error(`${error.message} Progress is saved; start the server and run /build resume.`);
+          stop.buildStopped = true;
+          stop.serverUnavailable = true;
+          throw stop;
+        }
         if (!(error instanceof BudgetExceeded)) throw error;
         io.info?.(`${task.id}: stopped: ${error.message}`);
         await this.store.decision(`${task.id}: stopped, ${error.message}`);

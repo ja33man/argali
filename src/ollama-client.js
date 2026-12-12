@@ -54,6 +54,22 @@ const MAX_LOAD_RETRIES = 3;
 const FIRST_FRAME_TIMEOUT_MS = 300_000;
 const IDLE_FRAME_TIMEOUT_MS = 120_000;
 
+/** Network codes that mean the Ollama server could not be reached at all. */
+const CONNECTION_CODES = new Set(['ECONNREFUSED', 'EHOSTDOWN', 'EHOSTUNREACH', 'ENETUNREACH', 'ENETDOWN', 'ENOTFOUND', 'EAI_AGAIN', 'ECONNRESET', 'ETIMEDOUT', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET']);
+
+/**
+ * Whether an error means the server is unreachable (down, asleep, off the
+ * network), as opposed to the model answering badly. Such a failure says
+ * nothing about the model and must not count against it.
+ */
+export function isConnectionError(error) {
+  for (let item = error, depth = 0; item && depth < 4; item = item.cause, depth += 1) {
+    if (CONNECTION_CODES.has(item.code)) return true;
+    if (/\b(ECONNREFUSED|EHOSTDOWN|EHOSTUNREACH|ENETUNREACH|ENETDOWN|ETIMEDOUT|ECONNRESET)\b/u.test(String(item.message ?? ''))) return true;
+  }
+  return false;
+}
+
 export class StreamStalledError extends Error {
   constructor(seconds) {
     super(`Ollama stopped responding (no output for ${seconds} s)`);

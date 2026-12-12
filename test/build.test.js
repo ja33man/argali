@@ -1152,3 +1152,44 @@ describe('removeShadowingDeclarations', () => {
     assert.match(result.content, /class GameStateTest \{[\s\S]*@Test fun a\(\)[\s\S]*private fun helper/u);
   });
 });
+
+describe('unreachable Ollama server', () => {
+  it('tells connection failures from model failures', async () => {
+    const { isConnectionError } = await import('../src/ollama-client.js');
+    const down = new Error('Request to Ollama failed: connect EHOSTDOWN ollama-host:11434', { cause: { code: 'EHOSTDOWN' } });
+    assert.equal(isConnectionError(down), true);
+    assert.equal(isConnectionError(new Error('fetch failed', { cause: { code: 'ECONNREFUSED' } })), true);
+    assert.equal(isConnectionError(new Error('Ollama returned an empty final response')), false);
+  });
+
+  it('waits for the server, retries once when it is back, and otherwise stops without a failed attempt', async () => {
+    const { createBuildExecutor, ServerUnavailableError } = await import('../src/build/executor.js');
+    const workspace = await mkdtemp(path.join(os.tmpdir(), 'server-down-'));
+    try {
+      let up = false;
+      let chats = 0;
+      const refused = () => Object.assign(new Error('Request to Ollama failed: connect ECONNREFUSED'), { cause: { code: 'ECONNREFUSED' } });
+      const client = {
+        model: 'm',
+        async chat() {
+          chats += 1;
+          if (!up) throw refused();
+          return { role: 'assistant', content: 'done' };
+        },
+        async version() {
+          up = true; // comes back on the first check
+          return '1';
+        },
+      };
+      const executor = createBuildExecutor({ workspace, client, shellAvailable: false, dataDir: path.join(workspace, '.d'), serverWaitMs: 5_000 });
+      assert.equal(await executor.runAgent('go'), 'done');
+      assert.ok(chats >= 2); // the agent may retry a failed request itself before the server check
+
+      const dead = { model: 'm', async chat() { throw refused(); }, async version() { throw refused(); } };
+      const stuck = createBuildExecutor({ workspace, client: dead, shellAvailable: false, dataDir: path.join(workspace, '.d'), serverWaitMs: 10 });
+      await assert.rejects(stuck.runAgent('go'), (error) => error instanceof ServerUnavailableError);
+    } finally {
+      await rm(workspace, { recursive: true, force: true });
+    }
+  });
+});
