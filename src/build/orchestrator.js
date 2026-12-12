@@ -22,7 +22,7 @@ import { applyTemplate, chooseTemplate, fillPlaceholders, listTemplates, misplac
 import { detectToolchains, hasExecutable } from '../project-context.js';
 import { formatFailures, readJUnitFailures } from './junit.js';
 import { gotchasFor, learnErrors, learnedFor, parseGotchas, renderGotchas } from './gotchas.js';
-import { addMissingTestImports, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
+import { addMissingTestImports, fixKotlinNullableUse, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
 import { checkArchitecture, checkTasks, ensureModuleTests, ensureTaskTests, isTestFile, topologicalOrder, countTestCases } from './checks.js';
 import { BuildStore, renderArchitecture, renderBrief, renderContract, renderPlan } from './store.js';
 
@@ -1259,6 +1259,24 @@ Rules:
     return changed;
   }
 
+  /** Kotlin test files: `!!` where a nullable value is used as non-null. Returns the changed lines. */
+  async _fixTestNullability(task, errors) {
+    const changed = [];
+    for (const file of task.files.filter(isTestFile)) {
+      const content = await this.executor.readFile(file).catch(() => undefined);
+      if (content === undefined) continue;
+      const result = fixKotlinNullableUse(file, content, errors);
+      if (!result.fixed.length) continue;
+      await fs.writeFile(path.join(this.workspace, file), result.content);
+      changed.push(...result.fixed.map((line) => `${path.basename(file)}:${line}`));
+    }
+    if (changed.length) {
+      this.io.info?.(`${task.id}: made nullable values non-null in the tests (${changed.length} line(s))`);
+      await this.store.decision(`${task.id}: added !! in tests: ${changed.join('; ')}`);
+    }
+    return changed;
+  }
+
   async _fixTestImports(task) {
     const added = [];
     for (const file of task.files.filter(isTestFile)) {
@@ -1581,6 +1599,15 @@ For every assertion, recompute the expected value from the contract and the inpu
           }
           const testContents = {};
           for (const file of testFiles) testContents[file] = (await this.executor.readFile(file).catch(() => undefined)) ?? '';
+          if (task.testsWritten && (await this._fixTestNullability(task, errors)).length) {
+            // A nullable value used as non-null in a test, fixed without a model; same attempt.
+            task.attempts -= 1;
+            run.lastSignature = undefined;
+            run.importFixes = (run.importFixes ?? 0) + 1;
+            await this.store.savePlan(plan);
+            if (run.importFixes <= MAX_IMPORT_FIXES) continue;
+            task.attempts += 1;
+          }
           const testErrors = task.testsWritten ? testOwnedCompileErrors(errors, testFiles, this._contractText(task, context), testContents, laterTaskNames(plan, task)) : [];
           if (testErrors.length && (await this._fixTestImports(task)).length) {
             // A missing import, fixed without a model; the coder retries with the same attempt.

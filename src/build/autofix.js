@@ -269,3 +269,48 @@ export function removeTestCasesUsing(file, content, names) {
 function dropImports(content, names) {
   return content.split('\n').filter((line) => !names.some((name) => new RegExp(`^\\s*import\\s+(static\\s+)?[\\w.]*\\b${name};?\\s*$`, 'u').test(line))).join('\n');
 }
+
+/**
+ * Kotlin test files: a nullable value used as non-null. In a test, `!!` is the
+ * right fix: if the value is null the test fails, which is what it should do.
+ * Handles "Only safe (?.) or non-null asserted (!!.) calls are allowed on a
+ * nullable receiver" (insert `!!` before the dot) and "Assignment type
+ * mismatch: actual type is 'X?', but 'X' was expected" (append `!!` to the
+ * assigned expression). `errors` are compiler lines with file:line:column.
+ * Returns { content, fixed } where fixed lists the changed lines.
+ */
+export function fixKotlinNullableUse(file, content, errors) {
+  if (!/\.kts?$/u.test(file)) return { content, fixed: [] };
+  const base = file.split('/').at(-1);
+  const lines = content.split('\n');
+  const fixed = [];
+  const edits = [];
+  for (const error of errors) {
+    const at = new RegExp(`${base.replace(/\./gu, '\\.')}:(\\d+):(\\d+)`, 'u').exec(error);
+    if (!at) continue;
+    const row = Number(at[1]) - 1;
+    const col = Number(at[2]) - 1;
+    if (/non-null asserted \(!!\.\) calls are allowed on a nullable receiver/u.test(error)) edits.push({ row, col, kind: 'receiver' });
+    else if (/type mismatch: actual type is '[^']*\?', but '[^']*' was expected/iu.test(error)) edits.push({ row, col, kind: 'value' });
+  }
+  // Right to left within a line so earlier columns stay valid.
+  for (const { row, col, kind } of edits.sort((a, b) => b.row - a.row || b.col - a.col)) {
+    const line = lines[row];
+    if (line === undefined) continue;
+    let next;
+    if (kind === 'receiver') {
+      const dot = line[col] === '.' ? col : line.indexOf('.', col);
+      if (dot === -1 || line[dot - 1] === '?' || line.slice(dot - 2, dot) === '!!') continue;
+      next = `${line.slice(0, dot)}!!${line.slice(dot)}`;
+    } else {
+      // The expression runs to the end of the line, before a trailing comment.
+      const comment = line.indexOf('//', col);
+      const end = (comment === -1 ? line : line.slice(0, comment)).replace(/[\s;]+$/u, '').length;
+      if (end <= col || line.slice(end - 2, end) === '!!') continue;
+      next = `${line.slice(0, end)}!!${line.slice(end)}`;
+    }
+    fixed.push(`${row + 1}: ${next.trim()}`);
+    lines[row] = next;
+  }
+  return { content: lines.join('\n'), fixed };
+}

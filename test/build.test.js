@@ -1100,3 +1100,29 @@ describe('isArbitrable', () => {
     assert.equal(isArbitrable({ output: 'BoardTest > winner FAILED\n    java.lang.AssertionError: expected:<X> but was:<null>' }, tests), true);
   });
 });
+
+describe('fixKotlinNullableUse', () => {
+  it('adds !! where a test uses a nullable value as non-null', async () => {
+    const { fixKotlinNullableUse } = await import('../src/build/autofix.js');
+    const content = [
+      'class GameStateTest {',
+      '    @Test fun win() {',
+      '        val state: GameState = GameState.initial().makeMove(Position(0)) // first move',
+      '        assertEquals(Player.X, state.winner)',
+      '        val safe = state?.winner',
+      '    }',
+      '}',
+    ].join('\n');
+    const errors = [
+      "e: file:///w/app/src/test/a/GameStateTest.kt:3:32 Assignment type mismatch: actual type is 'GameState?', but 'GameState' was expected.",
+      "e: file:///w/app/src/test/a/GameStateTest.kt:4:37 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'GameState?'.",
+      "e: file:///w/app/src/test/a/GameStateTest.kt:5:25 Unresolved reference 'x'.",
+    ];
+    const result = fixKotlinNullableUse('app/src/test/a/GameStateTest.kt', content, errors);
+    assert.equal(result.fixed.length, 2);
+    assert.match(result.content, /makeMove\(Position\(0\)\)!! \/\/ first move/u);
+    assert.match(result.content, /assertEquals\(Player\.X, state!!\.winner\)/u);
+    assert.match(result.content, /state\?\.winner/u);
+    assert.deepEqual(fixKotlinNullableUse('a.py', content, errors).fixed, []);
+  });
+});
