@@ -1064,6 +1064,7 @@ ${failing.join('\n')}
 
 ${clip(files.join('\n\n'), 10_000)}
 
+The contract's examples are always right: if the failing test checks the same situation as a contract example and expects the same result, the test is right and the code is wrong (code_wrong), whatever the code returns.
 verdict: test_wrong if the test expects something the contract or the game rules do not imply; code_wrong if the code breaks the contract; both_wrong; or unsure. reasoning: the concrete evidence (e.g. the state after each call). fix: exactly what to change.`,
       });
       await this.store.writeJson(`reviews/${task.id}-test-arbitration.json`, result);
