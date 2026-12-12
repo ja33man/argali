@@ -158,8 +158,8 @@ async function worker(config) {
   const { describeEnvironment } = await import(path.join(ROOT, 'src/project-context.js'));
   const { passthroughEnv } = await import(path.join(ROOT, 'src/sandbox.js'));
   const { summarizeArgs } = await import(path.join(ROOT, 'src/summaries.js'));
-  const { workspace, model, host, dataDir, sandboxHome, taskMs, attemptMs, toolMode, numCtx, temperature } = config;
-  const client = new OllamaClient({ baseUrl: host, model, numCtx, timeoutMs: attemptMs, think: false, ...(temperature === undefined ? {} : { temperature }) });
+  const { workspace, model, host, dataDir, sandboxHome, taskMs, attemptMs, toolMode, numCtx, temperature, think = false } = config;
+  const client = new OllamaClient({ baseUrl: host, model, numCtx, timeoutMs: attemptMs, think, ...(temperature === undefined ? {} : { temperature }) });
   const t0 = Date.now();
   const ts = () => `[${((Date.now() - t0) / 1000).toFixed(0)}s]`;
   const io = {
@@ -183,7 +183,7 @@ async function worker(config) {
     dataDir,
     commandTimeoutMs: minutes(10),
     attemptTimeoutMs: attemptMs,
-    coderThink: false,
+    coderThink: think,
     onAgentEvent: (event) => {
       if (event.type === 'tool_call') console.log(ts(), '     ●', event.name, summarizeArgs(event.name, event.args).slice(0, 120));
       else if (event.type === 'tool_result' && !event.ok) console.log(ts(), '       ✘', String(event.content ?? '').split('\n')[0].slice(0, 160));
@@ -494,6 +494,8 @@ async function main() {
   const attemptMinutes = Number(option(args, 'attempt-minutes', '6'));
   const totalHours = Number(option(args, 'total-hours', '7'));
   const numCtx = Number(option(args, 'num-ctx', '16384'));
+  // Models that run with thinking on (all others run with it off).
+  const thinkModels = new Set(option(args, 'think-models', '').split(',').filter(Boolean));
   const temperatureOption = option(args, 'temperature', undefined);
   const temperature = temperatureOption === undefined ? undefined : Number(temperatureOption);
   const avd = option(args, 'avd', 'ollamacli_bench');
@@ -554,7 +556,7 @@ async function main() {
       const started = Date.now();
       const clock = { wall: Date.now(), mono: process.hrtime.bigint() };
       const config = {
-        workspace, model, host, numCtx, temperature, toolMode: check.toolMode,
+        workspace, model, host, numCtx, temperature, think: thinkModels.has(model), toolMode: check.toolMode,
         dataDir: path.join(runDir, 'data'), sandboxHome: benchHome,
         taskMs: minutes(taskMinutes), attemptMs: minutes(attemptMinutes),
       };
@@ -571,6 +573,7 @@ async function main() {
       entry.taskStatus = plan.tasks.find((item) => item.id === task)?.status;
       entry.metrics = await runMetrics(workspace);
       entry.toolMode = check.toolMode;
+      entry.think = thinkModels.has(model);
       entry.modelDetails = { family: check.details.family, parameters: check.details.parameter_size, quantization: check.details.quantization_level };
       say(`${model} ${task}: worker ${workerRun.killed ? 'KILLED' : `exit ${workerRun.code}`}, task ${entry.taskStatus}, judging`);
       const judgeLog = path.join(runDir, 'judge.log');
