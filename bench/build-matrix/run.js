@@ -330,6 +330,8 @@ async function cleanEmulator({ avd, port, headless, logFile }) {
     const loaded = adbText(serial, ['emu', 'avd', 'snapshot', 'load', CLEAN_SNAPSHOT], 120_000);
     await fs.appendFile(logFile, `snapshot load: ${loaded.trim()}\n`);
     if (/OK/u.test(loaded) && (await waitForBoot(serial, minutes(2))) && (await packageManagerReady(serial))) {
+      // Restored system services (Google Play services) need a moment; an app started at once may not come up.
+      await sleep(15_000);
       adbText(serial, ['shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS']);
       return { serial };
     }
@@ -390,9 +392,24 @@ async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) 
       }
       if (installed.status !== 0) return { error: `adb install failed for ${apk}`, harnessError: true, total: 0, passed: 0, failed: 0 };
     }
-    const instrument = await run('adb', ['-s', serial, 'shell', 'am', 'instrument', '-w', '-r', 'com.example.tictactoe.test/androidx.test.runner.AndroidJUnitRunner'], {
-      cwd: workspace, env: process.env, timeoutMs: minutes(10), logFile,
-    });
+    const instrumentOnce = () => {
+      adbText(serial, ['logcat', '-c']);
+      return run('adb', ['-s', serial, 'shell', 'am', 'instrument', '-w', '-r', 'com.example.tictactoe.test/androidx.test.runner.AndroidJUnitRunner'], {
+        cwd: workspace, env: process.env, timeoutMs: minutes(10), logFile,
+      });
+    };
+    // The system failing to start the app process at all is the emulator's fault, not the app's.
+    const startupFailed = () => /ANR in com\.example\.tictactoe[\s\S]{0,200}failed to complete startup/u.test(adbText(serial, ['logcat', '-d'], 60_000));
+    let instrument = await instrumentOnce();
+    let startupFailure = false;
+    if (instrumentationCounts(instrument.output).total === 0 && startupFailed()) {
+      await fs.appendFile(logFile, 'app process failed to complete startup (system); running the UI test again\n');
+      adbText(serial, ['shell', 'am', 'force-stop', 'com.example.tictactoe']);
+      await sleep(15_000);
+      instrument = await instrumentOnce();
+      startupFailure = instrumentationCounts(instrument.output).total === 0 && startupFailed();
+    }
+    if (startupFailure) return { error: 'the system could not start the app process (startup ANR)', harnessError: true, total: 0, passed: 0, failed: 0 };
     // A crash ends the run early: every test of the UI test file must have reported.
     const expected = ((await fs.readFile(path.join(FIXTURE, 'acceptance/TicTacToeScreenTest.kt'), 'utf8')).match(/@Test\b/gu) ?? []).length;
     const counts = instrumentationCounts(instrument.output);
