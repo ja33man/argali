@@ -289,19 +289,85 @@ function instrumentationCounts(output) {
   return { total: cases.size - skipped, passed: cases.size - skipped - failures.length, failed: failures.length, failures };
 }
 
+const CLEAN_SNAPSHOT = 'argali-clean';
+let emulatorProcess;
+let emulatorReady = false;
+
+function adbText(serial, args, timeout = 30_000) {
+  return spawnSync('adb', ['-s', serial, ...args], { encoding: 'utf8', timeout }).stdout ?? '';
+}
+
+async function packageManagerReady(serial) {
+  for (let i = 0; i < 24; i += 1) {
+    if (adbText(serial, ['shell', 'pm', 'path', 'android'], 20_000).includes('package:')) return true;
+    await sleep(5_000);
+  }
+  return false;
+}
+
+/** Disables animations and closes system dialogs, then lets the system settle. */
+async function settle(serial) {
+  for (const key of ['window_animation_scale', 'transition_animation_scale', 'animator_duration_scale']) adbText(serial, ['shell', 'settings', 'put', 'global', key, '0']);
+  adbText(serial, ['shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS']);
+  await sleep(20_000);
+  adbText(serial, ['shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS']);
+}
+
+function stopEmulator(serial) {
+  spawnSync('adb', ['-s', serial, 'emu', 'kill'], { timeout: 30_000 });
+  try {
+    if (emulatorProcess) process.kill(-emulatorProcess.pid, 'SIGKILL');
+  } catch {}
+  emulatorProcess = undefined;
+  emulatorReady = false;
+}
+
+/** Boots the benchmark AVD once (wiped), saves a clean snapshot, and restores it before every later check. */
+async function cleanEmulator({ avd, port, headless, logFile }) {
+  const serial = `emulator-${port}`;
+  const isOurs = () => adbText(serial, ['emu', 'avd', 'name']).split('\n')[0]?.trim() === avd;
+  if (emulatorReady && isOurs()) {
+    const loaded = adbText(serial, ['emu', 'avd', 'snapshot', 'load', CLEAN_SNAPSHOT], 120_000);
+    await fs.appendFile(logFile, `snapshot load: ${loaded.trim()}\n`);
+    if (/OK/u.test(loaded) && (await waitForBoot(serial, minutes(2))) && (await packageManagerReady(serial))) {
+      adbText(serial, ['shell', 'am', 'broadcast', '-a', 'android.intent.action.CLOSE_SYSTEM_DIALOGS']);
+      return { serial };
+    }
+    stopEmulator(serial); // the snapshot did not restore: boot cold again
+  }
+  if (spawnSync('adb', ['devices'], { encoding: 'utf8' }).stdout.includes(serial)) {
+    if (!isOurs()) return { error: `${serial} is another device; not touching it` };
+    stopEmulator(serial); // left over from an earlier run: its state is unknown
+    await sleep(5_000);
+  }
+  const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT;
+  const args = ['-avd', avd, '-port', String(port), '-wipe-data', '-no-snapshot-load', '-no-snapshot-save', '-no-audio', '-no-boot-anim', ...(headless ? ['-no-window'] : [])];
+  emulatorProcess = spawn(path.join(sdk, 'emulator/emulator'), args, { detached: true, stdio: 'ignore' });
+  emulatorProcess.unref();
+  spawnSync('adb', ['-s', serial, 'wait-for-device'], { timeout: minutes(5) });
+  if (!(await waitForBoot(serial, minutes(6))) || !(await packageManagerReady(serial))) {
+    stopEmulator(serial);
+    return { error: 'emulator did not boot' };
+  }
+  if (!isOurs()) return { error: `${serial} is not the benchmark AVD ${avd}; not touching it` };
+  await settle(serial);
+  const saved = adbText(serial, ['emu', 'avd', 'snapshot', 'save', CLEAN_SNAPSHOT], 180_000);
+  await fs.appendFile(logFile, `cold boot; snapshot save: ${saved.trim()}\n`);
+  emulatorReady = /OK/u.test(saved);
+  return { serial };
+}
+
 async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) {
   const serial = `emulator-${port}`;
   await fs.appendFile(path.join(workspace, 'app/build.gradle.kts'), await fs.readFile(path.join(FIXTURE, 'acceptance/build.gradle.kts.append'), 'utf8'));
   const testDir = path.join(workspace, 'app/src/androidTest/java/com/example/tictactoe');
   await fs.mkdir(testDir, { recursive: true });
   await fs.copyFile(path.join(FIXTURE, 'acceptance/TicTacToeScreenTest.kt'), path.join(testDir, 'TicTacToeScreenTest.kt'));
-  const sdk = process.env.ANDROID_HOME ?? process.env.ANDROID_SDK_ROOT;
-  const emulatorArgs = ['-avd', avd, '-port', String(port), '-wipe-data', '-no-snapshot', '-no-audio', '-no-boot-anim', ...(headless ? ['-no-window'] : [])];
-  const emulator = spawn(path.join(sdk, 'emulator/emulator'), emulatorArgs, { detached: true, stdio: 'ignore' });
-  emulator.unref();
   try {
-    spawnSync('adb', ['-s', serial, 'wait-for-device'], { timeout: minutes(5) });
-    if (!(await waitForBoot(serial, minutes(6)))) return { error: 'emulator did not boot', harnessError: true };
+    // A clean device for every check: the emulator is booted once with wiped data, a snapshot of that
+    // clean state is saved, and each check starts from it (seconds instead of a cold boot).
+    const ready = await cleanEmulator({ avd, port, headless, logFile });
+    if (ready.error) return { error: ready.error, harnessError: true };
     // Only this emulator: Gradle's connected tests run on every attached device (a phone, other emulators).
     const name = spawnSync('adb', ['-s', serial, 'emu', 'avd', 'name'], { encoding: 'utf8', timeout: 30_000 }).stdout?.split('\n')[0]?.trim();
     if (name !== avd) return { error: `${serial} is "${name}", not the benchmark AVD ${avd}; not touching it` };
@@ -332,11 +398,7 @@ async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) 
     const counts = instrumentationCounts(instrument.output);
     return { exitCode: instrument.code, killed: instrument.killed, expected, ...counts, ...(counts.total < expected ? { error: `only ${counts.total} of ${expected} UI tests reported (crash?)` } : {}) };
   } finally {
-    spawnSync('adb', ['-s', serial, 'emu', 'kill'], { timeout: 30_000 });
-    await sleep(5_000);
-    try {
-      process.kill(-emulator.pid, 'SIGKILL');
-    } catch {}
+    // The emulator stays up for the next check; it is restored from the clean snapshot then.
   }
 }
 
@@ -619,6 +681,7 @@ async function main() {
     }
   }
   await save();
+  stopEmulator(`emulator-${port}`);
   say(`DONE: ${path.join(out, 'summary.md')}`);
 }
 

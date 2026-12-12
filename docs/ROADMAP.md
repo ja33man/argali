@@ -60,7 +60,8 @@ Non-goals:
   After the run, remove the worktree with `git worktree remove argali-run`.
 - **UI judge hardening.**
   - Done: the judge waits for the package manager and retries installs. A failed boot or install is reported as `HARNESS-ERROR`, not as a model failure.
-  - Left: right after a cold boot the emulator can show an "app isn't responding" dialog. Before the UI test, disable animations, close system dialogs and let the system settle. Optionally, put the emulator's system UI in dark mode (cosmetic).
+  - Done: the emulator boots once, wiped. Animations are turned off, system dialogs closed, and a clean snapshot saved. Every UI check restores that snapshot: about 6 s instead of a 2–3 min cold boot, with the same clean device.
+  - Optional: dark mode for the emulator's system UI (cosmetic).
 - **Done: A/B at temperature 0** ([research](../research/ab2-2026-12-11-temperature-0/README.md)). Pruning, pitfalls and condensed output cut prompt tokens by 16% and prompt time by 19%, with the same pass rate (4/12). Command output is still 59% of tool output: short test runs fall under the condensing threshold, so that is the next lever.
 - **Done: model cleanup on the Ollama server.** Models that failed the matrix or do not fit 11 GB were removed. Their results stay in `research/`. Kept for build work:
   - `gemma4:e4b` and `ornith-1.5:9b`: coder and fallback;

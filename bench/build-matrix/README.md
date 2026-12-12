@@ -53,7 +53,7 @@ The coder runs in the normal sandbox, and its shell commands are limited to the 
 - The whole matrix has a time cap (`--total-hours`). Pairs past the cap are recorded as `SKIPPED`.
 - `results.json` is saved after every pair. Rerunning with the same `--out` resumes.
 - Gradle and Kotlin daemons started with the benchmark's Gradle home are killed between runs.
-- The emulator is started with `-wipe-data -no-snapshot` for every UI check and is stopped afterwards.
+- The emulator boots once with wiped data; animations are turned off and a clean snapshot is saved. Every UI check restores that snapshot, so each starts from the same clean device without a cold boot. It is stopped when the matrix ends.
   The run never uses a connected phone: `ANDROID_SERIAL` is removed from the coder's environment.
 
 ## Judge
