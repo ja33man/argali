@@ -1239,6 +1239,7 @@ Rules:
 - Change ONLY the test cases named above, with edit_file. Every other test stays exactly as it is.
 - When a test case must be deleted, remove the whole test function including its annotation and comments.
 - For a corrected case, make the data match its comment and the contract; work out the expected value by hand.
+- Never change an expected value that a contract example states for the same situation, whatever a reviewer or the code says: the example is right. If such a case is disputed, leave it unchanged.
 - End with one sentence saying what you changed.`, { signal: this.signal, testAuthor: true });
       await this.store.decision(`${task.id}: tests corrected by ${author}`);
       await this._fixTestImports(task);
