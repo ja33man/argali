@@ -1410,12 +1410,18 @@ ${this.testsFirst ? '- Read existing implementation files only to see what alrea
         // no checkpoints: only the plan-based rule applies
       }
     }
+    const moved = [];
     for (const file of stray) {
-      const target = path.join(this.store.directory, 'quarantine', task.id, file);
-      await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.rename(path.join(this.workspace, file), target);
+      // One file that cannot be moved must not stop the build.
+      try {
+        const target = path.join(this.store.directory, 'quarantine', task.id, file);
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.rename(path.join(this.workspace, file), target);
+        moved.push(file);
+      } catch (error) {
+        this.io.warn?.(`${task.id}: could not move ${JSON.stringify(file)} to quarantine: ${error.message}`);
+      }
     }
-    const moved = [...stray];
     if (moved.length) {
       this.io.info?.(`${task.id}: moved ${moved.length} test file(s) outside the task to quarantine: ${moved.join(', ')}`);
       await this.store.decision(`${task.id}: quarantined test files outside the task: ${moved.join(', ')}`);
@@ -1439,10 +1445,14 @@ ${this.testsFirst ? '- Read existing implementation files only to see what alrea
     const moved = [];
     for (const file of await findFilesNamed(this.workspace, names)) {
       if (owned.has(file) || !isTestFile(file)) continue;
-      const target = path.join(this.store.directory, 'quarantine', task.id, file);
-      await fs.mkdir(path.dirname(target), { recursive: true });
-      await fs.rename(path.join(this.workspace, file), target);
-      moved.push(file);
+      try {
+        const target = path.join(this.store.directory, 'quarantine', task.id, file);
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.rename(path.join(this.workspace, file), target);
+        moved.push(file);
+      } catch (error) {
+        this.io.warn?.(`${task.id}: could not move ${JSON.stringify(file)} to quarantine: ${error.message}`);
+      }
     }
     if (moved.length) {
       this.io.info?.(`${task.id}: moved ${moved.length} broken test file(s) that no task owns to quarantine: ${moved.join(', ')}`);

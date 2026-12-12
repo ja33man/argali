@@ -126,14 +126,13 @@ export class CheckpointStore {
   /** Files added (A), modified (M) or deleted (D) since a snapshot commit (build mode). */
   async changedFiles(commit) {
     await this._git(['add', '--all', '--', '.']);
-    const output = await this._git(['diff', '--cached', '--name-status', '--no-renames', commit]);
+    // -z: paths come raw and NUL-separated, so unusual names are not quoted or escaped.
+    const output = await this._git(['diff', '--cached', '--name-status', '--no-renames', '-z', commit]);
     await this._git(['reset', '--quiet']);
-    return output
-      ? output.split('\n').filter(Boolean).map((line) => {
-          const [status, ...rest] = line.split('\t');
-          return { status: status[0], path: rest.join('\t') };
-        })
-      : [];
+    const fields = String(output ?? '').split('\0').filter((field) => field !== '');
+    const changes = [];
+    for (let i = 0; i + 1 < fields.length; i += 2) changes.push({ status: fields[i][0], path: fields[i + 1] });
+    return changes;
   }
 
   /** Puts the workspace back to a snapshot commit. */

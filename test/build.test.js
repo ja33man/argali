@@ -1258,3 +1258,25 @@ describe('code first', () => {
     assert.ok(executor.locks[0].includes('tests/test_store.py')); // the coder may not write the tests
   });
 });
+
+describe('changedFiles with unusual names', () => {
+  it('returns raw paths (git -z), even with a newline or backtick in the name', async (t) => {
+    const { CheckpointStore } = await import('../src/checkpoints.js');
+    const { writeFile: write } = await import('node:fs/promises');
+    const workspace = await mkdtemp(path.join(os.tmpdir(), 'odd-names-'));
+    const dataDir = await mkdtemp(path.join(os.tmpdir(), 'odd-data-'));
+    try {
+      const store = new CheckpointStore(workspace, { dataDir });
+      await write(path.join(workspace, 'a.txt'), 'a');
+      const base = await store.snapshot?.('base') ?? await store.create?.('base');
+      if (!base) { t.skip('snapshot API not available'); return; }
+      const odd = 'Test.kt`)\n';
+      await write(path.join(workspace, odd), 'x');
+      const changes = await store.changedFiles(base);
+      assert.ok(changes.some((item) => item.path === odd && item.status === 'A'), JSON.stringify(changes));
+    } finally {
+      await rm(workspace, { recursive: true, force: true });
+      await rm(dataDir, { recursive: true, force: true });
+    }
+  });
+});

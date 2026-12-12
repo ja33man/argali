@@ -215,7 +215,20 @@ function isWithin(root, candidate) {
   return relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative));
 }
 
+/**
+ * A path with control characters or backticks is almost always markdown or
+ * prose that leaked into a tool argument (`Foo.kt`)\n); refuse it with the
+ * cleaned path as a hint instead of creating a file nobody can use.
+ */
+function checkPathCharacters(requestedPath) {
+  if (typeof requestedPath === 'string' && /[\u0000-\u001f\u007f`]/u.test(requestedPath)) {
+    const cleaned = requestedPath.replace(/[\u0000-\u001f\u007f]/gu, '').replace(/[`'"()\s]+$/u, '').replace(/^[`'"\s]+/u, '');
+    throw new Error(`Invalid path ${JSON.stringify(requestedPath)}: it contains control characters or backticks. Did you mean ${JSON.stringify(cleaned)}?`);
+  }
+}
+
 async function workspacePath(workspace, requestedPath, { allowMissing = false } = {}) {
+  checkPathCharacters(requestedPath);
   const root = await fs.realpath(workspace);
   const candidate = path.resolve(root, requestedPath);
   if (!isWithin(root, candidate)) {

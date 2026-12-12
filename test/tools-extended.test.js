@@ -227,3 +227,13 @@ describe('approval with a reason', () => {
     assert.equal(write.ok, true);
   });
 });
+
+describe('unusable paths', () => {
+  it('refuses a path with a newline or backtick (markdown leaked into the argument) and suggests the clean one', async () => {
+    const root = await workspace();
+    const tools = createToolRegistry({ workspace: root, approve: allow });
+    const result = await tools.execute('write_file', { path: 'src/FooTest.kt`)\n', content: 'x' });
+    assert.equal(result.ok, false);
+    assert.match(result.content, /control characters or backticks[\s\S]*"src\/FooTest\.kt"/u);
+  });
+});
