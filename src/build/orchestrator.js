@@ -1301,6 +1301,20 @@ Rules:
     return changed;
   }
 
+  /** Cuts the named test cases (functions with their annotations) from the task's test files. Returns the names cut. */
+  async _deleteTestCases(task, names) {
+    const cut = [];
+    for (const file of task.files.filter(isTestFile)) {
+      const content = await this.executor.readFile(file).catch(() => undefined);
+      if (content === undefined) continue;
+      const result = removeShadowingDeclarations(file, content, names);
+      if (!result.removed.length || countTestCases(file, result.content) === 0) continue;
+      await fs.writeFile(path.join(this.workspace, file), result.content);
+      cut.push(...result.removed);
+    }
+    return cut;
+  }
+
   /** Kotlin test files: `!!` where a nullable value is used as non-null. Returns the changed lines. */
   async _fixTestNullability(task, errors) {
     const changed = [];
@@ -1695,7 +1709,14 @@ For every assertion, recompute the expected value from the contract and the inpu
             run.arbitrated.add(disputeKey);
             io.status?.(repeated ? `Build: ${task.id} keeps failing the same way; checking whether the test itself is wrong` : `Build: ${task.id}: the coder says a test is wrong; checking`);
             budget.spend('arbiter');
-            const ruling = await this._arbitrateTest(task, verification, context);
+            let ruling = await this._arbitrateTest(task, verification, context);
+            // A ruling about tests that did not fail says nothing about this failure: treat it as unsure.
+            const failingNames = failingTestNames(verification.output);
+            if (ruling && ruling.verdict !== 'code_wrong' && failingNames.length && !failingNames.some((name) => `${ruling.reasoning} ${ruling.fix}`.includes(name))) {
+              io.info?.(`${task.id}: the reviewer's ruling is about other tests than the failing ones (${failingNames.join(', ')}); ignored`);
+              await this.store.decision(`${task.id}: arbitration ignored, it did not concern the failing test(s) ${failingNames.join(', ')}`);
+              ruling = undefined;
+            }
             if (ruling && ruling.verdict !== 'unsure') {
               const who = { test_wrong: 'the TEST is wrong', code_wrong: 'the CODE is wrong', both_wrong: 'both the test and the code are wrong' }[ruling.verdict];
               io.info?.(`${task.id}: reviewer says ${who}: ${ruling.reasoning.slice(0, 160)}`);
@@ -1712,13 +1733,17 @@ For every assertion, recompute the expected value from the contract and the inpu
                   for (const name of names) task.disputedTests[name] = (task.disputedTests[name] ?? 0) + 1;
                   const lines = [];
                   if (fix.length) lines.push(`A reviewer found these test cases wrong: ${fix.join(', ')}.\nReasoning: ${ruling.reasoning}\nFix: ${ruling.fix}`);
-                  if (remove.length) lines.push(`Delete these test cases entirely; they were corrected once and are still disputed: ${remove.join(', ')}.`);
+                  // Deleting a case by name is mechanical: done without a model; the author is asked only if that fails.
+                  const cut = remove.length ? await this._deleteTestCases(task, remove) : [];
+                  const left = remove.filter((name) => !cut.includes(name));
+                  if (left.length) lines.push(`Delete these test cases entirely; they were corrected once and are still disputed: ${left.join(', ')}.`);
                   if (remove.length) {
                     task.removedTests = [...new Set([...(task.removedTests ?? []), ...remove])];
                     io.info?.(`${task.id}: removing disputed test case(s) ${remove.join(', ')}`);
                     await this.store.decision(`${task.id}: removed disputed test case(s) ${remove.join(', ')} (wrong after one correction)`);
                   }
-                  await this._authorTests(task, plan, context, lines.join('\n\n'), budget, { targeted: true });
+                  if (lines.length) await this._authorTests(task, plan, context, lines.join('\n\n'), budget, { targeted: true });
+                  else task.testRevision = (task.testRevision ?? 0) + 1;
                 } else {
                   // No failing case names (e.g. the tests do not compile): edit only what is wrong, never rewrite the whole file.
                   await this._authorTests(task, plan, context, `A reviewer found these test lines wrong:\n${errors.slice(0, 8).join('\n')}\nReasoning: ${ruling.reasoning}\nFix: ${ruling.fix}\nChange only those lines (or the test cases that contain them) so that they use only what the contract defines.`, budget, { targeted: true });

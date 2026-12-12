@@ -229,7 +229,7 @@ function scriptedModel(overrides = {}) {
     briefCheck: { problems: [] },
     contractCheck: { problems: [] },
     testReview: { problems: [] },
-    arbitration: { verdict: 'test_wrong', reasoning: 'moves 0..5 alternate X and O, so nobody has three in a row', fix: 'expect null, then make a real winning sequence' },
+    arbitration: { verdict: 'test_wrong', reasoning: 'testCheckWin: moves 0..5 alternate X and O, so nobody has three in a row', fix: 'expect null, then make a real winning sequence' },
     tasks: {
       tasks: [
         { id: 'T2', title: 'CLI', module: 'cli', files: ['todo/__main__.py'], depends_on: ['T1'], description: 'd', done_when: 'tests pass' },
@@ -578,7 +578,7 @@ describe('build loop', () => {
     assert.match(executor.prompts[0], /Write ONLY the unit tests for task T1/u);
     assert.match(executor.prompts[1], /already written and locked/u);
     assert.match(executor.prompts[2], /Errors to fix first:\n[\s\S]*?AssertionError: expected:<O> but was:<null>/u);
-    assert.match(executor.prompts[3], /found these test cases wrong: testCheckWin\.\nReasoning: moves 0\.\.5 alternate/u);
+    assert.match(executor.prompts[3], /found these test cases wrong: testCheckWin\.\nReasoning: testCheckWin: moves 0\.\.5 alternate/u);
     assert.ok(locks.includes('tests/test_store.py'));
     const plan = await new BuildStore(workspace).readJson('plan.json');
     assert.equal(plan.tasks[0].status, 'blocked');
@@ -863,7 +863,8 @@ describe('disputed tests converge', () => {
       files['todo/store.py'] = `x${executor.prompts.length}`;
       return 'The test is wrong: 1 cannot be expected here.';
     };
-    const orchestrator = new BuildOrchestrator({ workspace, clients: { planner: scriptedModel() }, io: { status() {}, info() {}, warn() {} }, autoApprove: true, executor, taskReview: false, maxTaskRuns: 14 });
+    const arbitration = { verdict: 'test_wrong', reasoning: 'disputed expects 1, but the contract gives 2', fix: 'expect 2' };
+    const orchestrator = new BuildOrchestrator({ workspace, clients: { planner: scriptedModel({ arbitration }) }, io: { status() {}, info() {}, warn() {} }, autoApprove: true, executor, taskReview: false, maxTaskRuns: 14 });
     await orchestrator.start('make a todo CLI').catch(() => {});
     const corrections = executor.prompts.filter((prompt) => prompt.startsWith('Correct the existing unit tests'));
     assert.ok(corrections.length >= 2, `${corrections.length} corrections`);
@@ -1191,5 +1192,35 @@ describe('unreachable Ollama server', () => {
     } finally {
       await rm(workspace, { recursive: true, force: true });
     }
+  });
+});
+
+describe('disputed tests: deletion and relevance', () => {
+  it('cuts a disputed Kotlin test case by name without a model', async () => {
+    const { removeShadowingDeclarations } = await import('../src/build/autofix.js');
+    const src = 'class AiTest {\n    @Test\n    fun keep() { assertEquals(1, 1) }\n\n    // full board\n    @Test\n    fun testBestMoveWhenNoMovesLeft() {\n        val s = play()\n        assertNull(ai.bestMove(s))\n    }\n}\n';
+    const result = removeShadowingDeclarations('AiTest.kt', src, ['testBestMoveWhenNoMovesLeft']);
+    assert.deepEqual(result.removed, ['testBestMoveWhenNoMovesLeft']);
+    assert.doesNotMatch(result.content, /NoMovesLeft|full board/u);
+    assert.match(result.content, /@Test\n    fun keep\(\)/u);
+  });
+
+  it('ignores a ruling that is about other tests than the failing ones', async () => {
+    const workspace = await tempDir();
+    const failing = { exitCode: 1, output: 'Failed tests (from the JUnit reports):\n- StoreTest.realFailure: java.lang.AssertionError: expected:<1> but was:<2>' };
+    const files = { 'todo/store.py': 'x', 'tests/test_store.py': 'def test_store():\n    assert True\n', 'todo/__main__.py': 'z' };
+    const executor = {
+      prompts: [], fallbackModel: 'big:14b', coderModel: 'fake:1b', setAllowedCommands() {}, lockFiles() {},
+      async runCommand() { return { timedOut: false, ...failing }; },
+      async snapshot() { return 'c1'; }, async diff() { return ''; },
+      async readFile(file) { return files[file]; },
+    };
+    executor.runAgent = async (prompt) => { executor.prompts.push(prompt); files['todo/store.py'] = `x${executor.prompts.length}`; return 'The test is wrong.'; };
+    const arbitration = { verdict: 'test_wrong', reasoning: 'otherTest expects the wrong value', fix: 'change otherTest' };
+    const infos = [];
+    const orchestrator = new BuildOrchestrator({ workspace, clients: { planner: scriptedModel({ arbitration }) }, io: { status() {}, info: (text) => infos.push(text), warn() {} }, autoApprove: true, executor, taskReview: false, maxTaskRuns: 10 });
+    await orchestrator.start('make a todo CLI').catch(() => {});
+    assert.ok(infos.some((text) => /ruling is about other tests/u.test(text)));
+    assert.equal(executor.prompts.filter((prompt) => prompt.startsWith('Correct the existing unit tests')).length, 0);
   });
 });
