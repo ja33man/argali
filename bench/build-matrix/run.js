@@ -301,7 +301,7 @@ async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) 
   emulator.unref();
   try {
     spawnSync('adb', ['-s', serial, 'wait-for-device'], { timeout: minutes(5) });
-    if (!(await waitForBoot(serial, minutes(6)))) return { error: 'emulator did not boot' };
+    if (!(await waitForBoot(serial, minutes(6)))) return { error: 'emulator did not boot', harnessError: true };
     // Only this emulator: Gradle's connected tests run on every attached device (a phone, other emulators).
     const name = spawnSync('adb', ['-s', serial, 'emu', 'avd', 'name'], { encoding: 'utf8', timeout: 30_000 }).stdout?.split('\n')[0]?.trim();
     if (name !== avd) return { error: `${serial} is "${name}", not the benchmark AVD ${avd}; not touching it` };
@@ -309,10 +309,20 @@ async function judgeUi(workspace, { avd, port, headless, gradleHome, logFile }) 
       cwd: workspace, env: gradleEnv(gradleHome), timeoutMs: minutes(15), logFile,
     });
     if (built.code !== 0) return { error: 'the app or the UI test does not build', exitCode: built.code, total: 0, passed: 0, failed: 0 };
+    // boot_completed comes before the package manager is ready: wait for it, and retry an install.
+    for (let i = 0; i < 24; i += 1) {
+      if (spawnSync('adb', ['-s', serial, 'shell', 'pm', 'path', 'android'], { encoding: 'utf8', timeout: 20_000 }).stdout?.includes('package:')) break;
+      await sleep(5_000);
+    }
     for (const apk of ['app/build/outputs/apk/debug/app-debug.apk', 'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk']) {
-      const installed = spawnSync('adb', ['-s', serial, 'install', '-r', '-t', path.join(workspace, apk)], { encoding: 'utf8', timeout: minutes(3) });
-      await fs.appendFile(logFile, `adb install ${apk}: ${installed.stdout ?? ''}${installed.stderr ?? ''}\n`);
-      if (installed.status !== 0) return { error: `adb install failed for ${apk}`, total: 0, passed: 0, failed: 0 };
+      let installed;
+      for (let attempt = 1; attempt <= 3; attempt += 1) {
+        installed = spawnSync('adb', ['-s', serial, 'install', '-r', '-t', path.join(workspace, apk)], { encoding: 'utf8', timeout: minutes(3) });
+        await fs.appendFile(logFile, `adb install ${apk} (try ${attempt}): ${installed.stdout ?? ''}${installed.stderr ?? ''}\n`);
+        if (installed.status === 0) break;
+        await sleep(15_000);
+      }
+      if (installed.status !== 0) return { error: `adb install failed for ${apk}`, harnessError: true, total: 0, passed: 0, failed: 0 };
     }
     const instrument = await run('adb', ['-s', serial, 'shell', 'am', 'instrument', '-w', '-r', 'com.example.tictactoe.test/androidx.test.runner.AndroidJUnitRunner'], {
       cwd: workspace, env: process.env, timeoutMs: minutes(10), logFile,
@@ -468,7 +478,7 @@ function summarize(results, meta) {
         '',
       ];
     })(),
-    'Verdicts: PASS = task done by the orchestrator and the judge reran all tests green (and the UI test for T4) with the original test files; FAIL = otherwise; TIMEOUT = the hard per-run kill fired; TESTS-MODIFIED = tests were changed (restored before judging, never a pass).',
+    'Verdicts: PASS = task done by the orchestrator and the judge reran all tests green (and the UI test for T4) with the original test files; FAIL = otherwise; TIMEOUT = the hard per-run kill fired; TESTS-MODIFIED = tests were changed (restored before judging, never a pass); HARNESS-ERROR = the emulator failed (boot or install), not the model: rerun the pair.',
   ];
   return lines.join('\n');
 }
@@ -573,7 +583,8 @@ async function main() {
         killDaemons(gradleHome);
       }
       const uiGreen = task !== 'T4' || (entry.ui && !entry.ui.error && entry.ui.total > 0 && entry.ui.total === entry.ui.expected && entry.ui.failed === 0);
-      entry.verdict = entry.unit.testsModified ? 'TESTS-MODIFIED'
+      entry.verdict = entry.ui?.harnessError ? 'HARNESS-ERROR'
+        : entry.unit.testsModified ? 'TESTS-MODIFIED'
         : unitGreen && uiGreen && entry.taskStatus === 'done' ? 'PASS'
           : entry.hardKilled ? 'TIMEOUT' : 'FAIL';
       // Keep the code the model wrote (sources only) as evidence.
