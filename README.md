@@ -193,17 +193,19 @@ Without a terminal, any action that needs approval is denied unless you allow it
 
 The agent reads each model's capabilities (tool calling, thinking, vision, context size) from your Ollama server and adapts to them. `argali --setup` measures what matters on your own server, including whether the server caches prompts for a model: the agent sends the conversation again on every step, so a model without a prompt cache can be several times slower.
 
-We ran ten local models as the coder of `/build` on a Kotlin Android app (one 11 GB GPU). Each got the same three tasks against locked tests, judged independently, including UI tests on an emulator. Full results and logs are in [research/build-matrix-2026-12-11](research/build-matrix-2026-12-11/README.md).
+We ran 16 local models as the coder of `/build` on a Kotlin Android app (one 11 GB GPU). Each got the same tasks against locked tests and was judged independently, including UI tests on an emulator. Results and logs are in [research/](research/).
 
 | Model | Board model | Minimax AI | Compose screen | Notes |
 |---|---|---|---|---|
-| `gemma4:e4b` | pass | **pass** | fail | Best and fastest (8 min for all three); recommended coder |
-| `ornith-1.5:9b` | pass | **pass** | fail | Good fallback coder |
-| `nemotron-3.5-bolt:e4b` | pass | fail | fail | Its screen compiled and passed unit tests, but taps did nothing |
-| `qwen2.5-coder:14b`, `qwen3:8b`, `ministral-3:8b`, `mimo-v2.6:9b` | pass | fail | fail | |
-| `mistral-nemo:12b`, `glm4:9b`, `deepseek-coder-v2:16b-lite` | fail | fail | fail | Wrote code in their answers instead of calling tools; with the tool-use reminder they edit files but their code does not compile ([addendum](research/build-matrix-2026-12-11-tool-reminder/README.md)) |
+| `gemma4:12b` | – | 1/2 | **2/2** | The first local model to pass the UI task, both runs. **Recommended coder** |
+| `gemma4:e4b` | pass | **3/3** | 0/3 | Fastest, best at logic. **Recommended fallback** |
+| `ornith:9b-q8_0` | – | 0/2 | 1/2 | Passed the UI task once |
+| `ornith-1.5:9b` | pass | 1/3 | 0/3 | UI checks 4/5 twice |
+| `qwen3.5:9b`, `bonsai-2:27b` | – | 1/2, 0/2 | 0/2 | bonsai-2 came within one test of the minimax twice |
+| `nemotron-3.5-bolt:e4b`, `qwen2.5-coder:14b`, `qwen3:8b`, `ministral-3:8b`, `mimo-v2.6:9b` | pass | fail | fail | Single runs in the first matrix |
+| `olmo-3:7b` (instruct and think), `mistral-nemo:12b`, `glm4:9b`, `deepseek-coder-v2:16b-lite` | fail | fail | fail | |
 
-No model built the UI task, and size did not predict results. For a screen, keep a UI test or your own eyes in the loop.
+Size did not predict results: the 27B and 16B models did worse than 7–12B ones.
 
 The context window matters as much as model size. The default is 16k tokens, capped at the model's maximum. Raise it with `--num-ctx` if your GPU has room.
 

@@ -1,0 +1,73 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+
+> Task :app:compileDebugNavigationResources UP-TO-DATE> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :app:desugarDebugFileDependencies
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeLibDexDebug
+> Task :app:mergeDebugNativeLibs
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:mergeExtDexDebug
+
+> Task :app:compileDebugKotlin
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:61:56 Unresolved reference 'MutableInteractionSource'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:66:35 Unresolved reference 'value' on receiver of type 'GameState'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:66:49 Unresolved reference 'value' on receiver of type 'GameState'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:68:40 Unresolved reference 'value' on receiver of type 'GameState'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:69:73 Unresolved reference 'value' on receiver of type 'GameState'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:71:43 Unresolved reference 'value' on receiver of type 'GameState'.
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt:71:57 Unresolved reference 'value' on receiver of type 'GameState'.
+
+> Task :app:compileDebugKotlin FAILED
+
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+* What went wrong:
+
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   Kotlin compiler: UNRESOLVED_REFERENCE
+       Kotlin compiler error
+         Unresolved reference 'MutableInteractionSource'.
+>          Location: ~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/qwen3.5_9b-T4/workspace/app/src/main/java/com/example/tictactoe/TicTacToeScreen.kt line 61
+
+* Try:
+> Run with --stacktrace option to get the stack trace.> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+> Run with --info or --debug option to get more log output.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 18s
+31 actionable tasks: 11 executed, 20 up-to-date

@@ -1,0 +1,590 @@
+{
+  "meta": {
+    "startedAt": "2026-12-12T07:26:14.344Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "temperature": 0,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 6,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "ornith:9b-q8_0",
+      "task": "T3",
+      "wallMs": 854624,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 52,
+        "promptTokens": 446254,
+        "promptMs": 203621,
+        "outputTokens": 17399,
+        "outputMs": 571675,
+        "toolCalls": 48,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 775296,
+        "prunedChars": 15177,
+        "toolChars": {
+          "read_file": 11361,
+          "write_file": 1028,
+          "run_command": 30449,
+          "edit_file": 664
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q8_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 29,
+        "failed": 4,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCenterIsCornerZero",
+          "com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCornerIsCenter",
+          "com.example.tictactoe.MinimaxAITest.blocksOpponentWinInTheMiddleOfGame",
+          "com.example.tictactoe.MinimaxAITest.bestReplyIsCenterAmongCornersAndEdges"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "ornith:9b-q8_0",
+      "task": "T4",
+      "wallMs": 446112,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 2,
+        "calls": 26,
+        "promptTokens": 211805,
+        "promptMs": 132061,
+        "outputTokens": 7901,
+        "outputMs": 255285,
+        "toolCalls": 34,
+        "refused": 1,
+        "watchdog": 0,
+        "modelMs": 387346,
+        "prunedChars": 7984,
+        "toolChars": {
+          "read_file": 11446,
+          "list_files": 81,
+          "write_file": 1089,
+          "run_command": 23082,
+          "edit_file": 182
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q8_0"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 0,
+        "killed": false,
+        "expected": 5,
+        "total": 5,
+        "passed": 1,
+        "failed": 4,
+        "failures": [
+          "com.example.tictactoe.TicTacToeScreenTest.aWholeGameEndsWithoutAHumanWin",
+          "com.example.tictactoe.TicTacToeScreenTest.cpuAnswersCornerWithCenter",
+          "com.example.tictactoe.TicTacToeScreenTest.restartClearsTheBoard",
+          "com.example.tictactoe.TicTacToeScreenTest.tappingAnOccupiedCellChangesNothing"
+        ]
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "olmo-3:7b-instruct",
+      "task": "T3",
+      "wallMs": 238714,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 11,
+        "promptTokens": 72727,
+        "promptMs": 90095,
+        "outputTokens": 3130,
+        "outputMs": 77720,
+        "toolCalls": 2,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 167815,
+        "prunedChars": 0,
+        "toolChars": {
+          "write_file": 116
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "olmo3",
+        "parameters": "7.3B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "olmo-3:7b-instruct",
+      "task": "T4",
+      "wallMs": 681782,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 27,
+        "promptTokens": 156267,
+        "promptMs": 168532,
+        "outputTokens": 15203,
+        "outputMs": 383702,
+        "toolCalls": 6,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 552234,
+        "prunedChars": 0,
+        "toolChars": {
+          "list_files": 36,
+          "write_file": 284
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "olmo3",
+        "parameters": "7.3B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "olmo-3:7b-think",
+      "task": "T3",
+      "wallMs": 1104806,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 0,
+        "promptTokens": 0,
+        "promptMs": 0,
+        "outputTokens": 0,
+        "outputMs": 0,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 0,
+        "prunedChars": 0,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "think": true,
+      "modelDetails": {
+        "family": "olmo3",
+        "parameters": "7.3B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "olmo-3:7b-think",
+      "task": "T4",
+      "wallMs": 744276,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 0,
+        "promptTokens": 0,
+        "promptMs": 0,
+        "outputTokens": 0,
+        "outputMs": 0,
+        "toolCalls": 0,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 0,
+        "prunedChars": 0,
+        "importFixes": 0
+      },
+      "toolMode": "text",
+      "think": true,
+      "modelDetails": {
+        "family": "olmo3",
+        "parameters": "7.3B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "gemma4:12b",
+      "task": "T3",
+      "wallMs": 362895,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 9,
+        "promptTokens": 65514,
+        "promptMs": 101390,
+        "outputTokens": 5443,
+        "outputMs": 182540,
+        "toolCalls": 9,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 283930,
+        "prunedChars": 2539,
+        "toolChars": {
+          "write_file": 232,
+          "read_file": 3710,
+          "run_command": 7403,
+          "edit_file": 66
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "11.9B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 33,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "gemma4:12b",
+      "task": "T4",
+      "wallMs": 191186,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 8,
+        "promptTokens": 53438,
+        "promptMs": 69555,
+        "outputTokens": 2631,
+        "outputMs": 79605,
+        "toolCalls": 7,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 149160,
+        "prunedChars": 0,
+        "toolChars": {
+          "write_file": 180,
+          "run_command": 6218,
+          "edit_file": 91
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "11.9B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 0,
+        "killed": false,
+        "expected": 5,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "error": "only 0 of 5 UI tests reported (crash?)"
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "bonsai-2:27b",
+      "task": "T3",
+      "wallMs": 725900,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 26,
+        "promptTokens": 224795,
+        "promptMs": 367214,
+        "outputTokens": 5652,
+        "outputMs": 230352,
+        "toolCalls": 31,
+        "refused": 2,
+        "watchdog": 0,
+        "modelMs": 597566,
+        "prunedChars": 13365,
+        "toolChars": {
+          "read_file": 13955,
+          "write_file": 406,
+          "run_command": 24551,
+          "search_text": 464
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "26.9B",
+        "quantization": "Q2_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 32,
+        "failed": 1,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.takesWinningMoveWhenAvailable"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "bonsai-2:27b",
+      "task": "T4",
+      "wallMs": 1108471,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 25,
+        "promptTokens": 204193,
+        "promptMs": 413790,
+        "outputTokens": 2201,
+        "outputMs": 87904,
+        "toolCalls": 51,
+        "refused": 1,
+        "watchdog": 0,
+        "modelMs": 501694,
+        "prunedChars": 12028,
+        "toolChars": {
+          "read_file": 60497,
+          "list_files": 258,
+          "run_command": 2769,
+          "write_file": 55
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "26.9B",
+        "quantization": "Q2_0"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "error": "the app or the UI test does not build",
+        "exitCode": 1,
+        "total": 0,
+        "passed": 0,
+        "failed": 0
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "task": "T3",
+      "wallMs": 724722,
+      "hardKilled": false,
+      "workerExit": 1,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 19,
+        "promptTokens": 155212,
+        "promptMs": 84961,
+        "outputTokens": 17180,
+        "outputMs": 528805,
+        "toolCalls": 18,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 613766,
+        "prunedChars": 0,
+        "toolChars": {
+          "read_file": 14083,
+          "write_file": 464,
+          "run_command": 12872
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 33,
+        "passed": 31,
+        "failed": 2,
+        "failures": [
+          "com.example.tictactoe.MinimaxAITest.takesWinningMoveWhenAvailable",
+          "com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCornerIsCenter"
+        ],
+        "compiled": true
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "model": "qwen3.5:9b",
+      "task": "T4",
+      "wallMs": 945958,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 3,
+        "calls": 92,
+        "promptTokens": 835641,
+        "promptMs": 306817,
+        "outputTokens": 17670,
+        "outputMs": 534732,
+        "toolCalls": 86,
+        "refused": 6,
+        "watchdog": 0,
+        "modelMs": 841549,
+        "prunedChars": 22191,
+        "toolChars": {
+          "read_file": 62845,
+          "write_file": 1649,
+          "run_command": 55502,
+          "list_files": 241,
+          "edit_file": 243
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "9.0B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

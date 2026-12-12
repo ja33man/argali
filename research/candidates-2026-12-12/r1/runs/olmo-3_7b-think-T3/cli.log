@@ -1,0 +1,19 @@
+[0s] Build: implement
+[0s] Build: T3 Implement MinimaxAI with tests (attempt 1/3)
+[360s] Build: verifying T3
+[382s]    T3: e: MinimaxAITest.kt:29:35 Unresolved reference 'MinimaxAI'.
+[382s] Build: T3 Implement MinimaxAI with tests (attempt 2/3)
+[742s] Build: verifying T3
+[744s]    T3: e: MinimaxAITest.kt:29:35 Unresolved reference 'MinimaxAI'.
+[744s] Build: T3 Implement MinimaxAI with tests (attempt 3/3)
+[1104s] Build: verifying T3
+[1106s]    T3: e: MinimaxAITest.kt:29:35 Unresolved reference 'MinimaxAI'.
+[1106s]    T3: same error again; stopping attempts
+[1106s] == T3 blocked (3 attempts)
+[1106s] WARN Build stopped: T3 "Implement MinimaxAI with tests" is blocked and 1 task(s) depend on it.
+Error: Build stopped at T3 "Implement MinimaxAI with tests": e: MinimaxAITest.kt:29:35 Unresolved reference 'MinimaxAI'.. 1 task(s) depend on it. Give a hint or a stronger model (build.models.fallback) and run /build resume.
+    at BuildOrchestrator._implement (file://~/Projects/LocalAgentCLI/argali-run/src/build/orchestrator.js:892:25)
+    at async BuildOrchestrator.resume (file://~/Projects/LocalAgentCLI/argali-run/src/build/orchestrator.js:387:20)
+    at async worker (file://~/Projects/LocalAgentCLI/argali-run/bench/build-matrix/run.js:203:17) {
+  buildStopped: true
+}

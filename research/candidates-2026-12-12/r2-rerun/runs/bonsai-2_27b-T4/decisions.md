@@ -1,0 +1,3 @@
+- 2026-12-12 10:21 Slow prompt processing: bonsai-2:27b spent 69% of the attempt processing prompts (12 steps, 98157 prompt tokens at 394 tok/s). The server likely cannot cache this model's prompt; a coder with prompt caching (see argali --setup) is usually several times faster.
+- 2026-12-12 10:25 T4 blocked after 3 attempt(s) (2 coder)
+- 2026-12-12 10:25 Integration: tests failed

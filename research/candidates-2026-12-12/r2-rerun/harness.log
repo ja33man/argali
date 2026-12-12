@@ -1,0 +1,8 @@
+[10:01:26] gemma4:12b T4: start (tool mode native)
+[10:05:08] gemma4:12b T4: worker exit 0, task done, judging
+[10:05:21] gemma4:12b T4: UI test on a fresh emulator
+[10:14:08] gemma4:12b T4: PASS (unit 38/38, UI 5/5, 3.7 min)
+[10:14:37] bonsai-2:27b T4: start (tool mode native)
+[10:25:28] bonsai-2:27b T4: worker exit 0, task blocked, judging
+[10:25:49] bonsai-2:27b T4: FAIL (unit 0/0, 10.9 min)
+[10:25:49] DONE: ./bench-runs/candidates-2026-12-12/r2-rerun/summary.md

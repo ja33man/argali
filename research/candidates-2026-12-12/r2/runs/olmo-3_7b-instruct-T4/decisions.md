@@ -1,0 +1,2 @@
+- 2026-12-12 08:10 T4 blocked after 3 attempt(s) (3 coder)
+- 2026-12-12 08:10 Integration: tests failed

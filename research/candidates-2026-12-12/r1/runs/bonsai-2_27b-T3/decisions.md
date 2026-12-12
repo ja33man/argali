@@ -1,0 +1,4 @@
+- 2026-12-12 06:48 T3: quarantined test files outside the task: app/src/test/java/com/example/tictactoe/DebugTest.kt
+- 2026-12-12 06:48 Slow prompt processing: bonsai-2:27b spent 56% of the attempt processing prompts (22 steps, 210257 prompt tokens at 1047 tok/s). The prompt is cached, but each of the 22 steps still sends about 9557 tokens; fewer steps (smaller tasks) or a smaller context window help.
+- 2026-12-12 06:48 T3 blocked after 3 attempt(s) (2 coder)
+- 2026-12-12 06:48 Build stopped: T3 is blocked and 1 task(s) depend on it (T4)

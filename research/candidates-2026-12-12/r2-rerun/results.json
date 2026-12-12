@@ -1,0 +1,112 @@
+{
+  "meta": {
+    "startedAt": "2026-12-12T10:00:57.377Z",
+    "ollamaVersion": "0.40.19",
+    "numCtx": 16384,
+    "temperature": 0,
+    "taskMinutes": 15,
+    "attemptMinutes": 6,
+    "totalHours": 2,
+    "fixture": "e06-tictactoe"
+  },
+  "results": [
+    {
+      "model": "gemma4:12b",
+      "task": "T4",
+      "wallMs": 222131,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "done",
+      "metrics": {
+        "attempts": 1,
+        "calls": 8,
+        "promptTokens": 53567,
+        "promptMs": 80689,
+        "outputTokens": 2666,
+        "outputMs": 81740,
+        "toolCalls": 7,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 162429,
+        "prunedChars": 0,
+        "toolChars": {
+          "write_file": 180,
+          "run_command": 6218,
+          "edit_file": 91
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "gemma4",
+        "parameters": "11.9B",
+        "quantization": "Q4_K_M"
+      },
+      "unit": {
+        "exitCode": 0,
+        "killed": false,
+        "testsModified": false,
+        "total": 38,
+        "passed": 38,
+        "failed": 0,
+        "failures": [],
+        "compiled": true
+      },
+      "ui": {
+        "exitCode": 0,
+        "killed": false,
+        "expected": 5,
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "failures": []
+      },
+      "verdict": "PASS"
+    },
+    {
+      "model": "bonsai-2:27b",
+      "task": "T4",
+      "wallMs": 651074,
+      "hardKilled": false,
+      "workerExit": 0,
+      "taskStatus": "blocked",
+      "metrics": {
+        "attempts": 2,
+        "calls": 22,
+        "promptTokens": 181791,
+        "promptMs": 465738,
+        "outputTokens": 2199,
+        "outputMs": 88098,
+        "toolCalls": 45,
+        "refused": 0,
+        "watchdog": 0,
+        "modelMs": 553836,
+        "prunedChars": 18194,
+        "toolChars": {
+          "read_file": 69842,
+          "list_files": 81
+        },
+        "importFixes": 0
+      },
+      "toolMode": "native",
+      "think": false,
+      "modelDetails": {
+        "family": "qwen35",
+        "parameters": "26.9B",
+        "quantization": "Q2_0"
+      },
+      "unit": {
+        "exitCode": 1,
+        "killed": false,
+        "testsModified": false,
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "failures": [],
+        "compiled": false
+      },
+      "verdict": "FAIL"
+    }
+  ]
+}

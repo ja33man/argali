@@ -1,0 +1,60 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+
+> Task :app:processDebugManifestForPackage UP-TO-DATE> Task :app:processDebugResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata> Task :app:generateDebugAssets UP-TO-DATE NO-SOURCE
+
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+
+> Task :app:generateDebugGlobalSynthetics> Task :app:desugarDebugFileDependencies
+> Task :app:mergeDebugJniLibFolders
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:compileDebugKotlin
+
+e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/ornith_9b-q8_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:42:40 'val' cannot be reassigned.e: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/ornith_9b-q8_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt:51:39 'val' cannot be reassigned.
+
+> Task :app:compileDebugKotlin FAILED
+> Task :app:mergeExtDexDebug
+
+FAILURE: 
+[Incubating] Problems report is available at: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/ornith_9b-q8_0-T3/workspace/build/reports/problems/problems-report.html
+Build failed with an exception.
+Execution failed for task ':app:compileDebugKotlin' (registered by plugin 'com.android.internal.application').
+
+> 
+* What went wrong:A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+Kotlin compiler: VAL_REASSIGNMENT
+   >        Kotlin compiler error
+         'val' cannot be reassigned.
+         Location: ~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r1/runs/ornith_9b-q8_0-T3/workspace/app/src/main/java/com/example/tictactoe/MinimaxAI.kt line 42
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 43s
+26 actionable tasks: 9 executed, 17 up-to-date

@@ -22,8 +22,8 @@ Non-goals:
 | Interactive agent | Usable. Tools, `@file`, `!shell`, slash and custom commands, plan mode, memory, checkpoints with `/restore`, MCP, headless JSON. Sandbox on macOS (Seatbelt) and Linux (bubblewrap). |
 | Reliability with small models | Handled: malformed and text-written tool calls, models that never call tools (reminder, then text protocol), loops, overflowing context, stale tool output (pruned), long command output (condensed). |
 | `/build` logic | Terminates by construction: task and attempt budgets, a watchdog, the same failure twice ends the attempts, scope rules, no silent bugs. 201 offline tests; CI green. |
-| `/build` results | Simple logic tasks: most models pass. Hard logic (minimax): about half the attempts of the best models. Compose UI: no local model has passed. No full project (E06) has been built end to end yet. |
-| Model choice | Measured, see [research](../research/). Best on an 11 GB GPU: `gemma4:e4b` as coder, `ornith-1.5:9b` as fallback. Size does not predict results. |
+| `/build` results | Simple logic tasks: most models pass. Hard logic (minimax): gemma4:e4b 3/3, others about half. Compose UI: gemma4:12b passed 2/2 (hidden UI test included), others rarely. No full project (E06) has been built end to end yet. |
+| Model choice | Measured, see [research](../research/). Best on an 11 GB GPU: `gemma4:12b` as coder (passes the UI task), `gemma4:e4b` as fallback (fast, best at logic). Size does not predict results. |
 | Platforms | macOS and Linux. Windows has no sandbox yet, so shell commands are disabled there. |
 
 ## Principles that proved themselves
@@ -46,18 +46,7 @@ Non-goals:
 
 ## In progress
 
-- **Six new candidate models** (`bench-runs/candidates-2026-12-12/`, not tracked). Each runs T3 and T4 at temperature 0, two rounds, with the same code as the "after" side of the last A/B, so results compare directly. Write the result to `research/` and update the model choice above and in the README.
-
-  | Model | Why it is a candidate |
-  |---|---|
-  | `ornith:9b-q8_0` | 8-bit, so less quantization loss than the 4-bit `ornith-1.5:9b` |
-  | `olmo-3:7b-instruct` | |
-  | `olmo-3:7b-think` | runs with thinking on (`--think-models`), to see whether the quality is worth the time |
-  | `gemma4:12b` | the larger sibling of the current best coder |
-  | `bonsai-2:27b` | 27B ternary weights in 8.3 GB; check its speed on an older GPU |
-  | `qwen3.5:9b` | the base of `mimo-v2.6` |
-
-  After the run, remove the worktree with `git worktree remove argali-run`.
+- **Done: six more candidate models** ([research](../research/candidates-2026-12-12/README.md)). gemma4:12b passed the Compose UI task in both runs, the first local model to do so. Recommended roles: gemma4:12b as coder, gemma4:e4b as fallback.
 - **UI judge hardening.**
   - Done: the judge waits for the package manager and retries installs. A failed boot or install is reported as `HARNESS-ERROR`, not as a model failure.
   - Done: the emulator boots once, wiped. Animations are turned off, system dialogs closed, and a clean snapshot saved. Every UI check restores that snapshot: about 6 s instead of a 2–3 min cold boot, with the same clean device.
@@ -73,7 +62,7 @@ Non-goals:
 ## Next, in order
 
 1. **E06 end to end.** A Kotlin/Compose tic-tac-toe app, built by `/build` from the stored plan with gemma4 as coder, then installed on a real phone and checked there. Each stop so far exposed a coordination gap between test author and coder, and each was fixed in general form. Continue with `/build resume` and fix the next gap the same way.
-2. **The Compose UI task.** Target: at least one local model passes T4, the hidden UI test included. Levers:
+2. **The Compose UI task.** Reached with gemma4:12b (2/2). Next: make it reliable across models and runs. Levers:
    - file-type pitfalls, which already helped: one model went from 0/5 to 3/5 UI tests;
    - clean context;
    - possibly a screen-specific contract example.

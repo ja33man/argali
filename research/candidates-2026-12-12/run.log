@@ -1,0 +1,88 @@
+[04:23] all models present
+[04:23] round 1
+[04:25:11] ornith:9b-q8_0 T3: start (tool mode native)
+[04:34:44] ornith:9b-q8_0 T3: worker exit 1, task blocked, judging
+[04:35:29] ornith:9b-q8_0 T3: FAIL (unit 0/0, 9.5 min)
+[04:35:29] ornith:9b-q8_0 T4: start (tool mode native)
+[04:39:14] ornith:9b-q8_0 T4: worker exit 0, task done, judging
+[04:39:27] ornith:9b-q8_0 T4: UI test on a fresh emulator
+[04:53] all models present
+[04:53] round 1
+[04:53:57] ornith:9b-q8_0 T4: start (tool mode native)
+[05:07:28] ornith:9b-q8_0 T4: worker exit 0, task done, judging
+[05:07:49] ornith:9b-q8_0 T4: UI test on a fresh emulator
+[05:12:16] ornith:9b-q8_0 T4: PASS (unit 38/38, UI 5/5, 13.5 min)
+[05:13:05] olmo-3:7b-instruct T3: start (tool mode native)
+[05:22:00] olmo-3:7b-instruct T3: worker exit 1, task blocked, judging
+[05:22:21] olmo-3:7b-instruct T3: FAIL (unit 0/0, 8.9 min)
+[05:22:21] olmo-3:7b-instruct T4: start (tool mode native)
+[05:36:27] olmo-3:7b-instruct T4: worker exit 0, task blocked, judging
+[05:36:48] olmo-3:7b-instruct T4: FAIL (unit 0/0, 14.1 min)
+[05:37:38] olmo-3:7b-think T3: start (tool mode text)
+[05:56:05] olmo-3:7b-think T3: worker exit 1, task blocked, judging
+[05:56:26] olmo-3:7b-think T3: FAIL (unit 0/0, 18.4 min)
+[05:56:26] olmo-3:7b-think T4: start (tool mode text)
+[06:08:56] olmo-3:7b-think T4: worker exit 0, task blocked, judging
+[06:09:18] olmo-3:7b-think T4: FAIL (unit 0/0, 12.5 min)
+[06:10:48] gemma4:12b T3: start (tool mode native)
+[06:29:13] gemma4:12b T3: worker exit 1, task blocked, judging
+[06:29:27] gemma4:12b T3: FAIL (unit 29/33, 18.4 min)
+[06:29:27] gemma4:12b T4: start (tool mode native)
+[06:32:41] gemma4:12b T4: worker exit 0, task done, judging
+[06:32:55] gemma4:12b T4: UI test on a fresh emulator
+[06:34:50] gemma4:12b T4: PASS (unit 38/38, UI 5/5, 3.2 min)
+[06:36:18] bonsai-2:27b T3: start (tool mode native)
+[06:48:24] bonsai-2:27b T3: worker exit 1, task blocked, judging
+[06:48:39] bonsai-2:27b T3: FAIL (unit 32/33, 12.1 min)
+[06:48:39] bonsai-2:27b T4: start (tool mode native)
+[07:02:27] bonsai-2:27b T4: worker exit 0, task blocked, judging
+[07:02:50] bonsai-2:27b T4: FAIL (unit 0/0, 13.8 min)
+[07:03:58] qwen3.5:9b T3: start (tool mode native)
+[07:07:24] qwen3.5:9b T3: worker exit 0, task done, judging
+[07:07:46] qwen3.5:9b T3: PASS (unit 33/33, 3.4 min)
+[07:07:47] qwen3.5:9b T4: start (tool mode native)
+[07:25:54] qwen3.5:9b T4: worker exit 0, task blocked, judging
+[07:26:14] qwen3.5:9b T4: FAIL (unit 0/0, 18.1 min)
+[07:26:14] DONE: ./bench-runs/candidates-2026-12-12/r1/summary.md
+[07:26] round 2
+[07:27:42] ornith:9b-q8_0 T3: start (tool mode native)
+[07:41:57] ornith:9b-q8_0 T3: worker exit 1, task blocked, judging
+[07:42:09] ornith:9b-q8_0 T3: FAIL (unit 29/33, 14.2 min)
+[07:42:09] ornith:9b-q8_0 T4: start (tool mode native)
+[07:49:35] ornith:9b-q8_0 T4: worker exit 0, task done, judging
+[07:49:49] ornith:9b-q8_0 T4: UI test on a fresh emulator
+[07:53:54] ornith:9b-q8_0 T4: FAIL (unit 38/38, UI 1/5, 7.4 min)
+[07:54:44] olmo-3:7b-instruct T3: start (tool mode native)
+[07:58:42] olmo-3:7b-instruct T3: worker exit 1, task blocked, judging
+[07:59:03] olmo-3:7b-instruct T3: FAIL (unit 0/0, 4.0 min)
+[07:59:03] olmo-3:7b-instruct T4: start (tool mode native)
+[08:10:25] olmo-3:7b-instruct T4: worker exit 0, task blocked, judging
+[08:10:45] olmo-3:7b-instruct T4: FAIL (unit 0/0, 11.4 min)
+[08:11:35] olmo-3:7b-think T3: start (tool mode text)
+[08:30:00] olmo-3:7b-think T3: worker exit 1, task blocked, judging
+[08:30:21] olmo-3:7b-think T3: FAIL (unit 0/0, 18.4 min)
+[08:30:21] olmo-3:7b-think T4: start (tool mode text)
+[08:42:45] olmo-3:7b-think T4: worker exit 0, task blocked, judging
+[08:43:06] olmo-3:7b-think T4: FAIL (unit 0/0, 12.4 min)
+[08:44:35] gemma4:12b T3: start (tool mode native)
+[08:50:38] gemma4:12b T3: worker exit 0, task done, judging
+[08:50:59] gemma4:12b T3: PASS (unit 33/33, 6.0 min)
+[08:50:59] gemma4:12b T4: start (tool mode native)
+[08:54:10] gemma4:12b T4: worker exit 0, task done, judging
+[08:54:24] gemma4:12b T4: UI test on a fresh emulator
+[08:57:21] gemma4:12b T4: FAIL (unit 38/38, UI 0/0, 3.2 min)
+[08:58:48] bonsai-2:27b T3: start (tool mode native)
+[09:10:54] bonsai-2:27b T3: worker exit 1, task blocked, judging
+[09:11:07] bonsai-2:27b T3: FAIL (unit 32/33, 12.1 min)
+[09:11:07] bonsai-2:27b T4: start (tool mode native)
+[09:29:36] bonsai-2:27b T4: worker exit 0, task blocked, judging
+[09:29:56] bonsai-2:27b T4: UI test on a fresh emulator
+[09:31:16] bonsai-2:27b T4: FAIL (unit 38/38, UI 0/0, 18.5 min)
+[09:32:25] qwen3.5:9b T3: start (tool mode native)
+[09:44:30] qwen3.5:9b T3: worker exit 1, task blocked, judging
+[09:44:42] qwen3.5:9b T3: FAIL (unit 31/33, 12.1 min)
+[09:44:42] qwen3.5:9b T4: start (tool mode native)
+[10:00:28] qwen3.5:9b T4: worker exit 0, task blocked, judging
+[10:00:44] qwen3.5:9b T4: FAIL (unit 0/0, 15.8 min)
+[10:00:44] DONE: ./bench-runs/candidates-2026-12-12/r2/summary.md
+[10:00] CANDIDATES DONE

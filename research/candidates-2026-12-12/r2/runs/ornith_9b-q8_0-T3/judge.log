@@ -1,0 +1,82 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.7.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Shared read-only dependency cache is an incubating feature.
+> Task :app:preBuild UP-TO-DATE
+
+> Task :app:preDebugBuild UP-TO-DATE> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+ UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+
+> Task :app:compileDebugJavaWithJavac NO-SOURCE> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest
+ UP-TO-DATE> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+ UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:compressDebugJavaRes UP-TO-DATE
+> Task :app:compressDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:extractDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :app:testDebugUnitTest
+
+MinimaxAITest > bestReplyToXOpeningAtCenterIsCornerZero FAILED
+    java.lang.AssertionError: expected:<Position(index=0)> but was:<Position(index=3)>
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.failNotEquals(Assert.java:835)
+        at org.junit.Assert.assertEquals(Assert.java:120)
+        at org.junit.Assert.assertEquals(Assert.java:146)
+        at com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCenterIsCornerZero(MinimaxAITest.kt:29)
+
+MinimaxAITest > bestReplyToXOpeningAtCornerIsCenter FAILED
+
+        at org.junit.Assert.fail(Assert.java:89)
+    java.lang.AssertionError: expected:<Position(index=4)> but was:<Position(index=3)>        at org.junit.Assert.failNotEquals(Assert.java:835)
+        at org.junit.Assert.assertEquals(Assert.java:120)
+        at org.junit.Assert.assertEquals(Assert.java:146)
+        at com.example.tictactoe.MinimaxAITest.bestReplyToXOpeningAtCornerIsCenter(MinimaxAITest.kt:19)
+
+MinimaxAITest > blocksOpponentWinInTheMiddleOfGame FAILED
+    java.lang.AssertionError: expected:<Position(index=2)> but was:<Position(index=3)>
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.failNotEquals(Assert.java:835)
+        at org.junit.Assert.assertEquals(Assert.java:120)
+        at org.junit.Assert.assertEquals(Assert.java:146)
+        at com.example.tictactoe.MinimaxAITest.blocksOpponentWinInTheMiddleOfGame(MinimaxAITest.kt:41)
+
+MinimaxAITest > bestReplyIsCenterAmongCornersAndEdges FAILED
+    java.lang.AssertionError: expected:<Position(index=4)> but was:<Position(index=3)>
+        at org.junit.Assert.fail(Assert.java:89)
+        at org.junit.Assert.failNotEquals(Assert.java:835)
+        at org.junit.Assert.assertEquals(Assert.java:120)
+        at org.junit.Assert.assertEquals(Assert.java:146)
+        at com.example.tictactoe.MinimaxAITest.bestReplyIsCenterAmongCornersAndEdges(MinimaxAITest.kt:61)
+
+33 tests completed, 4 failed
+
+> Task :app:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:testDebugUnitTest'.
+> 
+
+* Try:
+> There were failing tests. See the report at: file://~/Projects/LocalAgentCLI/argali/bench-runs/candidates-2026-12-12/r2/runs/ornith_9b-q8_0-T3/workspace/app/build/reports/tests/testDebugUnitTest/index.htmlRun with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 11s
+25 actionable tasks: 1 executed, 24 up-to-date
