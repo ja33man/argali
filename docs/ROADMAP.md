@@ -73,6 +73,9 @@ Non-goals:
 
 ## Open problems and ideas (not scheduled)
 
+- **Separate budgets for test author and coder.** In E06, T2 the test author's broken tests used 5 of the task's 12 model runs, which left the coder 4. Options: a sub-budget per role (stop with "tests could not be written" when the author's runs are used up), or not charging deterministic routing. Decide with data from more builds.
+- **Pruning every step for models without a prompt cache.** gemma4:12b spent 77% of an attempt processing prompts (about 540 tokens/s; the server does not seem to cache its prompt). For such models every step reprocesses the whole prompt anyway, so pruning costs nothing extra and should run on every step. `--setup` already measures prompt caching.
+
 - **Tools for MCP-heavy setups.** Today the 8 built-in tools take about 1,100 tokens. With many MCP tools, load short descriptions first and full schemas on demand.
 - **Programmable permissions.** Policies over commands, for example: deny network egress from scripts unless the task is a deploy; inspect a script's contents before running it.
 - **A Windows sandbox.**
