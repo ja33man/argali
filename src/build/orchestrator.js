@@ -22,7 +22,7 @@ import { applyTemplate, chooseTemplate, fillPlaceholders, listTemplates, misplac
 import { detectToolchains, hasExecutable } from '../project-context.js';
 import { formatFailures, readJUnitFailures } from './junit.js';
 import { gotchasFor, learnErrors, learnedFor, parseGotchas, renderGotchas } from './gotchas.js';
-import { addMissingTestImports, fixKotlinNullableUse, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
+import { addMissingTestImports, fixKotlinNullableUse, removeShadowingDeclarations, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
 import { checkArchitecture, checkTasks, ensureModuleTests, ensureTaskTests, isTestFile, topologicalOrder, countTestCases } from './checks.js';
 import { BuildStore, renderArchitecture, renderBrief, renderContract, renderPlan } from './store.js';
 
@@ -1105,8 +1105,40 @@ verdict: test_wrong if the test expects something the contract or the game rules
       empty = await this._testFilesWithoutCases(task);
       if (empty.length) throw new BudgetExceeded(`the test author wrote no test cases in ${empty.join(', ')}`);
     }
+    await this._removeShadowingDeclarations(task, plan);
     await this._removeLaterNameTests(task, plan, context, budget);
     return written;
+  }
+
+  /**
+   * A test file may not declare its own copy of project code (a fake `class Board` in a test
+   * shadows the real one for every test in the package, so the tests test the fake). Such
+   * declarations are cut out without a model.
+   */
+  async _removeShadowingDeclarations(task, plan) {
+    const projectFiles = [...new Set(plan.tasks.flatMap((item) => item.files))].filter((file) => !isTestFile(file));
+    const names = new Set(projectFiles.map((file) => path.basename(file).replace(/\.[^.]+$/u, '')).filter((name) => /^[A-Za-z_]\w*$/u.test(name)));
+    const sources = [];
+    for (const file of projectFiles) {
+      const content = await this.executor.readFile(file).catch(() => undefined);
+      if (content !== undefined) sources.push({ content });
+    }
+    for (const name of Object.keys(projectDeclarations(sources))) names.add(name);
+    const removed = [];
+    for (const file of task.files.filter(isTestFile)) {
+      const content = await this.executor.readFile(file).catch(() => undefined);
+      if (content === undefined) continue;
+      const result = removeShadowingDeclarations(file, content, names);
+      if (!result.removed.length) continue;
+      await fs.writeFile(path.join(this.workspace, file), result.content);
+      removed.push(...result.removed.map((name) => `${path.basename(file)}: ${name}`));
+    }
+    if (removed.length) {
+      task.testRevision = (task.testRevision ?? 0) + 1;
+      this.io.info?.(`${task.id}: removed copies of project code from the tests (${removed.join(', ')})`);
+      await this.store.decision(`${task.id}: tests declared their own copies of project code; removed: ${removed.join(', ')}`);
+    }
+    return removed;
   }
 
   /** Tests may not use what a later task writes: the coder of this task could never make them compile. */
@@ -1499,6 +1531,7 @@ For every assertion, recompute the expected value from the contract and the inpu
           }
         } else {
           await this._fixTestImports(task);
+          await this._removeShadowingDeclarations(task, plan);
           await this._removeLaterNameTests(task, plan, context, budget);
           // A resumed task whose current tests were never checked (e.g. stopped mid-arbitration): check them first.
           if (testFiles.length && !this.frozenTests && this.executor.fallbackModel && task.testsReviewedRevision !== (task.testRevision ?? 0)) await this._checkTests(task, plan, context, budget);

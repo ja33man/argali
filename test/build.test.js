@@ -1126,3 +1126,29 @@ describe('fixKotlinNullableUse', () => {
     assert.deepEqual(fixKotlinNullableUse('a.py', content, errors).fixed, []);
   });
 });
+
+describe('removeShadowingDeclarations', () => {
+  it('cuts a test file\'s own copies of project classes, keeps the tests', async () => {
+    const { removeShadowingDeclarations } = await import('../src/build/autofix.js');
+    const src = [
+      'package a',
+      'import org.junit.Test',
+      '// fake for the test',
+      '@JvmInline value class Position(val index: Int) {',
+      '    init { require(index in 0..8) }',
+      '}',
+      'class Board(val cells: List<Player?> = List(9) { null }) {',
+      '    fun place(i: Int): Board { return this }',
+      '}',
+      'enum class Player { X, O }',
+      'class GameStateTest {',
+      '    @Test fun a() { val b = Board() }',
+      '    private fun helper() = 1',
+      '}',
+    ].join('\n');
+    const result = removeShadowingDeclarations('GameStateTest.kt', src, ['Position', 'Board', 'Player', 'GameState']);
+    assert.deepEqual(result.removed.sort(), ['Board', 'Player', 'Position']);
+    assert.doesNotMatch(result.content, /value class|class Board|enum class|fake for the test/u);
+    assert.match(result.content, /class GameStateTest \{[\s\S]*@Test fun a\(\)[\s\S]*private fun helper/u);
+  });
+});

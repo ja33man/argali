@@ -314,3 +314,49 @@ export function fixKotlinNullableUse(file, content, errors) {
   }
   return { content: lines.join('\n'), fixed };
 }
+
+/**
+ * Declarations in a test file that redefine project code: a test that
+ * declares its own `class Board` shadows the real one for every test in the
+ * same package and ends up testing a fake. Cuts top-level (or nested) class,
+ * interface, object, enum, data/value class and function declarations whose
+ * name is in `names`, by matching brackets. Returns { content, removed }.
+ */
+export function removeShadowingDeclarations(file, content, names) {
+  const wanted = new Set(names);
+  if (!wanted.size || /\.py$/u.test(file)) return { content, removed: [] };
+  const declaration = /^[ \t]*(?:@\w+(?:\([^)]*\))?\s+)*(?:(?:public|internal|private|open|abstract|sealed|data|value|enum|annotation|final|static|inline)\s+)*(?:class|interface|object|record|struct|fun|function|func|def)\s+([A-Za-z_]\w*)/gmu;
+  const cuts = [];
+  const removed = [];
+  for (const match of content.matchAll(declaration)) {
+    if (!wanted.has(match[1])) continue;
+    const at = match.index;
+    if (cuts.some(([a, b]) => at >= a && at < b)) continue;
+    // Skip the parameter list (it may contain braces: `= List(9) { null }`), then the body,
+    // if any, starts at the first `{` before the end of the line.
+    let pos = at + match[0].length;
+    while (/\s|</u.test(content[pos] ?? '') && content[pos] !== '\n') {
+      if (content[pos] === '<') pos = content.indexOf('>', pos);
+      pos += 1;
+    }
+    if (content[pos] === '(') {
+      const close = matchBracket(content, pos);
+      if (close === -1) return { content, removed: [] };
+      pos = close + 1;
+    }
+    let end = content.indexOf('\n', pos);
+    if (end === -1) end = content.length;
+    const brace = content.slice(pos, end).search(/[{=]/u);
+    if (brace !== -1 && content[pos + brace] === '{') {
+      const close = matchBracket(content, pos + brace);
+      if (close === -1) return { content, removed: [] };
+      end = close + 1;
+    }
+    if (content[end] === '\n') end += 1;
+    cuts.push([blockStart(content, at), end]);
+    removed.push(match[1]);
+  }
+  let result = content;
+  for (const [a, b] of cuts.sort((x, y) => y[0] - x[0])) result = result.slice(0, a) + result.slice(b);
+  return { content: result.replace(/\n{3,}/gu, '\n\n'), removed };
+}
