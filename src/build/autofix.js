@@ -360,3 +360,21 @@ export function removeShadowingDeclarations(file, content, names) {
   for (const [a, b] of cuts.sort((x, y) => y[0] - x[0])) result = result.slice(0, a) + result.slice(b);
   return { content: result.replace(/\n{3,}/gu, '\n\n'), removed };
 }
+
+/**
+ * Kotlin allows any text in a `backtick` function name, but the JVM forbids
+ * . ; [ ] / < > : \ in method names ("Name contains illegal characters").
+ * Replaces those characters with spaces in test function names.
+ * Returns { content, fixed } with the renamed functions.
+ */
+export function fixKotlinBacktickNames(file, content) {
+  if (!/\.kts?$/u.test(file)) return { content, fixed: [] };
+  const fixed = [];
+  const result = content.replace(/(\bfun\s+)`([^`\n]*)`/gu, (match, prefix, name) => {
+    if (!/[.;[\]/<>:\\]/u.test(name)) return match;
+    const clean = name.replace(/[.;[\]/<>:\\]/gu, ' ').replace(/\s{2,}/gu, ' ').trim();
+    fixed.push(clean);
+    return `${prefix}\`${clean}\``;
+  });
+  return { content: result, fixed };
+}

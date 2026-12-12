@@ -23,7 +23,7 @@ import { applyTemplate, chooseTemplate, fillPlaceholders, listTemplates, misplac
 import { detectToolchains, hasExecutable } from '../project-context.js';
 import { formatFailures, readJUnitFailures } from './junit.js';
 import { gotchasFor, learnErrors, learnedFor, parseGotchas, renderGotchas } from './gotchas.js';
-import { addMissingTestImports, fixKotlinNullableUse, removeShadowingDeclarations, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
+import { addMissingTestImports, fixKotlinBacktickNames, fixKotlinNullableUse, removeShadowingDeclarations, projectDeclarations, qualifyProjectImports, removeTestCasesUsing, removeUnresolvedImports, unresolvedImportLocations } from './autofix.js';
 import { checkArchitecture, checkTasks, ensureModuleTests, ensureTaskTests, isTestFile, topologicalOrder, countTestCases } from './checks.js';
 import { BuildStore, renderArchitecture, renderBrief, renderContract, renderPlan } from './store.js';
 
@@ -183,6 +183,12 @@ export function testOwnedCompileErrors(errorLines, testFiles, contractText = '',
       const name = match[2];
       // A name of a later task is the test's mistake even when the module's contract defines it.
       if (laterNames.has(name) || !new RegExp(`\\b${name.replace(/\$/gu, '\\$')}\\b`, 'u').test(contractText)) owned.push(line.trim());
+      continue;
+    }
+    // A syntax error inside a test file is always the test's.
+    const syntax = /([\w.-]+\.\w+):\d+(?::\d+)?:?\s*(Syntax error|Expecting|Name contains illegal characters|Unclosed|Unexpected tokens|Missing '\)'|Missing '\}')/u.exec(line);
+    if (syntax && testNames.has(syntax[1])) {
+      owned.push(line.trim());
       continue;
     }
     // A call to a helper the test file defines itself, used wrongly: only the test can be fixed.
@@ -1348,10 +1354,11 @@ ${this.testsFirst ? '- Read existing implementation files only to see what alrea
       } catch {
         continue;
       }
-      const fixed = addMissingTestImports(file, content);
-      if (!fixed.added.length) continue;
+      const named = fixKotlinBacktickNames(file, content);
+      const fixed = addMissingTestImports(file, named.content);
+      if (!fixed.added.length && !named.fixed.length) continue;
       await fs.writeFile(absolute, fixed.content);
-      added.push(...fixed.added.map((line) => `${path.basename(file)}: ${line}`));
+      added.push(...fixed.added.map((line) => `${path.basename(file)}: ${line}`), ...named.fixed.map((name) => `${path.basename(file)}: renamed test \`${name}\``));
     }
     if (added.length) {
       this.io.info?.(`${task.id}: added missing test imports (${added.join('; ')})`);

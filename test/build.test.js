@@ -1280,3 +1280,19 @@ describe('changedFiles with unusual names', () => {
     }
   });
 });
+
+describe('Kotlin test syntax', () => {
+  it('removes JVM-illegal characters from backtick test names', async () => {
+    const { fixKotlinBacktickNames } = await import('../src/build/autofix.js');
+    const src = 'class T {\n    @Test\n    fun `Moves 0,4,1 (X at 0,1; O at 4) bestMove is 2`() {}\n    @Test fun `plain name`() {}\n}';
+    const result = fixKotlinBacktickNames('T.kt', src);
+    assert.deepEqual(result.fixed, ['Moves 0,4,1 (X at 0,1 O at 4) bestMove is 2']);
+    assert.match(result.content, /fun `plain name`/u);
+  });
+
+  it('sends a syntax error inside a test file to the test author', () => {
+    const errors = ["e: file:///w/app/src/test/a/MinimaxAITest.kt:36:9 Name contains illegal characters: ;.", 'e: MinimaxAITest.kt:40:1 Syntax error: Expecting a top level declaration.'];
+    assert.equal(testOwnedCompileErrors(errors, ['app/src/test/a/MinimaxAITest.kt'], 'class MinimaxAI', {}).length, 2);
+    assert.equal(testOwnedCompileErrors(['e: MinimaxAI.kt:40:1 Syntax error: Expecting a top level declaration.'], ['app/src/test/a/MinimaxAITest.kt'], '', {}).length, 0);
+  });
+});
