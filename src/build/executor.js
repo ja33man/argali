@@ -81,6 +81,7 @@ export function createBuildExecutor({
   workspace,
   client,
   fallbackClient,
+  testAuthorClient,
   contextWindow,
   toolMode = 'native',
   approve,
@@ -176,6 +177,9 @@ export function createBuildExecutor({
       created = new Set();
     },
 
+    /** The model that writes the tests: build.models.testAuthor, else the fallback coder. */
+    testAuthorModel: (testAuthorClient ?? fallbackClient)?.model && (testAuthorClient ?? fallbackClient).model !== client.model ? (testAuthorClient ?? fallbackClient).model : testAuthorClient?.model,
+
     /** The model used when the main coder is stuck, if one is configured. */
     fallbackModel: fallbackClient && fallbackClient.model !== client.model ? fallbackClient.model : undefined,
     coderModel: client.model,
@@ -185,8 +189,10 @@ export function createBuildExecutor({
     lastRun: undefined,
 
     /** Runs one coding agent with a fresh context. Returns its final answer. */
-    async runAgent(prompt, { signal, fallback = false, serverRetried = false } = {}) {
-      const model = withThink(fallback && fallbackClient ? fallbackClient : client, coderThink);
+    async runAgent(prompt, { signal, fallback = false, testAuthor = false, serverRetried = false } = {}) {
+      // The test author is its own role when configured; otherwise the fallback coder writes the tests.
+      const authorClient = testAuthorClient ?? fallbackClient;
+      const model = withThink(testAuthor && authorClient ? authorClient : fallback && fallbackClient ? fallbackClient : client, coderThink);
       const stats = { model: model.model, toolMode: toolModes.get(model.model) ?? toolMode, calls: 0, promptTokens: 0, promptMs: 0, outputTokens: 0, outputMs: 0, loadMs: 0, thinkingChars: 0, toolCalls: 0, refused: 0 };
       const started = Date.now();
       let switchedToText = false;
@@ -269,7 +275,7 @@ export function createBuildExecutor({
         if (isConnectionError(outcome.error)) {
           // The server is down, not the model wrong: wait for it, retry once, else stop the build.
           if (!serverRetried && (await waitForServer(model, serverWaitMs, signal))) {
-            return this.runAgent(prompt, { signal, fallback, serverRetried: true });
+            return this.runAgent(prompt, { signal, fallback, testAuthor, serverRetried: true });
           }
           throw new ServerUnavailableError(`The Ollama server is not reachable (${outcome.error.message}).`);
         }

@@ -564,7 +564,7 @@ describe('build loop', () => {
     const fallbackFlags = [];
     executor.runAgent = async (prompt, options) => {
       executor.prompts.push(prompt);
-      fallbackFlags.push(Boolean(options?.fallback));
+      fallbackFlags.push(Boolean(options?.fallback || options?.testAuthor));
       files['todo/store.py'] = `x${executor.prompts.length}`; // every run changes the code
       return 'done';
     };
@@ -598,7 +598,7 @@ describe('build loop', () => {
     const flags = [];
     executor.runAgent = async (prompt, options) => {
       executor.prompts.push(prompt);
-      flags.push(Boolean(options?.fallback));
+      flags.push(Boolean(options?.fallback || options?.testAuthor));
       return 'done';
     };
     const orchestrator = new BuildOrchestrator({ workspace, clients: { planner: scriptedModel() }, io: { status() {}, info() {} }, autoApprove: true, executor, taskReview: false });
@@ -1222,5 +1222,39 @@ describe('disputed tests: deletion and relevance', () => {
     await orchestrator.start('make a todo CLI').catch(() => {});
     assert.ok(infos.some((text) => /ruling is about other tests/u.test(text)));
     assert.equal(executor.prompts.filter((prompt) => prompt.startsWith('Correct the existing unit tests')).length, 0);
+  });
+});
+
+describe('code first', () => {
+  it('lets the coder write the code, then has the test author write tests, then verifies before coding again', async () => {
+    const workspace = await tempDir();
+    const files = { 'todo/__main__.py': 'z' };
+    const calls = [];
+    const executor = {
+      prompts: [], fallbackModel: 'big:14b', coderModel: 'fake:1b', testAuthorModel: 'author:12b', locks: [],
+      setAllowedCommands() {},
+      lockFiles(paths) { this.locks.push(paths.join(',')); },
+      async runCommand() { return { timedOut: false, exitCode: 0, output: '1 passed' }; },
+      async snapshot() { return 'c1'; }, async diff() { return '+code'; },
+      async readFile(file) { return files[file]; },
+    };
+    executor.runAgent = async (prompt, options = {}) => {
+      executor.prompts.push(prompt);
+      calls.push(options.testAuthor ? 'author' : options.fallback ? 'fallback' : 'coder');
+      if (options.testAuthor) files['tests/test_store.py'] = 'def test_store():\n    assert store_f() == 1\n';
+      else files['todo/store.py'] = 'def store_f():\n    return 1\n';
+      return 'done';
+    };
+    const orchestrator = new BuildOrchestrator({ workspace, clients: { planner: scriptedModel() }, io: { status() {}, info() {}, warn() {} }, autoApprove: true, executor, taskReview: false, testsFirst: false });
+    await orchestrator.start('make a todo CLI').catch(() => {});
+    const plan = await new BuildStore(workspace).readJson('plan.json');
+    const t1 = plan.tasks.find((task) => task.id === 'T1');
+    assert.equal(t1.status, 'done');
+    // coder first, then the author (whose prompt says the code exists), and no second coder run before verifying
+    assert.deepEqual(calls.slice(0, 2), ['coder', 'author']);
+    assert.match(executor.prompts[0], /Write the implementation only; the test author writes the tests/u);
+    assert.match(executor.prompts[1], /The implementation of this task already exists and builds/u);
+    assert.equal(t1.testsAuthoredBy, 'author:12b');
+    assert.ok(executor.locks[0].includes('tests/test_store.py')); // the coder may not write the tests
   });
 });

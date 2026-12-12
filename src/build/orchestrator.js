@@ -348,7 +348,7 @@ export class BuildOrchestrator {
    * think: per-role reasoning switch for thinking models, e.g.
    * { critic: true, architect: true }. Few calls benefit a lot from it.
    */
-  constructor({ workspace, clients, io, autoApprove = false, signal, think = {}, executor, taskReview = true, maxTaskRuns = DEFAULT_MAX_TASK_RUNS, taskTimeoutMs = DEFAULT_TASK_TIMEOUT_MS, frozenTests = false }) {
+  constructor({ workspace, clients, io, autoApprove = false, signal, think = {}, executor, taskReview = true, maxTaskRuns = DEFAULT_MAX_TASK_RUNS, taskTimeoutMs = DEFAULT_TASK_TIMEOUT_MS, frozenTests = false, testsFirst = true }) {
     this.maxTaskRuns = maxTaskRuns;
     this.taskTimeoutMs = taskTimeoutMs;
     this.think = think;
@@ -363,6 +363,8 @@ export class BuildOrchestrator {
     this.signal = signal;
     // Benchmarks: the given tests are the fixed yardstick; nobody may rewrite or dispute them.
     this.frozenTests = frozenTests;
+    // false: the coder writes the code first, then the test author writes tests against it and the contract.
+    this.testsFirst = testsFirst;
   }
 
   async start(task) {
@@ -948,7 +950,7 @@ ${filesText}
 ${this._gotchas(task.files.filter((file) => !isTestFile(file)), 'code')}
 # How to work
 1. ${filesText ? 'The task\'s files are shown above. Read' : 'Read any of the listed files that already exist, and'} the files of modules you call${filesText ? ' when you need more than their contracts' : ''}.
-2. ${task.testsWritten ? `The tests (${task.files.filter(isTestFile).join(', ')}) are already written and locked: you cannot change them. Write the implementation that makes them pass. If you are sure a test is wrong, stop and start your final answer with "The test is wrong:" and the reason; the build sends it back to the test author.` : 'Write the tests for this task in its test file, then the implementation.'} Follow the contract exactly: names, signatures, return values, errors.
+2. ${task.testsWritten ? `The tests (${task.files.filter(isTestFile).join(', ')}) are already written and locked: you cannot change them. Write the implementation that makes them pass. If you are sure a test is wrong, stop and start your final answer with "The test is wrong:" and the reason; the build sends it back to the test author.` : this.testsFirst ? 'Write the tests for this task in its test file, then the implementation.' : `Write the implementation only; the test author writes the tests (${task.files.filter(isTestFile).join(', ') || 'none'}) after your code builds. Make it compile; run \`${stack.test_command}\` to check that the project builds and the existing tests still pass.`} Follow the contract exactly: names, signatures, return values, errors.
 3. Run \`${stack.test_command}\` with run_command. Read the output, fix the code (or a wrong test), and run it again until it passes.
    For a file you created in this task, rewrite it completely with write_file instead of many edit_file calls. Make one change per reply and check its result before the next.
 4. No placeholders (TODO, pass, NotImplementedError), no hard-coded answers. Do not edit other modules' files unless this task cannot work otherwise.
@@ -959,9 +961,11 @@ ${feedback}
 Fix exactly these problems first.` : ''}`;
   }
 
-  async _verifyTask(task, { architecture }) {
+  async _verifyTask(task, { architecture }, { codePhase = false } = {}) {
     const problems = [];
     for (const file of task.files) {
+      // Code first: the task's tests are written after the code, so they may not exist yet.
+      if (codePhase && isTestFile(file)) continue;
       const content = await this.executor.readFile(file);
       if (content === undefined) {
         problems.push(`${file} does not exist`);
@@ -984,7 +988,7 @@ Fix exactly these problems first.` : ''}`;
     // Problems no code change can fix: missing tools, or the sandbox refusing access.
     const environmentError = result.exitCode === 127 || /command not found|No such file or directory: '?\.\/gradlew|Operation not permitted/u.test(output);
     if (result.timedOut) problems.push(`\`${command}\` timed out`);
-    else if (/NO TESTS RAN|Ran 0 tests|collected 0 items|no tests ran|No tests found/u.test(output)) {
+    else if (!codePhase && /NO TESTS RAN|Ran 0 tests|collected 0 items|no tests ran|No tests found/u.test(output)) {
       problems.push(`\`${command}\` found no tests. Check that the test files are named like the runner expects (e.g. tests/test_*.py), contain test classes/functions, and (Python) that the tests folder has an __init__.py`);
     } else if (result.exitCode !== 0) problems.push(`\`${command}\` failed with exit code ${result.exitCode}`);
     return { ok: problems.length === 0, problems, output: tail, command, environmentError: !result.timedOut && result.exitCode !== 0 && environmentError };
@@ -1208,13 +1212,14 @@ verdict: test_wrong if the test expects something the contract or the game rules
 
   async _authorTestsOnce(task, plan, context, reason, budget, { targeted = false } = {}) {
     const tests = task.files.filter(isTestFile);
-    if (!tests.length || !this.executor.fallbackModel) return false;
+    const author = this.executor.testAuthorModel ?? this.executor.fallbackModel;
+    if (!tests.length || !author) return false;
     budget?.spend('test author');
     // A new revision of the tests: earlier failures say nothing about it.
     task.testRevision = (task.testRevision ?? 0) + 1;
     if (targeted) {
       // Rewriting a whole test file brings new mistakes each time; edit only the disputed cases.
-      this.io.status?.(`Build: ${task.id} tests corrected by ${this.executor.fallbackModel}`);
+      this.io.status?.(`Build: ${task.id} tests corrected by ${author}`);
       this.executor.lockFiles?.([]);
       const contract = context.contracts[task.module];
       await this.executor.runAgent(`Correct the existing unit tests of task ${task.id}: ${task.title} (files: ${tests.join(', ')}). Do not implement code and do not run the tests.
@@ -1227,15 +1232,15 @@ Rules:
 - Change ONLY the test cases named above, with edit_file. Every other test stays exactly as it is.
 - When a test case must be deleted, remove the whole test function including its annotation and comments.
 - For a corrected case, make the data match its comment and the contract; work out the expected value by hand.
-- End with one sentence saying what you changed.`, { signal: this.signal, fallback: true });
-      await this.store.decision(`${task.id}: tests corrected by ${this.executor.fallbackModel}`);
+- End with one sentence saying what you changed.`, { signal: this.signal, testAuthor: true });
+      await this.store.decision(`${task.id}: tests corrected by ${author}`);
       await this._fixTestImports(task);
       return true;
     }
     const { architecture, contracts } = context;
     const contract = contracts[task.module];
     const dependencies = (architecture.modules.find((item) => item.name === task.module)?.depends_on ?? []).map((name) => contracts[name]).filter(Boolean);
-    this.io.status?.(`Build: ${task.id} tests written by ${this.executor.fallbackModel}`);
+    this.io.status?.(`Build: ${task.id} tests written by ${author}`);
     this.executor.lockFiles?.([]);
     await this.executor.runAgent(`Write ONLY the unit tests for task ${task.id}: ${task.title}. Another developer will write the implementation afterwards; do not implement it.
 
@@ -1252,10 +1257,10 @@ Rules:
 - Make the data match the comment: if a comment says which positions or values are used, build exactly those.
 - For every assertion, work out the expected value by hand from the rules and write that reasoning as a short comment (e.g. the board after each move). Do not guess.
 - Prefer small, independent test cases (one behaviour each), including at least one error case from the contract.
-- Read existing implementation files only to see what already exists; the code for this task may not exist yet, so the tests may not compile until it is written. Do not run the tests.${(() => { const later = [...laterTaskNames(plan, task)]; return later.length ? `\n- Use only code this task writes or that already exists. Later tasks write ${later.join(', ')}: do not use them in these tests, even if the contract describes them.` : ''; })()}
-- Write the test files with write_file and end with one sentence listing the test cases.`, { signal: this.signal, fallback: true });
-    task.testsAuthoredBy = this.executor.fallbackModel;
-    await this.store.decision(`${task.id}: tests written by ${this.executor.fallbackModel}${reason ? ' (rewrite after arbitration)' : ''}`);
+${this.testsFirst ? '- Read existing implementation files only to see what already exists; the code for this task may not exist yet, so the tests may not compile until it is written. Do not run the tests.' : '- The implementation of this task already exists and builds. Read it for the exact names, types and nullability, so the tests compile. But take every expected value from the contract and its examples, worked out by hand, never from what the code does: the code may be wrong, and a test that copies it proves nothing. Do not run the tests.'}${(() => { const later = [...laterTaskNames(plan, task)]; return later.length ? `\n- Use only code this task writes or that already exists. Later tasks write ${later.join(', ')}: do not use them in these tests, even if the contract describes them.` : ''; })()}
+- Write the test files with write_file and end with one sentence listing the test cases.`, { signal: this.signal, testAuthor: true });
+    task.testsAuthoredBy = author;
+    await this.store.decision(`${task.id}: tests written by ${author}${reason ? ' (rewrite after arbitration)' : ''}`);
     await this._fixTestImports(task);
     return true;
   }
@@ -1547,21 +1552,22 @@ For every assertion, recompute the expected value from the contract and the inpu
     const io = this.io;
     for (;;) {
       try {
-        if (!task.testsWritten) {
+        if (!task.testsWritten && this.testsFirst) {
           // Predict instead of discover: _writeTests checks the tests against the contract before any code exists.
           if (await this._writeTests(task, plan, context, undefined, budget)) {
             task.testsWritten = true;
             await this.store.savePlan(plan);
           }
-        } else {
+        } else if (task.testsWritten) {
           await this._fixTestImports(task);
           await this._removeShadowingDeclarations(task, plan);
           await this._removeLaterNameTests(task, plan, context, budget);
           // A resumed task whose current tests were never checked (e.g. stopped mid-arbitration): check them first.
-          if (testFiles.length && !this.frozenTests && this.executor.fallbackModel && task.testsReviewedRevision !== (task.testRevision ?? 0)) await this._checkTests(task, plan, context, budget);
+          if (testFiles.length && !this.frozenTests && (this.executor.testAuthorModel ?? this.executor.fallbackModel) && task.testsReviewedRevision !== (task.testRevision ?? 0)) await this._checkTests(task, plan, context, budget);
         }
         // The coder works against locked tests when they come from the test author.
-        this.executor.lockFiles?.(task.testsWritten ? testFiles : []);
+        // Code first: the coder may not write the tests either; the test author writes them after the code.
+        this.executor.lockFiles?.(task.testsWritten || !this.testsFirst ? testFiles : []);
         task.status = 'in_progress';
         await this.store.savePlan(plan);
         await this._quarantineStrayTests(task, plan);
@@ -1619,18 +1625,23 @@ For every assertion, recompute the expected value from the contract and the inpu
     const base = task.baseCommit;
     while (true) {
       while (task.attempts < MAX_TASK_ATTEMPTS) {
-        budget.spend(run.usingFallback ? 'fallback coder' : 'coder');
-        task.attempts += 1;
+        // Code first: right after the tests are written, check the existing code against them before the coder runs again.
+        const verifyOnly = run.verifyOnly;
+        run.verifyOnly = false;
+        if (!verifyOnly) {
+          budget.spend(run.usingFallback ? 'fallback coder' : 'coder');
+          task.attempts += 1;
+        }
         await this.store.savePlan(plan);
         io.status?.(`Build: ${task.id} ${task.title} (attempt ${task.attempts}/${MAX_TASK_ATTEMPTS})`);
         io.taskStart?.(task);
         const started = Date.now();
         if (run.usingFallback) io.status?.(`Build: ${task.id} with ${this.executor.fallbackModel} (attempt ${task.attempts}/${MAX_TASK_ATTEMPTS})`);
         const prompt = this._taskPrompt(task, plan, context, run.feedback, await this._taskFilesText(task));
-        const answer = await this.executor.runAgent(prompt, { signal: this.signal, fallback: run.usingFallback });
+        const answer = verifyOnly ? '' : await this.executor.runAgent(prompt, { signal: this.signal, fallback: run.usingFallback });
         io.status?.(`Build: verifying ${task.id}`);
         const stray = await this._quarantineStrayTests(task, plan);
-        const verification = await this._verifyTask(task, context);
+        const verification = await this._verifyTask(task, context, { codePhase: !task.testsWritten });
         if (stray.length) verification.problems.push(`Test files outside this task were moved away (tests for this task belong only in ${testFiles.join(', ') || 'its listed files'}): ${stray.join(', ')}`);
         await this.store.log({ phase: `task:${task.id}`, attempt: task.attempts, ok: verification.ok, problems: verification.problems, wallMs: Date.now() - started, run: this.executor.lastRun, answer: String(answer).slice(0, 500) });
         this._warnSlowPrompt(this.executor.lastRun);
@@ -1772,6 +1783,18 @@ For every assertion, recompute the expected value from the contract and the inpu
           }
           run.lastSignature = signature;
           continue;
+        }
+        if (!task.testsWritten && testFiles.length && !this.testsFirst) {
+          // Code first: the code builds; now the test author writes tests against it and the contract.
+          io.info?.(`${task.id}: the code builds; writing its tests now`);
+          if (await this._writeTests(task, plan, context, undefined, budget)) {
+            task.testsWritten = true;
+            this.executor.lockFiles?.(testFiles);
+            run.lastSignature = undefined;
+            run.verifyOnly = true;
+            await this.store.savePlan(plan);
+            continue;
+          }
         }
         if (this.taskReview && !task.reviewed) {
           io.status?.(`Build: reviewing ${task.id}`);

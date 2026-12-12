@@ -507,6 +507,8 @@ export function createSlashCommands(app) {
         const think = app.settings.build?.think ?? { architect: thinks || undefined, critic: thinks || undefined };
         const coder = app.buildClient('coder');
         const fallback = app.settings.build?.models?.fallback ? app.buildClient('fallback') : undefined;
+        // The test author: its own model when configured, else the fallback coder writes the tests.
+        const testAuthor = app.settings.build?.models?.testAuthor ? app.buildClient('testAuthor') : undefined;
         // The coder works from a fixed contract and tests: reasoning mostly costs time there.
         // Off by default for thinking models; build.think.coder overrides.
         const coderInfo = coder.model === app.client.model ? app.modelInfo : await coder.showModel?.().catch(() => undefined);
@@ -515,6 +517,7 @@ export function createSlashCommands(app) {
           workspace: app.workspace,
           client: coder,
           fallbackClient: fallback,
+          testAuthorClient: testAuthor,
           contextWindow: coder.numCtx,
           toolMode: coder.model === app.client.model ? app.toolMode : 'native',
           approve: app.askApproval,
@@ -538,6 +541,7 @@ export function createSlashCommands(app) {
           taskReview: app.settings.build?.taskReview !== false,
           maxTaskRuns: app.settings.build?.maxTaskRuns,
           taskTimeoutMs: app.settings.build?.taskTimeoutMs,
+          testsFirst: app.settings.build?.testsFirst !== false,
         });
         try {
           let state;
