@@ -231,7 +231,9 @@ For every task:
 - **Guards.** Every task and attempt has a hard budget (model runs and minutes), and a watchdog ends an attempt that hangs. The same failure twice switches to the fallback model. When the code and a test disagree, a reviewer decides which one is wrong.
 - **Fixes without a model.** Missing test imports and unresolvable imports are repaired deterministically.
 
-Choose the roles in settings (`build.models`: planner, coder, critic, fallback; see [docs/configuration.md](docs/configuration.md)). It works well for logic with unit tests; user interfaces are not reliable yet with local models.
+Choose the roles in settings (`build.models`: planner, coder, critic, fallback, testAuthor; see [docs/configuration.md](docs/configuration.md)).
+
+**With small local models, start with an MVP:** set `"build": { "tests": false }`. Each step then only has to build. Install the app, look at it, and improve it with ordinary requests to the agent. Add tests where the logic matters. In our [E06 run](research/e06-mvp-2026-12-12/README.md) this produced a working Android app on the emulator in an evening, after tests-first builds had stalled for days on the test author's mistakes. `"testsFirst": false` is a middle way: code first, then tests written against it.
 
 ## Configuration
 

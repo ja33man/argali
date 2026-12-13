@@ -22,7 +22,7 @@ Non-goals:
 | Interactive agent | Usable. Tools, `@file`, `!shell`, slash and custom commands, plan mode, memory, checkpoints with `/restore`, MCP, headless JSON. Sandbox on macOS (Seatbelt) and Linux (bubblewrap). |
 | Reliability with small models | Handled: malformed and text-written tool calls, models that never call tools (reminder, then text protocol), loops, overflowing context, stale tool output (pruned), long command output (condensed). |
 | `/build` logic | Terminates by construction: task and attempt budgets, a watchdog, the same failure twice ends the attempts, scope rules, no silent bugs. 201 offline tests; CI green. |
-| `/build` results | Simple logic tasks: most models pass. Hard logic (minimax): gemma4:e4b 3/3, others about half. Compose UI: gemma4:12b passed 2/2 (hidden UI test included), others rarely. No full project (E06) has been built end to end yet. |
+| `/build` results | **E06 runs on the emulator** ([research](../research/e06-mvp-2026-12-12/README.md)). In MVP mode (`build.tests: false`) all four tasks were built in 11.7 min. The board and the AI were then fixed with argali's normal agent mode. Tests-first builds stalled on the test author for days. Benchmarks: hard logic (minimax) gemma4:e4b 3/3; Compose UI gemma4:12b 2/2. |
 | Model choice | Measured, see [research](../research/). Best on an 11 GB GPU: `gemma4:12b` as coder (passes the UI task), `gemma4:e4b` as fallback (fast, best at logic). Size does not predict results. |
 | Platforms | macOS and Linux. Windows has no sandbox yet, so shell commands are disabled there. |
 
@@ -76,22 +76,22 @@ Non-goals:
 
 ## In progress
 
-- **Done: six more candidate models** ([research](../research/candidates-2026-12-12/README.md)). gemma4:12b passed the Compose UI task in both runs, the first local model to do so. Recommended roles: gemma4:12b as coder, gemma4:e4b as fallback.
-- **UI judge hardening.**
-  - Done: the judge waits for the package manager and retries installs. A failed boot or install is reported as `HARNESS-ERROR`, not as a model failure.
-  - Done: the emulator boots once, wiped. Animations are turned off, system dialogs closed, and a clean snapshot saved. Every UI check restores that snapshot: about 6 s instead of a 2–3 min cold boot, with the same clean device.
-  - Optional: dark mode for the emulator's system UI (cosmetic).
-- **Done: A/B at temperature 0** ([research](../research/ab2-2026-12-11-temperature-0/README.md)). Pruning, pitfalls and condensed output cut prompt tokens by 16% and prompt time by 19%, with the same pass rate (4/12). Command output is still 59% of tool output: short test runs fall under the condensing threshold, so that is the next lever.
-- **Done: model cleanup on the Ollama server.** Models that failed the matrix or do not fit 11 GB were removed. Their results stay in `research/`. Kept for build work:
-  - `gemma4:e4b` and `ornith-1.5:9b`: coder and fallback;
-  - `qwen2.5-coder:14b`: critic;
-  - `qwen3:8b`: the 19-scenario baseline;
-  - `nemotron-3.5-bolt:e4b`: closest to the UI task;
-  - `gemma3:4b`: a model without tools, for testing the text protocol.
+- **E06 on the real phone.** The app works on the emulator: visible grid, Exit button, and an AI that blocks. Install it on the test phone with `adb -s <serial> install` and check it there.
+- **CLI weaknesses found while finishing E06** (fix next, each with a test):
+  - **Empty answers from thinking models in agent mode.** gemma4:12b returned empty text with thinking on. Retry once with thinking off, and default coders to thinking off as `/build` already does.
+  - **Stopping on an announced next step.** The model ended its turn with "remaining: implement the fix" or "I need to move …". Continue it, with a bound, when the answer announces work or the model's own todo list still has open items.
+  - **APK signature mismatch.** Installing over an app signed with a different debug key fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Explain it and suggest uninstalling (never do that silently on a user's device).
+- **Done: MVP mode, code-first mode and a separate test author** (`build.tests`, `build.testsFirst`, `build.models.testAuthor`), and the guards listed in [the E06 research](../research/e06-mvp-2026-12-12/README.md).
+- **Done: six more candidate models** ([research](../research/candidates-2026-12-12/README.md)). gemma4:12b passed the Compose UI task in both runs.
+- **Done: A/B at temperature 0** ([research](../research/ab2-2026-12-11-temperature-0/README.md)). Pruning, pitfalls and condensed output cut prompt tokens by 16% with the same pass rate.
+- **Done: UI judge hardening and model cleanup on the server.**
 
 ## Next, in order
 
-1. **E06 as an MVP first** (`build.tests: false`): build the app, install it on the emulator, look at it, fix what is visibly wrong, then the phone. Only then decide which tests are worth adding.
+1. **Make MVP-then-improve the default flow of `/build`.**
+   - Build with `build.tests: false`, install on an emulator, and take a screenshot.
+   - Then take improvement requests one at a time, each a small agent run checked by build plus install.
+   - Add tests only where logic matters, preferably verified ones. The minimax tests were what made the E06 AI correct.
 2. **E06 end to end with tests.** A Kotlin/Compose tic-tac-toe app, built by `/build` from the stored plan with gemma4 as coder, then installed on a real phone and checked there. Each stop so far exposed a coordination gap between test author and coder, and each was fixed in general form. Continue with `/build resume` and fix the next gap the same way.
 3. **The Compose UI task.** Reached with gemma4:12b (2/2). Next: make it reliable across models and runs. Levers:
    - file-type pitfalls, which already helped: one model went from 0/5 to 3/5 UI tests;
