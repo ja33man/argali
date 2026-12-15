@@ -403,7 +403,11 @@ describe('agent features', () => {
   it('detects answers that only announce the next step', () => {
     assert.equal(endsWithUnfinishedIntent("Found it.\n\nLet's update the total() method in the Cart class."), true);
     assert.equal(endsWithUnfinishedIntent('Давайте проверю файл cart.py.'), true);
+    assert.equal(endsWithUnfinishedIntent('remaining: implement the fix'), true);
+    assert.equal(endsWithUnfinishedIntent('I need to move LocalContext.current'), true);
+    assert.equal(endsWithUnfinishedIntent('Осталось сделать: запустить проверки'), true);
     assert.equal(endsWithUnfinishedIntent('All 12 tests pass.'), false);
+    assert.equal(endsWithUnfinishedIntent('Осталось три файла.'), false);
     assert.equal(endsWithUnfinishedIntent('Should I also update the README?'), false);
     assert.equal(endsWithUnfinishedIntent('Let me know if you want me to update the docs.'), false);
   });
@@ -418,6 +422,32 @@ describe('agent features', () => {
     assert.equal(answer, "Let's read the file.");
     assert.equal(requests.length, 3);
     assert.equal(events.filter((type) => type === 'continue').length, 2);
+  });
+
+  it('continues with open todos from this turn and leaves stale todos alone', async () => {
+    const workspace = await tempDir();
+    const todoTool = createTodoTool();
+    const tools = createToolRegistry({ workspace, extraTools: [todoTool] });
+    const getTodos = () => todoTool.todos;
+    const replies = [
+      { tool_calls: [{ function: { name: 'write_todos', arguments: { todos: [{ description: 'Run checks', status: 'pending' }] } } }] },
+      { content: 'Changes applied.' },
+      { content: 'Current progress is saved.' },
+      { content: 'Ready for review.' },
+      { content: 'The project is green.' },
+    ];
+    const agent = new OllamaAgent({
+      tools,
+      client: { async chat() { return { role: 'assistant', ...replies.shift() }; } },
+    });
+    await todoTool.handler({ todos: [{ description: 'Earlier task', status: 'pending' }] });
+
+    const events = [];
+    assert.equal(await agent.run('Make the change', { getTodos, onEvent: (event) => events.push(event.type) }), 'Ready for review.');
+    assert.equal(events.filter((type) => type === 'continue').length, 2);
+    assert.ok(agent.history.some((message) => /task list still has open items/u.test(message.content)));
+    assert.equal(await agent.run('What is the project status?', { getTodos }), 'The project is green.');
+    assert.equal(replies.length, 0);
   });
 
   it('compresses history into a summary', async () => {

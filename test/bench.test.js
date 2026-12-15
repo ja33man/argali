@@ -78,6 +78,26 @@ describe('benchmark harness', () => {
     assert.equal(result.passed, false, 'a claim of success must not pass');
   });
 
+  it('records the stale tool output removed when pruning is enabled', async () => {
+    const result = await runScenario({
+      id: 'PRUNE',
+      files: { 'input.txt': 'Old value\n'.repeat(300) },
+      turns: ['Replace the contents of input.txt.'],
+      check: ({ files }) => [[files['input.txt'] === 'New value\n', 'file replaced']],
+    }, {
+      model: 'fake',
+      numCtx: 16_384,
+      pruneStaleMinChars: 2_000,
+      makeClient: scripted([
+        { content: '', tool_calls: [{ function: { name: 'read_file', arguments: { path: 'input.txt' } } }] },
+        { content: '', tool_calls: [{ function: { name: 'write_file', arguments: { path: 'input.txt', content: 'New value\n' } } }] },
+        { content: 'Updated.' },
+      ]),
+    });
+    assert.equal(result.passed, true);
+    assert.ok(result.prunedChars > 2_000);
+  });
+
   it('flags protocol leakage', () => {
     assert.equal(detectLeak('<tool_call>{"name":"read_file"}</tool_call>'), true);
     assert.equal(detectLeak('{"name": "edit_file", "arguments": {}}'), true);

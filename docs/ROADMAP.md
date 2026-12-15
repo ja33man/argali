@@ -2,9 +2,11 @@
 
 Where argali stands, the principles that proved themselves, and what comes next. Read this before starting work, and update it when something here changes: a milestone reached, a direction dropped, a new open problem.
 
+[Ollama tuning handoff](OLLAMA_TUNING.md) records the baseline, the pending experiment, and how to resume it.
+
 ## Goal
 
-A coding agent for the terminal that stays reliable with small local models (7–14B on one consumer GPU, served by Ollama). It has two parts:
+A coding agent for the terminal that stays reliable across languages and application stacks with small local models (7–14B on one consumer GPU, served by Ollama). It has two parts:
 
 - **The interactive agent.** You ask in plain language; it reads code, proposes edits for approval, runs commands in a sandbox, and iterates.
 - **`/build` (experimental).** It turns a request into a brief, an architecture, contracts and small tasks, then builds them one by one. For each task one model writes the tests and another writes the code, under hard budgets.
@@ -19,10 +21,10 @@ Non-goals:
 
 | Area | State |
 |---|---|
-| Interactive agent | Usable. Tools, `@file`, `!shell`, slash and custom commands, plan mode, memory, checkpoints with `/restore`, MCP, headless JSON. Sandbox on macOS (Seatbelt) and Linux (bubblewrap). |
+| Interactive agent | Usable. Tools, `@file`, `!shell`, slash and custom commands, plan mode, memory, checkpoints with `/restore`, MCP, headless JSON. Sandbox on macOS (Seatbelt) and Linux (bubblewrap). Thinking defaults to off for models that advertise it. An empty answer gets one retry with thinking off. |
 | Reliability with small models | Handled: malformed and text-written tool calls, models that never call tools (reminder, then text protocol), loops, overflowing context, stale tool output (pruned), long command output (condensed). |
-| `/build` logic | Terminates by construction: task and attempt budgets, a watchdog, the same failure twice ends the attempts, scope rules, no silent bugs. 201 offline tests; CI green. |
-| `/build` results | **E06 runs on the emulator** ([research](../research/e06-mvp-2026-12-12/README.md)). In MVP mode (`build.tests: false`) all four tasks were built in 11.7 min. The board and the AI were then fixed with argali's normal agent mode. Tests-first builds stalled on the test author for days. Benchmarks: hard logic (minimax) gemma4:e4b 3/3; Compose UI gemma4:12b 2/2. |
+| `/build` logic | Bounded task and attempt budgets, a watchdog, scope rules, and early stop after a repeated failure. On macOS, the latest local offline suite passed 217 tests and skipped one Linux-only check. |
+| `/build` results | **E06 runs on the emulator and a phone** ([research](../research/e06-mvp-2026-12-12/README.md)). In MVP mode (`build.tests: false`) all four tasks were built in 11.7 min. The board and the AI were then fixed with argali's normal agent mode. Tests-first builds stalled on the test author for days. Benchmarks: hard logic (minimax) gemma4:e4b 3/3; Compose UI gemma4:12b 2/2. |
 | Model choice | Measured, see [research](../research/). Best on an 11 GB GPU: `gemma4:12b` as coder (passes the UI task), `gemma4:e4b` as fallback (fast, best at logic). Size does not predict results. |
 | Platforms | macOS and Linux. Windows has no sandbox yet, so shell commands are disabled there. |
 
@@ -76,36 +78,41 @@ Non-goals:
 
 ## In progress
 
-- **E06 on the real phone.** The app works on the emulator: visible grid, Exit button, and an AI that blocks. Install it on the test phone with `adb -s <serial> install` and check it there.
-- **CLI weaknesses found while finishing E06** (fix next, each with a test):
-  - **Empty answers from thinking models in agent mode.** gemma4:12b returned empty text with thinking on. Retry once with thinking off, and default coders to thinking off as `/build` already does.
-  - **Stopping on an announced next step.** The model ended its turn with "remaining: implement the fix" or "I need to move …". Continue it, with a bound, when the answer announces work or the model's own todo list still has open items.
-  - **APK signature mismatch.** Installing over an app signed with a different debug key fails with `INSTALL_FAILED_UPDATE_INCOMPATIBLE`. Explain it and suggest uninstalling (never do that silently on a user's device).
+- **E06 phone check complete.** The APK was installed and launched via ADB on the USB phone. The nine cells, the AI's reply and block, and restart passed.
+- **Three CLI fixes from E06 complete.** Empty answers retry with thinking off. The agent continues within its existing bound after an announced next step or while the current turn has open todos. The shell explains `INSTALL_FAILED_UPDATE_INCOMPATIBLE` and how to preserve app data.
 - **Done: MVP mode, code-first mode and a separate test author** (`build.tests`, `build.testsFirst`, `build.models.testAuthor`), and the guards listed in [the E06 research](../research/e06-mvp-2026-12-12/README.md).
 - **Done: six more candidate models** ([research](../research/candidates-2026-12-12/README.md)). gemma4:12b passed the Compose UI task in both runs.
 - **Done: A/B at temperature 0** ([research](../research/ab2-2026-12-11-temperature-0/README.md)). Pruning, pitfalls and condensed output cut prompt tokens by 16% with the same pass rate.
+- **Ollama tuning started on the fixed CLI.** The 12b passed seven of seven agent scenarios at temperatures 0 and 0.15. The e4b passed six of seven at temperature 0. [Initial tuning results](../research/ollama-autotune-2026-12-13/README.md)
+- **First context sweep complete.** The 12b passed the Python repair at 12K, 16K and 24K. The JavaScript refactor passed at 12K and 24K. It was fastest at 24K, where the sampled peak was 9,382 MiB. The E01 and E06 comparisons below retain 16K as the baseline. [Context comparison](../research/ollama-autotune-2026-12-13/README.md)
+- **E01 repeated with an explicit contract.** The 12b passed 14/14 independent checks at 16K and 13/14 at 24K. The 24K app raised a traceback on malformed storage even with green unit tests. [E01 comparison](../research/ollama-autotune-2026-12-13/README.md)
+- **E06 confirmation favored the 16K baseline.** Both windows reached 32/33 on minimax and passed the Compose unit tests. The hidden UI suite passed 5/5 at 16K and 3/5 at 24K. [E06 comparison](../research/ollama-autotune-2026-12-13/README.md)
+- **More frequent pruning had no verified benefit on E06 Compose.** Both 16K runs passed all checks. The aggressive arm was slower and required more model calls. [Pruning comparison](../research/ollama-autotune-2026-12-13/README.md)
+- **Hybrid Qwen tested.** The installed `qwen4:35b-a3b-q4_K_M` tag reported a 56.4B artifact and ran at 60% CPU / 40% GPU. It passed the Python repair and exceeded the budget on the multi-file refactor despite generating up to 15.87 tokens/s on completed requests. Prompt processing used 83% of the final refactor run. [Qwen comparison](../research/ollama-autotune-2026-12-13/README.md)
+- **Flash Attention and KV precision measured on Ollama 0.40.22.** On the current Gemma digest at 16K, Vulkan could not load with Flash Attention off. With Flash Attention on, q8_0 saved 408 MiB of peak VRAM compared with f16. Both profiles passed the Python repair with nearly identical times. [Runtime comparison](../research/ollama-autotune-2026-12-13/README.md)
 - **Done: UI judge hardening and model cleanup on the server.**
 
 ## Next, in order
 
-1. **Make MVP-then-improve the default flow of `/build`.**
-   - Build with `build.tests: false`, install on an emulator, and take a screenshot.
-   - Then take improvement requests one at a time, each a small agent run checked by build plus install.
-   - Add tests only where logic matters, preferably verified ones. The minimax tests were what made the E06 AI correct.
-2. **E06 end to end with tests.** A Kotlin/Compose tic-tac-toe app, built by `/build` from the stored plan with gemma4 as coder, then installed on a real phone and checked there. Each stop so far exposed a coordination gap between test author and coder, and each was fixed in general form. Continue with `/build resume` and fix the next gap the same way.
-3. **The Compose UI task.** Reached with gemma4:12b (2/2). Next: make it reliable across models and runs. Levers:
+1. **Check q8_0 quality on real projects.** Compare `f16` and `q8_0` with Flash Attention on in isolated Ollama instances. Use the E01 independent evaluator and E06 T3/T4 with the current Gemma digest at 16K. Then compare a smaller coder prompt and temperature 0 versus 0.2 independently. [Experiment steps](OLLAMA_TUNING.md)
+2. **Validate MVP-then-improve from a fresh `/build` request, then make it the default.**
+   - Have argali plan and build with `build.tests: false` in an empty workspace. Install and launch on a dedicated emulator and capture the result.
+   - Submit one bounded improvement and verify it with independent behavior checks and a new build and launch. Add verified tests where logic matters.
+   - Keep tests-first selectable and verify that previously stored builds resume correctly.
+3. **Exercise the E06 tests-first path.** Resume the stored plan with Gemma as coder, verify the full suite and install on an explicitly selected device. Record any new coordination failure with its role and budget.
+4. **The Compose UI task.** Reached with gemma4:12b (2/2). Next: make it reliable across models and runs. Levers:
    - file-type pitfalls, which already helped: one model went from 0/5 to 3/5 UI tests;
    - clean context;
    - possibly a screen-specific contract example.
-4. **Contract-level dark mode for E06 (open question).** If the app should follow the phone's dark theme, it must be a contract requirement (`isSystemInDarkTheme()` with `darkColorScheme()`), checked like any other, not a harness tweak.
-5. **A second stack.** Build a small Python project (for example a CLI with persistent storage) with `/build`, to show the logic is not fitted to Kotlin. Add its fixture to `bench/build-matrix`.
-6. **Learned pitfalls across builds.** Recurring compile errors are already collected within a build (`.argali/build/gotchas.json`). Promote ones that recur across builds into the template's `GOTCHAS.md`, with review.
-7. **Repeat the model matrix** after items 1–5, with the same fixture and harness, so the research shows the change over time.
+5. **Contract-level dark mode for E06 (open question).** If the app should follow the phone's dark theme, it must be a contract requirement (`isSystemInDarkTheme()` with `darkColorScheme()`), checked like any other, not a harness tweak.
+6. **Check another stack.** Reuse the archived E01 Python task manager and its independent evaluator. Add a held-out project in another language to verify the tuned configuration.
+7. **Learned pitfalls across builds.** Recurring compile errors are already collected within a build (`.argali/build/gotchas.json`). Promote ones that recur across builds into the template's `GOTCHAS.md`, with review.
+8. **Repeat the model matrix** after the workflow changes, with the same E06 fixture and harness, so the research shows the change over time.
 
 ## Open problems and ideas (not scheduled)
 
 - **Separate budgets for test author and coder.** In E06, T2 the test author's broken tests used 5 of the task's 12 model runs, which left the coder 4. Options: a sub-budget per role (stop with "tests could not be written" when the author's runs are used up), or not charging deterministic routing. Decide with data from more builds.
-- **Pruning every step for models without a prompt cache.** gemma4:12b spent 77% of an attempt processing prompts (about 540 tokens/s; the server does not seem to cache its prompt). For such models every step reprocesses the whole prompt anyway, so pruning costs nothing extra and should run on every step. `--setup` already measures prompt caching.
+- **Pruning and prompt-cache reuse.** gemma4:12b spent 77% of an E06 attempt processing prompts. A later `--setup` probe detected reuse of a fixed prefix, and the context sweep found fewer compactions at 24K. Measure cache reuse in real tool sessions before changing the pruning threshold.
 
 - **Tools for MCP-heavy setups.** Today the 8 built-in tools take about 1,100 tokens. With many MCP tools, load short descriptions first and full schemas on demand.
 - **Programmable permissions.** Policies over commands, for example: deny network egress from scripts unless the task is a deploy; inspect a script's contents before running it.

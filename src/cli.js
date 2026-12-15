@@ -432,6 +432,7 @@ export async function main(args = process.argv.slice(2)) {
     }
     app.modelInfo = info;
     client.model = tag;
+    client.think = options.think ?? (info?.capabilities?.includes('thinking') ? false : undefined);
     app.toolMode = info?.capabilities && !info.capabilities.includes('tools') ? 'text' : 'native';
     let numCtx = options.numCtx;
     if (info?.contextLength && numCtx > info.contextLength) {
@@ -732,6 +733,7 @@ export async function main(args = process.argv.slice(2)) {
       const answer = await agent.run(prompt, {
         signal: controller.signal,
         images: images.length ? images : undefined,
+        getTodos: () => todoTool.todos,
         onText(text) {
           spinner.stop();
           streamedText = true;

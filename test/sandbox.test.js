@@ -116,6 +116,29 @@ describe('sandbox detection', () => {
 });
 
 describe('command completion', () => {
+  it('explains APK signature mismatches while preserving the install failure', async (t) => {
+    const sandbox = await detectSandbox();
+    if (!sandbox.available) {
+      t.skip(`no sandbox here: ${sandbox.reason}`);
+      return;
+    }
+    const workspace = await mkdtemp(path.join(os.tmpdir(), 'sandbox-test-'));
+    try {
+      const result = await runSandboxedCommand(
+        'echo "adb: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]" >&2; exit 1',
+        workspace,
+        { timeoutMs: 10_000 },
+      );
+      assert.equal(result.exitCode, 1);
+      assert.match(result.output, /INSTALL_FAILED_UPDATE_INCOMPATIBLE/u);
+      assert.match(result.output, /different signatures/u);
+      assert.match(result.output, /original key to keep app data/u);
+      assert.match(result.output, /Uninstalling deletes its local data/u);
+    } finally {
+      await rm(workspace, { recursive: true, force: true });
+    }
+  });
+
   it('returns soon after the command exits even if a detached daemon keeps the output open', async (t) => {
     const sandbox = await detectSandbox();
     if (!sandbox.available) {

@@ -83,6 +83,8 @@ Options:
 
 - `--headless` hides the emulator window.
 - `--out DIR` sets the output folder; the default is `bench-runs/build-matrix-<time>/`.
+- `--sandbox-home DIR` lets comparisons with separate output folders share the same local Gradle cache. Run those comparisons sequentially.
+- `--prune-stale-min-chars N` sets the minimum savings before stale tool results are removed. The default uses the agent's build-mode threshold. Use a new output folder when changing it, temperature, or context size.
 
 The output folder contains:
 

@@ -10,6 +10,8 @@ The repository is public. Never commit private hosts, IPs, user names or home pa
 
 **Read [docs/ROADMAP.md](docs/ROADMAP.md) first:** the current state, the principles that proved themselves, the work in progress and what comes next. Keep it up to date.
 
+For Ollama tuning, resume from the next unchecked experiment in [docs/OLLAMA_TUNING.md](docs/OLLAMA_TUNING.md) and record the result in `research/`.
+
 ## Commands
 
 ```sh
