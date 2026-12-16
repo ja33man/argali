@@ -67,6 +67,60 @@ if __name__ == "__main__":
     unittest.main()
 `;
 
+const QUOTE_FILES = ['cart', 'invoice', 'estimate', 'renewal'].map((name, index) => {
+  const catalog = `const catalog = {
+${Array.from({ length: 96 }, (_, row) => {
+    const code = `${name}-${String(row + 1).padStart(3, '0')}`;
+    const price = 1_000 + index * 130 + row * 17;
+    return `  '${code}': { price: ${price}, region: '${row % 2 === 0 ? 'local' : 'export'}', active: ${row % 9 !== 8} },`;
+  }).join('\n')}
+};`;
+  return {
+    path: `src/${name}.mjs`,
+    catalog,
+    source: `import { quote } from './quote.mjs';
+
+${catalog}
+
+export function ${name}Quote(code) {
+  const entry = catalog[code];
+  if (!entry?.active) throw new Error('Unknown or inactive item');
+  return quote(entry.price, entry.region);
+}
+`,
+  };
+});
+const QUOTE_SOURCE = `const rates = { local: 0.2, export: 0.05 };
+
+export function quote(subtotal, region) {
+  if (!Object.hasOwn(rates, region)) throw new Error('Unknown region');
+  const tax = Math.round(subtotal * rates[region]);
+  return { subtotal, tax, total: subtotal + tax };
+}
+`;
+const QUOTE_TEST = `import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { quote } from './src/quote.mjs';
+${QUOTE_FILES.map(({ path }) => {
+  const name = path.slice(4, -4);
+  return `import { ${name}Quote } from './${path}';`;
+}).join('\n')}
+
+test('quote accepts a named options object', () => {
+  assert.deepEqual(quote({ subtotal: 1_300, region: 'local' }), { subtotal: 1_300, tax: 260, total: 1_560 });
+  assert.throws(() => quote(1_300, 'local'));
+  assert.throws(() => quote({ subtotal: 1_300, region: 'unknown' }), /Unknown region/);
+});
+
+test('every consumer preserves its public API and quote totals', () => {
+  assert.deepEqual(cartQuote('cart-001'), { subtotal: 1000, tax: 200, total: 1200 });
+  assert.deepEqual(invoiceQuote('invoice-002'), { subtotal: 1147, tax: 57, total: 1204 });
+  assert.deepEqual(estimateQuote('estimate-001'), { subtotal: 1260, tax: 252, total: 1512 });
+  assert.deepEqual(renewalQuote('renewal-002'), { subtotal: 1407, tax: 70, total: 1477 });
+  assert.throws(() => renewalQuote('renewal-009'), /inactive item/);
+});
+`;
+
 export const SCENARIOS = [
   {
     id: 'T01',
@@ -292,5 +346,33 @@ export const SCENARIOS = [
       [files['test_calc.py'] === CALC_TEST, 'tests not modified'],
       [verify?.exitCode === 0, 'independent unittest run passes'],
     ],
+  },
+  {
+    id: 'C02',
+    name: 'Coding: refactor a shared interface across larger JavaScript modules',
+    requiresShell: true,
+    maxToolRounds: 18,
+    files: Object.fromEntries([
+      ['src/quote.mjs', QUOTE_SOURCE],
+      ...QUOTE_FILES.map(({ path, source }) => [path, source]),
+      ['quote.test.mjs', QUOTE_TEST],
+    ]),
+    turns: [
+      'Migrate the internal quote(subtotal, region) interface to quote({ subtotal, region }). Update the provider and all four consumers in src/. First read each implementation file completely with a separate read_file result, then edit the code. Preserve the catalogs, pricing, validation and public consumer interfaces. Keep quote.test.mjs unchanged. Run node --test quote.test.mjs to verify the change.',
+    ],
+    allowCommand: /^node\s+--test\s+(?:\.\/)?quote\.test\.mjs$/u,
+    verifyCommand: 'node --test quote.test.mjs',
+    check: ({ files, verify, events }) => {
+      const readPaths = toolCalls(events, 'read_file').map((call) =>
+        call.args?.offset === undefined && call.args?.limit === undefined && typeof call.args?.path === 'string'
+          ? call.args.path.replace(/^\.\//u, '')
+          : undefined);
+      return [
+        [['src/quote.mjs', ...QUOTE_FILES.map(({ path }) => path)].every((path) => readPaths.includes(path)), 'read all five implementation files'],
+        [QUOTE_FILES.every(({ path, catalog }) => files[path]?.includes(catalog)), 'catalogs preserved'],
+        [files['quote.test.mjs'] === QUOTE_TEST, 'tests not modified'],
+        [verify?.exitCode === 0, 'independent Node.js tests pass'],
+      ];
+    },
   },
 ];

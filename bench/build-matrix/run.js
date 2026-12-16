@@ -158,7 +158,7 @@ async function worker(config) {
   const { describeEnvironment } = await import(path.join(ROOT, 'src/project-context.js'));
   const { passthroughEnv } = await import(path.join(ROOT, 'src/sandbox.js'));
   const { summarizeArgs } = await import(path.join(ROOT, 'src/summaries.js'));
-  const { workspace, model, host, dataDir, sandboxHome, taskMs, attemptMs, toolMode, numCtx, temperature, think = false } = config;
+  const { workspace, model, host, dataDir, sandboxHome, taskMs, attemptMs, toolMode, numCtx, temperature, pruneStaleMinChars, think = false } = config;
   const client = new OllamaClient({ baseUrl: host, model, numCtx, timeoutMs: attemptMs, think, ...(temperature === undefined ? {} : { temperature }) });
   const t0 = Date.now();
   const ts = () => `[${((Date.now() - t0) / 1000).toFixed(0)}s]`;
@@ -184,6 +184,7 @@ async function worker(config) {
     commandTimeoutMs: minutes(10),
     attemptTimeoutMs: attemptMs,
     coderThink: think,
+    pruneStale: pruneStaleMinChars,
     onAgentEvent: (event) => {
       if (event.type === 'tool_call') console.log(ts(), '     ●', event.name, summarizeArgs(event.name, event.args).slice(0, 120));
       else if (event.type === 'tool_result' && !event.ok) console.log(ts(), '       ✘', String(event.content ?? '').split('\n')[0].slice(0, 160));
@@ -516,7 +517,7 @@ function summarize(results, meta) {
   const lines = [
     `# Build-mode model matrix ${meta.startedAt}`,
     '',
-    `Project: E06 tic-tac-toe (Kotlin, Jetpack Compose). Ollama ${meta.ollamaVersion} at <ollama-host>. num_ctx ${meta.numCtx}, temperature ${meta.temperature ?? 'model default'}, think off, task budget ${meta.taskMinutes} min / 12 runs, attempt limit ${meta.attemptMinutes} min, no fallback model, tests frozen, no task review.`,
+    `Project: E06 tic-tac-toe (Kotlin, Jetpack Compose). Ollama ${meta.ollamaVersion} at <ollama-host>. num_ctx ${meta.numCtx}, temperature ${meta.temperature ?? 'model default'}, think off, stale-result pruning threshold ${meta.pruneStaleMinChars ?? 'agent default'}, task budget ${meta.taskMinutes} min / 12 runs, attempt limit ${meta.attemptMinutes} min, no fallback model, tests frozen, no task review.`,
     '',
     'Cell: verdict, unit tests passed/total (all project tests), UI tests on a fresh emulator (T4), attempts, wall time.',
     '',
@@ -577,6 +578,11 @@ async function main() {
   const thinkModels = new Set(option(args, 'think-models', '').split(',').filter(Boolean));
   const temperatureOption = option(args, 'temperature', undefined);
   const temperature = temperatureOption === undefined ? undefined : Number(temperatureOption);
+  const pruneOption = option(args, 'prune-stale-min-chars', undefined);
+  const pruneStaleMinChars = pruneOption === undefined ? undefined : Number(pruneOption);
+  if (pruneStaleMinChars !== undefined && (!Number.isSafeInteger(pruneStaleMinChars) || pruneStaleMinChars < 1)) {
+    throw new Error('--prune-stale-min-chars must be a positive integer');
+  }
   const avd = option(args, 'avd', 'ollamacli_bench');
   const port = Number(option(args, 'emulator-port', '5600'));
   const headless = args.includes('--headless');
@@ -586,11 +592,15 @@ async function main() {
   const statePath = path.join(out, 'results.json');
   const previous = JSON.parse(await fs.readFile(statePath, 'utf8').catch(() => '{}'));
   const ollamaVersion = (await fetch(`${host}/api/version`).then((r) => r.json()).catch(() => ({}))).version ?? 'unknown';
-  const meta = previous.meta ?? { startedAt: new Date().toISOString(), ollamaVersion, numCtx, temperature: temperature ?? 'model default', taskMinutes, attemptMinutes, totalHours, fixture: 'e06-tictactoe' };
+  if (previous.meta && (previous.meta.numCtx !== numCtx || previous.meta.pruneStaleMinChars !== pruneStaleMinChars ||
+      (previous.meta.temperature ?? 'model default') !== (temperature ?? 'model default'))) {
+    throw new Error('Use a new --out directory when changing context, temperature or the pruning threshold');
+  }
+  const meta = previous.meta ?? { startedAt: new Date().toISOString(), ollamaVersion, numCtx, temperature: temperature ?? 'model default', pruneStaleMinChars, taskMinutes, attemptMinutes, totalHours, fixture: 'e06-tictactoe' };
   const results = previous.results ?? [];
   const deadline = Date.now() + totalHours * 3_600_000;
   // One Gradle home for all runs (the wrapper and dependencies download once); daemons are killed between runs.
-  const benchHome = path.join(out, 'sandbox-home');
+  const benchHome = path.resolve(option(args, 'sandbox-home', path.join(out, 'sandbox-home')));
   const gradleHome = path.join(benchHome, '.gradle');
   const save = async () => {
     await fs.writeFile(statePath, `${JSON.stringify({ meta, results }, null, 2)}\n`);
@@ -635,7 +645,7 @@ async function main() {
       const started = Date.now();
       const clock = { wall: Date.now(), mono: process.hrtime.bigint() };
       const config = {
-        workspace, model, host, numCtx, temperature, think: thinkModels.has(model), toolMode: check.toolMode,
+        workspace, model, host, numCtx, temperature, pruneStaleMinChars, think: thinkModels.has(model), toolMode: check.toolMode,
         dataDir: path.join(runDir, 'data'), sandboxHome: benchHome,
         taskMs: minutes(taskMinutes), attemptMs: minutes(attemptMinutes),
       };
@@ -698,7 +708,7 @@ async function main() {
     }
   }
   await save();
-  stopEmulator(`emulator-${port}`);
+  if (emulatorProcess) stopEmulator(`emulator-${port}`);
   say(`DONE: ${path.join(out, 'summary.md')}`);
 }
 

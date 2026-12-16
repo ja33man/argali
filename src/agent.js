@@ -74,11 +74,20 @@ const MAX_AUTO_CONTINUATIONS = 2;
 // context window, so a model stuck in a repetition loop never stops.
 const DEFAULT_MAX_OUTPUT_TOKENS = 8_192;
 const MAX_TRUNCATION_NOTICES = 2;
-const INTENT_VERBS = '(inspect|check|read|look|open|examine|review|update|fix|modify|change|edit|create|write|add|implement|apply|run|execute|test|verify|search|find|install|refactor|rewrite|replace|remove|delete|proceed|start|continue)';
+const INTENT_VERBS = '(inspect|check|read|look|open|examine|review|update|fix|modify|change|edit|create|write|add|implement|apply|run|execute|test|verify|search|find|install|refactor|rewrite|replace|move|remove|delete|proceed|start|continue)';
 const UNFINISHED_INTENT = [
   new RegExp(`\\b(let'?s|let me|i will|i'll|i am going to|i'm going to|i need to|next,? i|now,? i|now let'?s|first,? i)\\b[^.!?\\n]{0,80}\\b${INTENT_VERBS}`, 'iu'),
-  /(давайте|сейчас я|теперь я|далее я|я (сейчас )?(проверю|исправлю|обновлю|посмотрю|запущу|открою|прочитаю|изменю|добавлю|создам))/iu,
+  new RegExp(`^\\s*(?:[-*]\\s+)?(?:\\*\\*)?(?:remaining|left to do|still to do)\\s*:\\s*(?:\\*\\*)?\\s*(?:to\\s+)?${INTENT_VERBS}\\b`, 'imu'),
+  /(давайте|сейчас я|теперь я|далее я|я (сейчас )?(проверю|исправлю|обновлю|посмотрю|запущу|открою|прочитаю|изменю|добавлю|создам)|(?:^|\n)\s*(?:[-*]\s+)?осталось\s+(сделать|исправить|проверить|переместить|реализовать|запустить)(?:\s|:|$))/iu,
 ];
+
+function answerTail(answer) {
+  return answer.trim().split(/\n\s*\n/u).at(-1).slice(-400);
+}
+
+function waitsForUser(tail) {
+  return /\?\s*$/u.test(tail) || /(would you like|do you want|should i|let me know|feel free|if you want|if you'd like|хотите|нужно ли|дайте знать|если нужно)/iu.test(tail);
+}
 
 /**
  * Small models often end a turn by announcing the next step ("Let's update
@@ -87,11 +96,8 @@ const UNFINISHED_INTENT = [
  * agent CLIs). Questions to the user are never treated as unfinished.
  */
 export function endsWithUnfinishedIntent(answer) {
-  const text = answer.trim();
-  if (!text || text.endsWith('?')) return false;
-  const tail = text.split(/\n\s*\n/u).at(-1).slice(-400);
-  if (/\?\s*$/u.test(tail) || /(would you like|do you want|should i|let me know|feel free|if you want|if you'd like|хотите|нужно ли|дайте знать|если нужно)/iu.test(tail)) return false;
-  return UNFINISHED_INTENT.some((pattern) => pattern.test(tail));
+  const tail = answerTail(answer);
+  return !waitsForUser(tail) && UNFINISHED_INTENT.some((pattern) => pattern.test(tail));
 }
 
 const MAX_FEEDBACK_CALLS = 2;
@@ -296,7 +302,7 @@ export class OllamaAgent {
     this.history = messages.filter((message) => message?.role !== 'system');
   }
 
-  async run(prompt, { signal, onText, onThinking, onEvent, images } = {}) {
+  async run(prompt, { signal, onText, onThinking, onEvent, images, getTodos } = {}) {
     if (typeof prompt !== 'string' || prompt.trim().length === 0) {
       throw new Error('Prompt must not be empty');
     }
@@ -305,9 +311,11 @@ export class OllamaAgent {
     if (Array.isArray(images) && images.length) userMessage.images = images;
     const messages = [this._systemMessage(), ...this.history, userMessage];
     const runStart = messages.length - 1;
+    const previousTodos = getTodos?.();
     let toolRounds = 0;
     let feedbackCalls = 0;
     let emptyResponseRetries = 0;
+    let think;
     let formatCorrections = 0;
     let continuations = 0;
     let truncations = 0;
@@ -336,16 +344,19 @@ export class OllamaAgent {
             filter,
             onThinking,
             onEvent,
+            think,
             tools: this.toolMode === 'native' && this.toolSchemas.length ? this.toolSchemas : undefined,
           });
         } catch (error) {
+          const empty = error instanceof Error && error.message === 'Ollama returned an empty final response';
           if (
             !signal?.aborted &&
             error instanceof Error &&
-            (error.message === 'Ollama returned an empty final response' || error.name === 'StreamStalledError') &&
+            (empty || error.name === 'StreamStalledError') &&
             emptyResponseRetries < MAX_EMPTY_RESPONSE_RETRIES
           ) {
             emptyResponseRetries += 1;
+            if (empty) think = false;
             onEvent?.({ type: 'retry', reason: 'empty response' });
             continue;
           }
@@ -380,6 +391,7 @@ export class OllamaAgent {
             filter.discard();
             if (emptyResponseRetries < MAX_EMPTY_RESPONSE_RETRIES) {
               emptyResponseRetries += 1;
+              think = false;
               onEvent?.({ type: 'retry', reason: 'empty answer' });
               continue;
             }
@@ -413,18 +425,22 @@ export class OllamaAgent {
             if (filter.received) filter.flush();
             else onText?.(answer);
             messages.push({ role: 'assistant', content: answer });
+            const todos = getTodos?.();
+            const openTodos = todos !== previousTodos && todos?.some(({ status }) => status === 'pending' || status === 'in_progress');
             if (
               this.toolSchemas.length > 0 &&
               continuations < MAX_AUTO_CONTINUATIONS &&
               toolRounds < this.maxToolRounds &&
-              endsWithUnfinishedIntent(answer)
+              (endsWithUnfinishedIntent(answer) || (openTodos && denials === 0 && !waitsForUser(answerTail(answer))))
             ) {
               continuations += 1;
               onText?.('\n\n');
               onEvent?.({ type: 'continue', attempt: continuations });
               messages.push({
                 role: 'user',
-                content: '[Runtime notice] You described a next step but did not do it. Carry it out now by calling the appropriate tool. If the task is actually complete, give your final answer.',
+                content: openTodos
+                  ? '[Runtime notice] Your task list still has open items. Continue the requested work with the appropriate tool. If the work is complete, update the task list before giving your final answer.'
+                  : '[Runtime notice] You described a next step but did not do it. Carry it out now by calling the appropriate tool. If the task is actually complete, give your final answer.',
               });
               continue;
             }
@@ -616,10 +632,11 @@ export class OllamaAgent {
     };
   }
 
-  async _chat(messages, { signal, filter, onThinking, tools, onEvent }) {
+  async _chat(messages, { signal, filter, onThinking, tools, onEvent, think }) {
     return this.client.chat({
       messages,
       ...(tools ? { tools } : {}),
+      ...(think === undefined ? {} : { think }),
       signal,
       numPredict: this.maxOutputTokens,
       onWait: (reason) => onEvent?.({ type: 'retry', reason }),

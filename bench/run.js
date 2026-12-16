@@ -27,6 +27,8 @@ function parseArgs(argv) {
     numCtx: 16_384,
     timeoutMs: 300_000,
     think: undefined,
+    temperature: undefined,
+    pruneStaleMinChars: undefined,
     output: path.join(ROOT, 'bench-runs'),
   };
   for (let index = 0; index < argv.length; index += 1) {
@@ -58,6 +60,23 @@ function parseArgs(argv) {
       case '--think': {
         const raw = take();
         options.think = raw === 'on' ? true : raw === 'off' ? false : raw;
+        break;
+      }
+      case '--temperature': {
+        const raw = take();
+        const temperature = Number(raw);
+        if (!raw.trim() || !Number.isFinite(temperature) || temperature < 0 || temperature > 2) {
+          throw new Error('--temperature must be between 0 and 2');
+        }
+        options.temperature = temperature;
+        break;
+      }
+      case '--prune-stale-min-chars': {
+        const minChars = Number(take());
+        if (!Number.isSafeInteger(minChars) || minChars < 1) {
+          throw new Error('--prune-stale-min-chars must be a positive integer');
+        }
+        options.pruneStaleMinChars = minChars;
         break;
       }
       case '--base-url':
@@ -104,7 +123,7 @@ async function snapshotFiles(root, directory = root, result = {}) {
  * Runs one scenario once. `makeClient` is injectable so the harness itself
  * can be tested with scripted clients.
  */
-export async function runScenario(scenario, { makeClient, model, numCtx, shellAvailable = true, commandExecutor }) {
+export async function runScenario(scenario, { makeClient, model, numCtx, shellAvailable = true, commandExecutor, signal, pruneStaleMinChars, toolMode = 'native' }) {
   const workspace = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), `bench-${scenario.id}-`)));
   await writeFiles(workspace, scenario.files);
   const events = [];
@@ -140,6 +159,8 @@ export async function runScenario(scenario, { makeClient, model, numCtx, shellAv
     tools,
     toolSchemas,
     contextWindow,
+    toolMode,
+    pruneStale: pruneStaleMinChars,
     maxToolRounds: scenario.maxToolRounds ?? 25,
     systemPrompt: buildSystemPrompt({
       environment: await describeEnvironment(workspace, { shellAvailable }),
@@ -151,12 +172,13 @@ export async function runScenario(scenario, { makeClient, model, numCtx, shellAv
   let answer = '';
   let error;
   const controller = new AbortController();
+  const runSignal = signal ? AbortSignal.any([controller.signal, signal]) : controller.signal;
   const started = Date.now();
   for (const turn of scenario.turns) {
     const turnStart = Date.now();
     try {
       answer = await agent.run(turn, {
-        signal: controller.signal,
+        signal: runSignal,
         onEvent(event) {
           events.push({ ...event, turn: turnResults.length });
           if (scenario.cancelOnFirstToolCall && event.type === 'tool_call' && !controller.signal.aborted) {
@@ -220,11 +242,14 @@ export async function runScenario(scenario, { makeClient, model, numCtx, shellAv
     toolErrors: toolErrors.length,
     leaked,
     compactions: events.filter((event) => event.type === 'compacted').length,
+    prunedChars: events.reduce((sum, event) => sum + (event.type === 'prune' ? event.chars : 0), 0),
     loopWarnings: events.filter((event) => event.type === 'loop_warning').length,
     formatCorrections: events.filter((event) => event.type === 'format_correction').length,
     contextOverflows: events.filter((event) => event.type === 'context_overflow').length,
     promptTokens: stats.reduce((sum, item) => sum + (item.promptTokens ?? 0), 0),
+    promptEvalMs: stats.reduce((sum, item) => sum + (item.promptEvalDurationMs ?? 0), 0),
     outputTokens: stats.reduce((sum, item) => sum + (item.outputTokens ?? 0), 0),
+    outputEvalMs: stats.reduce((sum, item) => sum + (item.evalDurationMs ?? 0), 0),
     maxPromptTokens: stats.reduce((max, item) => Math.max(max, item.promptTokens ?? 0), 0),
     loadMs: stats.reduce((sum, item) => sum + (item.loadDurationMs ?? 0), 0),
     approvals,
@@ -289,6 +314,8 @@ export function summarize(results, models, scenarios) {
   metric('Context overflows', (rs) => rs.reduce((s, r) => s + (r.contextOverflows ?? 0), 0));
   metric('Avg scenario time (s)', (rs) => (rs.length ? (rs.reduce((s, r) => s + r.durationMs, 0) / rs.length / 1000).toFixed(1) : '-'));
   metric('Prompt tokens (total)', (rs) => rs.reduce((s, r) => s + r.promptTokens, 0));
+  metric('Prompt evaluation (s)', (rs) => (rs.reduce((s, r) => s + (r.promptEvalMs ?? 0), 0) / 1000).toFixed(1));
+  metric('Stale tool output pruned (chars)', (rs) => rs.reduce((s, r) => s + (r.prunedChars ?? 0), 0));
   metric('Output tokens (total)', (rs) => rs.reduce((s, r) => s + r.outputTokens, 0));
   metric('Max prompt tokens', (rs) => rs.reduce((m, r) => Math.max(m, r.maxPromptTokens), 0));
   return lines.join('\n');
@@ -297,7 +324,7 @@ export function summarize(results, models, scenarios) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help || options.models.length === 0) {
-    process.stdout.write(`Usage: node bench/run.js --models TAG[,TAG] [--scenarios T01,C01] [--repeat N] [--num-ctx N] [--think on|off] [--output DIR]\n\nScenarios:\n${SCENARIOS.map((s) => `  ${s.id}  ${s.name}`).join('\n')}\n`);
+    process.stdout.write(`Usage: node bench/run.js --models TAG[,TAG] [--scenarios T01,C01] [--repeat N] [--num-ctx N] [--think on|off] [--temperature N] [--prune-stale-min-chars N] [--output DIR]\n\nScenarios:\n${SCENARIOS.map((s) => `  ${s.id}  ${s.name}`).join('\n')}\n`);
     return;
   }
   const sandbox = await detectSandbox();
@@ -323,7 +350,15 @@ async function main() {
   await fs.mkdir(outputDir, { recursive: true });
 
   const makeClient = ({ model, numCtx }) =>
-    new OllamaClient({ baseUrl: options.baseUrl, model, numCtx, timeoutMs: options.timeoutMs, think: options.think, keepAlive: '10m' });
+    new OllamaClient({
+      baseUrl: options.baseUrl,
+      model,
+      numCtx,
+      timeoutMs: options.timeoutMs,
+      think: options.think,
+      temperature: options.temperature,
+      keepAlive: '10m',
+    });
 
   const results = [];
   const metadata = {};
@@ -332,7 +367,9 @@ async function main() {
     for (const scenario of scenarios) {
       for (let attempt = 1; attempt <= options.repeat; attempt += 1) {
         process.stdout.write(`${model}  ${scenario.id} #${attempt} ${scenario.name} ... `);
-        const result = await runScenario(scenario, { makeClient, model, numCtx: options.numCtx, shellAvailable });
+        const result = await runScenario(scenario, {
+          makeClient, model, numCtx: options.numCtx, shellAvailable, pruneStaleMinChars: options.pruneStaleMinChars,
+        });
         result.attempt = attempt;
         results.push(result);
         const failed = result.checks.filter((c) => !c.ok).map((c) => c.label);
@@ -348,7 +385,7 @@ async function main() {
     runtimeVersion: pkg.version,
     ollamaVersion,
     baseUrl: options.baseUrl,
-    config: { numCtx: options.numCtx, repeat: options.repeat, think: options.think, timeoutMs: options.timeoutMs },
+    config: { numCtx: options.numCtx, repeat: options.repeat, think: options.think, temperature: options.temperature, pruneStaleMinChars: options.pruneStaleMinChars, timeoutMs: options.timeoutMs },
     platform: `${os.platform()} ${os.release()}`,
     sandbox: sandbox.available ? sandbox.kind : `unavailable: ${sandbox.reason}`,
     skippedScenarios: skipped,
@@ -357,7 +394,7 @@ async function main() {
   };
   await fs.writeFile(path.join(outputDir, 'results.json'), JSON.stringify(report, null, 2));
   const table = summarize(results, options.models, scenarios);
-  const header = `# Benchmark ${runId}\n\nOllama ${ollamaVersion ?? '?'} at ${options.baseUrl}; runtime ${pkg.version}; num_ctx ${options.numCtx}; repeat ${options.repeat}; think ${options.think ?? 'model default'}.\n${skipped.length ? `Skipped (shell sandbox unavailable): ${skipped.join(', ')}\n` : ''}\nModels: ${options.models.map((m) => `${m} (${metadata[m].parameterSize ?? '?'} ${metadata[m].quantization ?? ''}, ${String(metadata[m].digest ?? '').slice(0, 12)})`).join('; ')}\n\nT11 (malformed JSON) and T12 (protocol leakage) are covered by deterministic unit tests; leakage is also checked in every live scenario.\n\n`;
+  const header = `# Benchmark ${runId}\n\nOllama ${ollamaVersion ?? '?'} at ${options.baseUrl}; runtime ${pkg.version}; num_ctx ${options.numCtx}; repeat ${options.repeat}; think ${options.think ?? 'model default'}; temperature ${options.temperature ?? 'model default'}; stale-result pruning threshold ${options.pruneStaleMinChars ?? 'off'}.\n${skipped.length ? `Skipped (shell sandbox unavailable): ${skipped.join(', ')}\n` : ''}\nModels: ${options.models.map((m) => `${m} (${metadata[m].parameterSize ?? '?'} ${metadata[m].quantization ?? ''}, ${String(metadata[m].digest ?? '').slice(0, 12)})`).join('; ')}\n\nT11 (malformed JSON) and T12 (protocol leakage) are covered by deterministic unit tests; leakage is also checked in every live scenario.\n\n`;
   await fs.writeFile(path.join(outputDir, 'summary.md'), `${header}${table}\n`);
   process.stdout.write(`\n${table}\n\nSaved ${path.relative(process.cwd(), outputDir)}/{results.json,summary.md}\n`);
 }

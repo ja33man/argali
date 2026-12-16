@@ -272,7 +272,8 @@ export function createSlashCommands(app) {
         if (!app.modelInfo?.capabilities?.includes('thinking') && THINK_VALUES.get(argument) !== false) {
           ui.warn(`${app.client.model} does not report thinking support; Ollama may reject this.`);
         }
-        app.client.think = THINK_VALUES.get(argument);
+        app.options.think = THINK_VALUES.get(argument);
+        app.client.think = app.options.think;
         print(`Thinking: ${String(app.client.think)}`);
       },
     },

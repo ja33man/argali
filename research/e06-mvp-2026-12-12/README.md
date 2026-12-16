@@ -16,6 +16,10 @@ On the right is the app after one improvement round with argali's normal agent m
 
 The source is in [app-source/](app-source/), and the build report is in [build-report.md](build-report.md).
 
+## USB phone check
+
+The archived build's APK was installed with a direct ADB command on the selected USB phone and launched successfully. The install succeeded as an update. An ADB-driven check found nine empty clickable cells and the “Your turn” status. After X at cell 0, the CPU took cell 4. After X at cell 1, the CPU blocked at cell 2. Restart cleared all nine cells and restored “Your turn.”
+
 ## What happened
 
 ### 1. Tests first: about a week, no app

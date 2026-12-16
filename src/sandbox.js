@@ -302,13 +302,17 @@ export async function runSandboxedCommand(command, workspace, { timeoutMs, signa
       : buildBwrapArgs({ workspace: root, home, tmp, command, realHome: os.homedir(), network });
 
   try {
-    return await runProcess(sandbox.executable, args, {
+    const result = await runProcess(sandbox.executable, args, {
       cwd: root,
       env,
       timeoutMs,
       maxOutputBytes: MAX_COMMAND_OUTPUT_BYTES,
       signal,
     });
+    if (result.exitCode > 0 && /\bINSTALL_FAILED_UPDATE_INCOMPATIBLE\b/u.test(result.output)) {
+      result.output += '\nAndroid rejected the update because the installed app and the new APK have different signatures. Sign the new APK with the original key to keep app data. For a fresh install, manually uninstall the old app first. Uninstalling deletes its local data.\n';
+    }
+    return result;
   } finally {
     await fs.rm(temporary, { recursive: true, force: true });
   }

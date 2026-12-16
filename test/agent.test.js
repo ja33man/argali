@@ -766,12 +766,13 @@ describe('OllamaAgent', () => {
   });
 
   it('retries once when Ollama returns an empty final response', async () => {
-    let calls = 0;
+    const thinking = [];
     const agent = new OllamaAgent({
       client: {
-        async chat() {
-          calls += 1;
-          if (calls === 1) {
+        think: true,
+        async chat(request) {
+          thinking.push(request.think ?? this.think);
+          if (thinking.length === 1) {
             throw new Error('Ollama returned an empty final response');
           }
           return { role: 'assistant', content: 'Recovered response.' };
@@ -781,7 +782,24 @@ describe('OllamaAgent', () => {
     });
 
     assert.equal(await agent.run('Continue'), 'Recovered response.');
-    assert.equal(calls, 2);
+    assert.equal(await agent.run('Next request'), 'Recovered response.');
+    assert.deepEqual(thinking, [true, false, true]);
+  });
+
+  it('turns thinking off when the only output was inline reasoning', async () => {
+    const thinking = [];
+    const agent = new OllamaAgent({
+      client: {
+        async chat(request) {
+          thinking.push(request.think);
+          return { role: 'assistant', content: '<think>Working through the answer</think>' };
+        },
+      },
+      tools: { execute: async () => ({ ok: true, content: '' }) },
+    });
+
+    await assert.rejects(agent.run('Continue'), /empty final answer/u);
+    assert.deepEqual(thinking, [undefined, false]);
   });
 });
 
